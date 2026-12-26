@@ -1,0 +1,13 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: faderunner
+  title: "Faderunner"
+  description: "Five motorized faders with displays and mute buttons that mirror the Windows volume mixer: one master and four automatically assigned applications. A Windows tray app and a custom STM32F072 controller board."
+  annotations:
+    github.com/project-slug: ekrauser/faderunner
+    backstage.io/techdocs-ref: dir:.
+spec:
+  type: hardware-build
+  lifecycle: experimental
+  owner: group:default/infra

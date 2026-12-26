@@ -1,0 +1,5739 @@
+{
+ "source": "hardware/faderunner.kicad_pcb",
+ "name": "faderunner",
+ "thickness": 1.6,
+ "bbox": [
+  49.95,
+  -150.05,
+  150.05,
+  -49.95
+ ],
+ "outlines": [
+  [
+   [
+    148.1429,
+    -50.0025
+   ],
+   [
+    148.4257,
+    -50.0432
+   ],
+   [
+    148.6998,
+    -50.1237
+   ],
+   [
+    148.9597,
+    -50.2424
+   ],
+   [
+    149.2001,
+    -50.3969
+   ],
+   [
+    149.416,
+    -50.584
+   ],
+   [
+    149.6031,
+    -50.7999
+   ],
+   [
+    149.7576,
+    -51.0403
+   ],
+   [
+    149.8763,
+    -51.3002
+   ],
+   [
+    149.9568,
+    -51.5743
+   ],
+   [
+    149.9975,
+    -51.8571
+   ],
+   [
+    150.0,
+    -52.0
+   ],
+   [
+    150.0,
+    -148.0
+   ],
+   [
+    149.9975,
+    -148.1429
+   ],
+   [
+    149.9568,
+    -148.4257
+   ],
+   [
+    149.8763,
+    -148.6998
+   ],
+   [
+    149.7576,
+    -148.9597
+   ],
+   [
+    149.6031,
+    -149.2001
+   ],
+   [
+    149.416,
+    -149.416
+   ],
+   [
+    149.2001,
+    -149.6031
+   ],
+   [
+    148.9597,
+    -149.7576
+   ],
+   [
+    148.6998,
+    -149.8763
+   ],
+   [
+    148.4257,
+    -149.9568
+   ],
+   [
+    148.1429,
+    -149.9975
+   ],
+   [
+    148.0,
+    -150.0
+   ],
+   [
+    52.0,
+    -150.0
+   ],
+   [
+    51.8571,
+    -149.9975
+   ],
+   [
+    51.5743,
+    -149.9568
+   ],
+   [
+    51.3002,
+    -149.8763
+   ],
+   [
+    51.0403,
+    -149.7576
+   ],
+   [
+    50.7999,
+    -149.6031
+   ],
+   [
+    50.584,
+    -149.416
+   ],
+   [
+    50.3969,
+    -149.2001
+   ],
+   [
+    50.2424,
+    -148.9597
+   ],
+   [
+    50.1237,
+    -148.6998
+   ],
+   [
+    50.0432,
+    -148.4257
+   ],
+   [
+    50.0025,
+    -148.1429
+   ],
+   [
+    50.0,
+    -148.0
+   ],
+   [
+    50.0,
+    -52.0
+   ],
+   [
+    50.0025,
+    -51.8571
+   ],
+   [
+    50.0432,
+    -51.5743
+   ],
+   [
+    50.1237,
+    -51.3002
+   ],
+   [
+    50.2424,
+    -51.0403
+   ],
+   [
+    50.3969,
+    -50.7999
+   ],
+   [
+    50.584,
+    -50.584
+   ],
+   [
+    50.7999,
+    -50.3969
+   ],
+   [
+    51.0403,
+    -50.2424
+   ],
+   [
+    51.3002,
+    -50.1237
+   ],
+   [
+    51.5743,
+    -50.0432
+   ],
+   [
+    51.8571,
+    -50.0025
+   ],
+   [
+    52.0,
+    -50.0
+   ],
+   [
+    148.0,
+    -50.0
+   ]
+  ]
+ ],
+ "holes": [
+  {
+   "ref": "H3",
+   "pos": [
+    54.5,
+    -145.5
+   ],
+   "d": 3.2
+  },
+  {
+   "ref": "H4",
+   "pos": [
+    145.5,
+    -145.5
+   ],
+   "d": 3.2
+  },
+  {
+   "ref": "H1",
+   "pos": [
+    54.5,
+    -54.5
+   ],
+   "d": 3.2
+  },
+  {
+   "ref": "H2",
+   "pos": [
+    145.5,
+    -54.5
+   ],
+   "d": 3.2
+  }
+ ],
+ "footprints": [
+  {
+   "ref": "R25",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    101.5,
+    -74.9
+   ],
+   "rot": 0.0,
+   "bbox": [
+    99.975,
+    -75.675,
+    103.025,
+    -74.125
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J204",
+   "value": "BUTTON LED",
+   "fpid": "faderunner:Header_1x03",
+   "side": "top",
+   "pos": [
+    53.5,
+    -89.09
+   ],
+   "rot": 0.0,
+   "bbox": [
+    51.955,
+    -95.715,
+    55.045,
+    -87.545
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D201",
+   "value": "H15VL10B",
+   "fpid": "Diode_SMD:D_SOD-882",
+   "side": "top",
+   "pos": [
+    137.8,
+    -93.57
+   ],
+   "rot": 0.0,
+   "bbox": [
+    136.955,
+    -94.215,
+    138.645,
+    -92.925
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-882.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "JP1",
+   "value": "CUT = no boost",
+   "fpid": "faderunner:SolderLink_Wide",
+   "side": "top",
+   "pos": [
+    82.2,
+    -68.0
+   ],
+   "rot": 180.0,
+   "bbox": [
+    79.655,
+    -69.645,
+    84.745,
+    -66.355
+   ],
+   "models": [],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R33",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    121.0,
+    -89.0
+   ],
+   "rot": 0.0,
+   "bbox": [
+    119.475,
+    -89.775,
+    122.525,
+    -88.225
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D202",
+   "value": "SMF28CA",
+   "fpid": "Diode_SMD:D_SOD-123F",
+   "side": "top",
+   "pos": [
+    96.83,
+    -130.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    94.585,
+    -131.595,
+    99.075,
+    -129.205
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123F.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C401",
+   "value": "10u 50V",
+   "fpid": "Capacitor_SMD:C_1206_3216Metric",
+   "side": "top",
+   "pos": [
+    64.0,
+    -115.42
+   ],
+   "rot": 180.0,
+   "bbox": [
+    61.655,
+    -116.615,
+    66.345,
+    -114.225
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R21",
+   "value": "1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    75.5,
+    -61.15
+   ],
+   "rot": 0.0,
+   "bbox": [
+    73.975,
+    -61.925,
+    77.025,
+    -60.375
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C504",
+   "value": "47n 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    110.2,
+    -88.7
+   ],
+   "rot": 90.0,
+   "bbox": [
+    109.425,
+    -90.225,
+    110.975,
+    -87.175
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C14",
+   "value": "UHE1E471MPD 470u 25V",
+   "fpid": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+   "side": "top",
+   "pos": [
+    84.6,
+    -74.0
+   ],
+   "rot": 0.0,
+   "bbox": [
+    82.0525,
+    -78.2962,
+    90.645,
+    -69.7038
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/CP_Radial_D8.0mm_P3.50mm.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "U301",
+   "value": "DRV8870DDAR",
+   "fpid": "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias",
+   "side": "top",
+   "pos": [
+    71.0,
+    -103.98
+   ],
+   "rot": 180.0,
+   "bbox": [
+    67.205,
+    -106.775,
+    74.795,
+    -101.185
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/HTSOP-8-1EP_3.9x4.9mm_Pitch1.27mm.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D5",
+   "value": "SS34",
+   "fpid": "Diode_SMD:D_SMA",
+   "side": "top",
+   "pos": [
+    79.5,
+    -62.0
+   ],
+   "rot": 90.0,
+   "bbox": [
+    77.705,
+    -65.545,
+    81.295,
+    -58.455
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C402",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    68.3,
+    -114.57
+   ],
+   "rot": 90.0,
+   "bbox": [
+    67.525,
+    -116.095,
+    69.075,
+    -113.045
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "H3",
+   "value": "M3",
+   "fpid": "MountingHole:MountingHole_3.2mm_M3",
+   "side": "top",
+   "pos": [
+    54.5,
+    -145.5
+   ],
+   "rot": 0.0,
+   "bbox": [
+    51.0075,
+    -148.9975,
+    57.995,
+    -142.0025
+   ],
+   "models": [],
+   "edges": [
+    "W",
+    "S"
+   ],
+   "edge_candidate": false,
+   "is_mount": true,
+   "dnp": false
+  },
+  {
+   "ref": "C405",
+   "value": "not fitted",
+   "fpid": "Capacitor_THT:C_Disc_D3.0mm_W2.0mm_P2.50mm",
+   "side": "top",
+   "pos": [
+    58.6,
+    -113.22
+   ],
+   "rot": -90.0,
+   "bbox": [
+    57.305,
+    -116.815,
+    59.895,
+    -112.125
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Disc_D3.0mm_W2.0mm_P2.50mm.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": true
+  },
+  {
+   "ref": "C10",
+   "value": "10u 50V",
+   "fpid": "Capacitor_SMD:C_1206_3216Metric",
+   "side": "top",
+   "pos": [
+    83.2,
+    -59.7
+   ],
+   "rot": 90.0,
+   "bbox": [
+    82.005,
+    -62.045,
+    84.395,
+    -57.355
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R505",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    137.7,
+    -133.5
+   ],
+   "rot": 180.0,
+   "bbox": [
+    136.175,
+    -134.275,
+    139.225,
+    -132.725
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R105",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    136.5,
+    -77.62
+   ],
+   "rot": 180.0,
+   "bbox": [
+    134.975,
+    -78.395,
+    138.025,
+    -76.845
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J105",
+   "value": "MOTOR",
+   "fpid": "faderunner:Header_1x02",
+   "side": "top",
+   "pos": [
+    53.5,
+    -67.5
+   ],
+   "rot": 0.0,
+   "bbox": [
+    51.955,
+    -71.585,
+    55.045,
+    -65.955
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J504",
+   "value": "BUTTON LED",
+   "fpid": "faderunner:Header_1x03",
+   "side": "top",
+   "pos": [
+    53.5,
+    -134.81
+   ],
+   "rot": 0.0,
+   "bbox": [
+    51.955,
+    -141.435,
+    55.045,
+    -133.265
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D3",
+   "value": "H5VL10B",
+   "fpid": "Diode_SMD:D_SOD-882",
+   "side": "top",
+   "pos": [
+    110.8,
+    -59.2
+   ],
+   "rot": 90.0,
+   "bbox": [
+    110.155,
+    -60.045,
+    111.445,
+    -58.355
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-882.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R305",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    136.5,
+    -105.56
+   ],
+   "rot": 180.0,
+   "bbox": [
+    134.975,
+    -106.335,
+    138.025,
+    -104.785
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J403",
+   "value": "SWITCH",
+   "fpid": "faderunner:Header_1x02",
+   "side": "top",
+   "pos": [
+    120.83,
+    -137.11
+   ],
+   "rot": 90.0,
+   "bbox": [
+    119.285,
+    -138.655,
+    124.915,
+    -135.565
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J502",
+   "value": "DISPLAY",
+   "fpid": "faderunner:Header_1x04",
+   "side": "top",
+   "pos": [
+    129.72,
+    -146.0
+   ],
+   "rot": 90.0,
+   "bbox": [
+    128.175,
+    -147.545,
+    138.885,
+    -144.455
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x04_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D8",
+   "value": "BAT54C",
+   "fpid": "Package_TO_SOT_SMD:SOT-23",
+   "side": "top",
+   "pos": [
+    114.0,
+    -122.5
+   ],
+   "rot": 0.0,
+   "bbox": [
+    112.025,
+    -124.245,
+    115.975,
+    -120.755
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C7",
+   "value": "10u 50V",
+   "fpid": "Capacitor_SMD:C_1206_3216Metric",
+   "side": "top",
+   "pos": [
+    102.2,
+    -65.2
+   ],
+   "rot": 0.0,
+   "bbox": [
+    99.855,
+    -66.395,
+    104.545,
+    -64.005
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R204",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    136.5,
+    -86.51
+   ],
+   "rot": 180.0,
+   "bbox": [
+    134.975,
+    -87.285,
+    138.025,
+    -85.735
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D2",
+   "value": "H5VL10B",
+   "fpid": "Diode_SMD:D_SOD-882",
+   "side": "top",
+   "pos": [
+    109.2,
+    -59.2
+   ],
+   "rot": 90.0,
+   "bbox": [
+    108.555,
+    -60.045,
+    109.845,
+    -58.355
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-882.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C11",
+   "value": "10u 50V",
+   "fpid": "Capacitor_SMD:C_1206_3216Metric",
+   "side": "top",
+   "pos": [
+    86.2,
+    -59.7
+   ],
+   "rot": 90.0,
+   "bbox": [
+    85.005,
+    -62.045,
+    87.395,
+    -57.355
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C303",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    76.25,
+    -102.38
+   ],
+   "rot": 0.0,
+   "bbox": [
+    74.725,
+    -103.155,
+    77.775,
+    -101.605
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R16",
+   "value": "1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    71.9,
+    -61.15
+   ],
+   "rot": 0.0,
+   "bbox": [
+    70.375,
+    -61.925,
+    73.425,
+    -60.375
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R405",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    136.5,
+    -119.53
+   ],
+   "rot": 180.0,
+   "bbox": [
+    134.975,
+    -120.305,
+    138.025,
+    -118.755
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R102",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    65.5,
+    -79.88
+   ],
+   "rot": 0.0,
+   "bbox": [
+    63.975,
+    -80.655,
+    67.025,
+    -79.105
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R23",
+   "value": "1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    75.5,
+    -64.25
+   ],
+   "rot": 0.0,
+   "bbox": [
+    73.975,
+    -65.025,
+    77.025,
+    -63.475
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R108",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    91.4,
+    -127.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    89.875,
+    -128.175,
+    92.925,
+    -126.625
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R106",
+   "value": "680",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    89.7,
+    -130.4
+   ],
+   "rot": 90.0,
+   "bbox": [
+    88.925,
+    -131.925,
+    90.475,
+    -128.875
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R302",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    65.5,
+    -110.36
+   ],
+   "rot": 0.0,
+   "bbox": [
+    63.975,
+    -111.135,
+    67.025,
+    -109.585
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J202",
+   "value": "DISPLAY",
+   "fpid": "faderunner:Header_1x04",
+   "side": "top",
+   "pos": [
+    95.43,
+    -146.0
+   ],
+   "rot": 90.0,
+   "bbox": [
+    93.885,
+    -147.545,
+    104.595,
+    -144.455
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x04_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C403",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    76.25,
+    -117.62
+   ],
+   "rot": 0.0,
+   "bbox": [
+    74.725,
+    -118.395,
+    77.775,
+    -116.845
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C18",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    108.6,
+    -91.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    107.075,
+    -92.175,
+    110.125,
+    -90.625
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "Q1",
+   "value": "AO3401A",
+   "fpid": "Package_TO_SOT_SMD:SOT-23",
+   "side": "top",
+   "pos": [
+    103.2,
+    -60.4
+   ],
+   "rot": 180.0,
+   "bbox": [
+    101.225,
+    -62.145,
+    105.175,
+    -58.655
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R109",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    83.7,
+    -127.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    82.175,
+    -128.375,
+    85.225,
+    -126.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C503",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    76.25,
+    -132.86
+   ],
+   "rot": 0.0,
+   "bbox": [
+    74.725,
+    -133.635,
+    77.775,
+    -132.085
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R17",
+   "value": "1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    71.9,
+    -62.7
+   ],
+   "rot": 0.0,
+   "bbox": [
+    70.375,
+    -63.475,
+    73.425,
+    -61.925
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "LED1",
+   "value": "Green USB",
+   "fpid": "LED_SMD:LED_0805_2012Metric",
+   "side": "top",
+   "pos": [
+    118.6,
+    -51.9
+   ],
+   "rot": 0.0,
+   "bbox": [
+    116.875,
+    -52.895,
+    120.325,
+    -50.905
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
+   ],
+   "edges": [
+    "N"
+   ],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R309",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    106.56,
+    -127.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    105.035,
+    -128.375,
+    108.085,
+    -126.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D401",
+   "value": "H15VL10B",
+   "fpid": "Diode_SMD:D_SOD-882",
+   "side": "top",
+   "pos": [
+    137.8,
+    -121.51
+   ],
+   "rot": 0.0,
+   "bbox": [
+    136.955,
+    -122.155,
+    138.645,
+    -120.865
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-882.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C103",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    76.25,
+    -71.9
+   ],
+   "rot": 0.0,
+   "bbox": [
+    74.725,
+    -72.675,
+    77.775,
+    -71.125
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J303",
+   "value": "SWITCH",
+   "fpid": "faderunner:Header_1x02",
+   "side": "top",
+   "pos": [
+    109.4,
+    -137.11
+   ],
+   "rot": 90.0,
+   "bbox": [
+    107.855,
+    -138.655,
+    113.485,
+    -135.565
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J1",
+   "value": "USB-C 16P",
+   "fpid": "faderunner:USB_C_SHOUHAN_TYPE-C-16PIN-2MD-073",
+   "side": "top",
+   "pos": [
+    110.0,
+    -53.97
+   ],
+   "rot": 180.0,
+   "bbox": [
+    104.755,
+    -57.215,
+    115.245,
+    -48.675
+   ],
+   "models": [],
+   "edges": [
+    "N"
+   ],
+   "edge_candidate": true,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C17",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    115.0,
+    -91.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    113.475,
+    -92.175,
+    116.525,
+    -90.625
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J305",
+   "value": "MOTOR",
+   "fpid": "faderunner:Header_1x02",
+   "side": "top",
+   "pos": [
+    53.5,
+    -97.98
+   ],
+   "rot": 0.0,
+   "bbox": [
+    51.955,
+    -102.065,
+    55.045,
+    -96.435
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J101",
+   "value": "FADER",
+   "fpid": "faderunner:Header_1x05",
+   "side": "top",
+   "pos": [
+    146.0,
+    -70.0
+   ],
+   "rot": 0.0,
+   "bbox": [
+    144.455,
+    -81.705,
+    147.545,
+    -68.455
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x05_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C2",
+   "value": "10u 50V",
+   "fpid": "Capacitor_SMD:C_1206_3216Metric",
+   "side": "top",
+   "pos": [
+    117.6,
+    -66.6
+   ],
+   "rot": 180.0,
+   "bbox": [
+    115.255,
+    -67.795,
+    119.945,
+    -65.405
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J104",
+   "value": "BUTTON LED",
+   "fpid": "faderunner:Header_1x03",
+   "side": "top",
+   "pos": [
+    53.5,
+    -73.85
+   ],
+   "rot": 0.0,
+   "bbox": [
+    51.955,
+    -80.475,
+    55.045,
+    -72.305
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R306",
+   "value": "680",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    112.56,
+    -130.4
+   ],
+   "rot": 90.0,
+   "bbox": [
+    111.785,
+    -131.925,
+    113.335,
+    -128.875
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C203",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    76.25,
+    -87.14
+   ],
+   "rot": 0.0,
+   "bbox": [
+    74.725,
+    -87.915,
+    77.775,
+    -86.365
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R403",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    136.5,
+    -111.91
+   ],
+   "rot": 180.0,
+   "bbox": [
+    134.975,
+    -112.685,
+    138.025,
+    -111.135
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "H4",
+   "value": "M3",
+   "fpid": "MountingHole:MountingHole_3.2mm_M3",
+   "side": "top",
+   "pos": [
+    145.5,
+    -145.5
+   ],
+   "rot": 0.0,
+   "bbox": [
+    142.0075,
+    -148.9975,
+    148.995,
+    -142.0025
+   ],
+   "models": [],
+   "edges": [
+    "E",
+    "S"
+   ],
+   "edge_candidate": false,
+   "is_mount": true,
+   "dnp": false
+  },
+  {
+   "ref": "C301",
+   "value": "10u 50V",
+   "fpid": "Capacitor_SMD:C_1206_3216Metric",
+   "side": "top",
+   "pos": [
+    64.0,
+    -100.18
+   ],
+   "rot": 180.0,
+   "bbox": [
+    61.655,
+    -101.375,
+    66.345,
+    -98.985
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP3",
+   "value": "+5V",
+   "fpid": "TestPoint:TestPoint_Pad_D1.5mm",
+   "side": "top",
+   "pos": [
+    92.6,
+    -83.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    91.3025,
+    -84.8962,
+    93.895,
+    -82.3037
+   ],
+   "models": [],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C502",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    68.3,
+    -129.81
+   ],
+   "rot": 90.0,
+   "bbox": [
+    67.525,
+    -131.335,
+    69.075,
+    -128.285
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J503",
+   "value": "SWITCH",
+   "fpid": "faderunner:Header_1x02",
+   "side": "top",
+   "pos": [
+    132.26,
+    -137.11
+   ],
+   "rot": 90.0,
+   "bbox": [
+    130.715,
+    -138.655,
+    136.345,
+    -135.565
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D502",
+   "value": "SMF28CA",
+   "fpid": "Diode_SMD:D_SOD-123F",
+   "side": "top",
+   "pos": [
+    131.12,
+    -130.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    128.875,
+    -131.595,
+    133.365,
+    -129.205
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123F.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R36",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    104.5,
+    -112.0
+   ],
+   "rot": 0.0,
+   "bbox": [
+    102.975,
+    -112.775,
+    106.025,
+    -111.225
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R20",
+   "value": "1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    75.5,
+    -59.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    73.975,
+    -60.375,
+    77.025,
+    -58.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C8",
+   "value": "10u 50V",
+   "fpid": "Capacitor_SMD:C_1206_3216Metric",
+   "side": "top",
+   "pos": [
+    102.2,
+    -68.0
+   ],
+   "rot": 0.0,
+   "bbox": [
+    99.855,
+    -69.195,
+    104.545,
+    -66.805
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C105",
+   "value": "not fitted",
+   "fpid": "Capacitor_THT:C_Disc_D3.0mm_W2.0mm_P2.50mm",
+   "side": "top",
+   "pos": [
+    58.6,
+    -67.5
+   ],
+   "rot": -90.0,
+   "bbox": [
+    57.305,
+    -71.095,
+    59.895,
+    -66.405
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Disc_D3.0mm_W2.0mm_P2.50mm.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": true
+  },
+  {
+   "ref": "R210",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    98.53,
+    -127.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    97.005,
+    -128.375,
+    100.055,
+    -126.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "SW1",
+   "value": "RESET",
+   "fpid": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
+   "side": "top",
+   "pos": [
+    88.5,
+    -110.5
+   ],
+   "rot": 0.0,
+   "bbox": [
+    84.705,
+    -113.345,
+    92.295,
+    -107.655
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "Q3",
+   "value": "AO3400A",
+   "fpid": "Package_TO_SOT_SMD:SOT-23",
+   "side": "top",
+   "pos": [
+    93.0,
+    -75.0
+   ],
+   "rot": 0.0,
+   "bbox": [
+    91.025,
+    -76.745,
+    94.975,
+    -73.255
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C21",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    121.0,
+    -97.9
+   ],
+   "rot": 0.0,
+   "bbox": [
+    119.475,
+    -98.675,
+    122.525,
+    -97.125
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C15",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    114.6,
+    -88.2
+   ],
+   "rot": 90.0,
+   "bbox": [
+    113.825,
+    -89.725,
+    115.375,
+    -86.675
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R107",
+   "value": "680",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    91.9,
+    -130.4
+   ],
+   "rot": 90.0,
+   "bbox": [
+    91.125,
+    -131.925,
+    92.675,
+    -128.875
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R10",
+   "value": "220",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    100.2,
+    -54.6
+   ],
+   "rot": -90.0,
+   "bbox": [
+    99.425,
+    -56.125,
+    100.975,
+    -53.075
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C16",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    121.0,
+    -104.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    119.475,
+    -105.175,
+    122.525,
+    -103.625
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C104",
+   "value": "47n 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    125.5,
+    -100.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    123.975,
+    -101.175,
+    127.025,
+    -99.625
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP8",
+   "value": "VBARREL",
+   "fpid": "TestPoint:TestPoint_Pad_D1.5mm",
+   "side": "top",
+   "pos": [
+    112.6,
+    -83.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    111.3025,
+    -84.8962,
+    113.895,
+    -82.3037
+   ],
+   "models": [],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "Q201",
+   "value": "AO3400A",
+   "fpid": "Package_TO_SOT_SMD:SOT-23",
+   "side": "top",
+   "pos": [
+    61.2,
+    -94.17
+   ],
+   "rot": 180.0,
+   "bbox": [
+    59.225,
+    -95.915,
+    63.175,
+    -92.425
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R402",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    65.5,
+    -125.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    63.975,
+    -126.375,
+    67.025,
+    -124.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP6",
+   "value": "VBST_IN",
+   "fpid": "TestPoint:TestPoint_Pad_D1.5mm",
+   "side": "top",
+   "pos": [
+    104.6,
+    -83.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    103.3025,
+    -84.8962,
+    105.895,
+    -82.3037
+   ],
+   "models": [],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C6",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    107.2,
+    -61.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    105.675,
+    -62.375,
+    108.725,
+    -60.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J405",
+   "value": "MOTOR",
+   "fpid": "faderunner:Header_1x02",
+   "side": "top",
+   "pos": [
+    53.5,
+    -113.22
+   ],
+   "rot": 0.0,
+   "bbox": [
+    51.955,
+    -117.305,
+    55.045,
+    -111.675
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "LED4",
+   "value": "Red FAULT",
+   "fpid": "LED_SMD:LED_0805_2012Metric",
+   "side": "top",
+   "pos": [
+    132.9,
+    -51.9
+   ],
+   "rot": 0.0,
+   "bbox": [
+    131.175,
+    -52.895,
+    134.625,
+    -50.905
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
+   ],
+   "edges": [
+    "N"
+   ],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "Q301",
+   "value": "AO3400A",
+   "fpid": "Package_TO_SOT_SMD:SOT-23",
+   "side": "top",
+   "pos": [
+    61.2,
+    -109.41
+   ],
+   "rot": 180.0,
+   "bbox": [
+    59.225,
+    -111.155,
+    63.175,
+    -107.665
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R29",
+   "value": "1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    127.8,
+    -56.0
+   ],
+   "rot": 0.0,
+   "bbox": [
+    126.275,
+    -56.775,
+    129.325,
+    -55.225
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "JP2",
+   "value": "CUT = no override",
+   "fpid": "Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm",
+   "side": "top",
+   "pos": [
+    97.5,
+    -74.9
+   ],
+   "rot": 0.0,
+   "bbox": [
+    95.805,
+    -76.195,
+    99.195,
+    -73.605
+   ],
+   "models": [],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R34",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    121.0,
+    -90.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    119.475,
+    -91.375,
+    122.525,
+    -89.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R308",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    114.26,
+    -127.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    112.735,
+    -128.175,
+    115.785,
+    -126.625
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J205",
+   "value": "MOTOR",
+   "fpid": "faderunner:Header_1x02",
+   "side": "top",
+   "pos": [
+    53.5,
+    -82.74
+   ],
+   "rot": 0.0,
+   "bbox": [
+    51.955,
+    -86.825,
+    55.045,
+    -81.195
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R8",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    111.5,
+    -69.8
+   ],
+   "rot": 0.0,
+   "bbox": [
+    109.975,
+    -70.575,
+    113.025,
+    -69.025
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R301",
+   "value": "0.1",
+   "fpid": "Resistor_SMD:R_1206_3216Metric",
+   "side": "top",
+   "pos": [
+    63.9,
+    -104.93
+   ],
+   "rot": 180.0,
+   "bbox": [
+    61.575,
+    -106.105,
+    66.225,
+    -103.755
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C404",
+   "value": "47n 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    125.5,
+    -103.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    123.975,
+    -104.375,
+    127.025,
+    -102.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R9",
+   "value": "220",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    101.2,
+    -57.2
+   ],
+   "rot": 0.0,
+   "bbox": [
+    99.675,
+    -57.975,
+    102.725,
+    -56.425
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R206",
+   "value": "680",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    101.13,
+    -130.4
+   ],
+   "rot": 90.0,
+   "bbox": [
+    100.355,
+    -131.925,
+    101.905,
+    -128.875
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R507",
+   "value": "680",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    133.0,
+    -125.9
+   ],
+   "rot": 0.0,
+   "bbox": [
+    131.475,
+    -126.675,
+    134.525,
+    -125.125
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R14",
+   "value": "27k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    94.2,
+    -55.2
+   ],
+   "rot": 90.0,
+   "bbox": [
+    93.425,
+    -56.725,
+    94.975,
+    -53.675
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R3",
+   "value": "100k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    113.6,
+    -64.0
+   ],
+   "rot": 0.0,
+   "bbox": [
+    112.075,
+    -64.775,
+    115.125,
+    -63.225
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "U101",
+   "value": "DRV8870DDAR",
+   "fpid": "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias",
+   "side": "top",
+   "pos": [
+    71.0,
+    -73.5
+   ],
+   "rot": 180.0,
+   "bbox": [
+    67.205,
+    -76.295,
+    74.795,
+    -70.705
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/HTSOP-8-1EP_3.9x4.9mm_Pitch1.27mm.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R508",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    129.5,
+    -124.2
+   ],
+   "rot": 0.0,
+   "bbox": [
+    127.975,
+    -124.975,
+    131.025,
+    -123.425
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R6",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    107.2,
+    -64.8
+   ],
+   "rot": 180.0,
+   "bbox": [
+    105.675,
+    -65.575,
+    108.725,
+    -64.025
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "U401",
+   "value": "DRV8870DDAR",
+   "fpid": "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias",
+   "side": "top",
+   "pos": [
+    71.0,
+    -119.22
+   ],
+   "rot": 180.0,
+   "bbox": [
+    67.205,
+    -122.015,
+    74.795,
+    -116.425
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/HTSOP-8-1EP_3.9x4.9mm_Pitch1.27mm.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R13",
+   "value": "1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    90.0,
+    -53.75
+   ],
+   "rot": 180.0,
+   "bbox": [
+    88.475,
+    -54.525,
+    91.525,
+    -52.975
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J304",
+   "value": "BUTTON LED",
+   "fpid": "faderunner:Header_1x03",
+   "side": "top",
+   "pos": [
+    53.5,
+    -104.33
+   ],
+   "rot": 0.0,
+   "bbox": [
+    51.955,
+    -110.955,
+    55.045,
+    -102.785
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R207",
+   "value": "680",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    103.33,
+    -130.4
+   ],
+   "rot": 90.0,
+   "bbox": [
+    102.555,
+    -131.925,
+    104.105,
+    -128.875
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R406",
+   "value": "680",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    123.99,
+    -130.4
+   ],
+   "rot": 90.0,
+   "bbox": [
+    123.215,
+    -131.925,
+    124.765,
+    -128.875
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R504",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    136.5,
+    -128.42
+   ],
+   "rot": 180.0,
+   "bbox": [
+    134.975,
+    -129.195,
+    138.025,
+    -127.645
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J301",
+   "value": "FADER",
+   "fpid": "faderunner:Header_1x05",
+   "side": "top",
+   "pos": [
+    146.0,
+    -97.94
+   ],
+   "rot": 0.0,
+   "bbox": [
+    144.455,
+    -109.645,
+    147.545,
+    -96.395
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x05_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R304",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    136.5,
+    -100.48
+   ],
+   "rot": 180.0,
+   "bbox": [
+    134.975,
+    -101.255,
+    138.025,
+    -99.705
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R15",
+   "value": "1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    71.9,
+    -59.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    70.375,
+    -60.375,
+    73.425,
+    -58.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R201",
+   "value": "0.1",
+   "fpid": "Resistor_SMD:R_1206_3216Metric",
+   "side": "top",
+   "pos": [
+    63.9,
+    -89.69
+   ],
+   "rot": 180.0,
+   "bbox": [
+    61.575,
+    -90.865,
+    66.225,
+    -88.515
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R205",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    136.5,
+    -91.59
+   ],
+   "rot": 180.0,
+   "bbox": [
+    134.975,
+    -92.365,
+    138.025,
+    -90.815
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J103",
+   "value": "SWITCH",
+   "fpid": "faderunner:Header_1x02",
+   "side": "top",
+   "pos": [
+    86.54,
+    -137.11
+   ],
+   "rot": 90.0,
+   "bbox": [
+    84.995,
+    -138.655,
+    90.625,
+    -135.565
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R104",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    136.5,
+    -72.54
+   ],
+   "rot": 180.0,
+   "bbox": [
+    134.975,
+    -73.315,
+    138.025,
+    -71.765
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "H1",
+   "value": "M3",
+   "fpid": "MountingHole:MountingHole_3.2mm_M3",
+   "side": "top",
+   "pos": [
+    54.5,
+    -54.5
+   ],
+   "rot": 0.0,
+   "bbox": [
+    51.0075,
+    -57.9975,
+    57.995,
+    -51.0025
+   ],
+   "models": [],
+   "edges": [
+    "W",
+    "N"
+   ],
+   "edge_candidate": false,
+   "is_mount": true,
+   "dnp": false
+  },
+  {
+   "ref": "R22",
+   "value": "1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    75.5,
+    -62.7
+   ],
+   "rot": 0.0,
+   "bbox": [
+    73.975,
+    -63.475,
+    77.025,
+    -61.925
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D102",
+   "value": "SMF28CA",
+   "fpid": "Diode_SMD:D_SOD-123F",
+   "side": "top",
+   "pos": [
+    85.4,
+    -130.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    83.155,
+    -131.595,
+    87.645,
+    -129.205
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123F.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C20",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    115.6,
+    -108.6
+   ],
+   "rot": 180.0,
+   "bbox": [
+    114.075,
+    -109.375,
+    117.125,
+    -107.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R503",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    136.5,
+    -125.88
+   ],
+   "rot": 180.0,
+   "bbox": [
+    134.975,
+    -126.655,
+    138.025,
+    -125.105
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP11",
+   "value": "NRST",
+   "fpid": "TestPoint:TestPoint_Pad_D1.5mm",
+   "side": "top",
+   "pos": [
+    124.6,
+    -83.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    123.3025,
+    -84.8962,
+    125.895,
+    -82.3037
+   ],
+   "models": [],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D101",
+   "value": "H15VL10B",
+   "fpid": "Diode_SMD:D_SOD-882",
+   "side": "top",
+   "pos": [
+    137.8,
+    -79.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    136.955,
+    -80.245,
+    138.645,
+    -78.955
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-882.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "LED2",
+   "value": "Green 12V",
+   "fpid": "LED_SMD:LED_0805_2012Metric",
+   "side": "top",
+   "pos": [
+    123.2,
+    -51.9
+   ],
+   "rot": 0.0,
+   "bbox": [
+    121.475,
+    -52.895,
+    124.925,
+    -50.905
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
+   ],
+   "edges": [
+    "N"
+   ],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R502",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    65.5,
+    -140.84
+   ],
+   "rot": 0.0,
+   "bbox": [
+    63.975,
+    -141.615,
+    67.025,
+    -140.065
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "U201",
+   "value": "DRV8870DDAR",
+   "fpid": "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias",
+   "side": "top",
+   "pos": [
+    71.0,
+    -88.74
+   ],
+   "rot": 180.0,
+   "bbox": [
+    67.205,
+    -91.535,
+    74.795,
+    -85.945
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/HTSOP-8-1EP_3.9x4.9mm_Pitch1.27mm.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D501",
+   "value": "H15VL10B",
+   "fpid": "Diode_SMD:D_SOD-882",
+   "side": "top",
+   "pos": [
+    137.8,
+    -135.48
+   ],
+   "rot": 0.0,
+   "bbox": [
+    136.955,
+    -136.125,
+    138.645,
+    -134.835
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-882.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "U2",
+   "value": "LDL1117S33R",
+   "fpid": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+   "side": "top",
+   "pos": [
+    124.5,
+    -64.3
+   ],
+   "rot": 0.0,
+   "bbox": [
+    120.055,
+    -67.945,
+    128.945,
+    -60.655
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-223.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "Q2",
+   "value": "AO3400A",
+   "fpid": "Package_TO_SOT_SMD:SOT-23",
+   "side": "top",
+   "pos": [
+    107.5,
+    -68.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    105.525,
+    -70.145,
+    109.475,
+    -66.655
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "Q501",
+   "value": "AO3400A",
+   "fpid": "Package_TO_SOT_SMD:SOT-23",
+   "side": "top",
+   "pos": [
+    61.2,
+    -139.89
+   ],
+   "rot": 180.0,
+   "bbox": [
+    59.225,
+    -141.635,
+    63.175,
+    -138.145
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J401",
+   "value": "FADER",
+   "fpid": "faderunner:Header_1x05",
+   "side": "top",
+   "pos": [
+    146.0,
+    -111.91
+   ],
+   "rot": 0.0,
+   "bbox": [
+    144.455,
+    -123.615,
+    147.545,
+    -110.365
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x05_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C19",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    103.2,
+    -103.6
+   ],
+   "rot": 90.0,
+   "bbox": [
+    102.425,
+    -105.125,
+    103.975,
+    -102.075
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R404",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    136.5,
+    -114.45
+   ],
+   "rot": 180.0,
+   "bbox": [
+    134.975,
+    -115.225,
+    138.025,
+    -113.675
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C28",
+   "value": "not fitted",
+   "fpid": "Capacitor_THT:C_Disc_D3.0mm_W2.0mm_P2.50mm",
+   "side": "top",
+   "pos": [
+    103.0,
+    -88.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    101.905,
+    -89.695,
+    106.595,
+    -87.105
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Disc_D3.0mm_W2.0mm_P2.50mm.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": true
+  },
+  {
+   "ref": "J3",
+   "value": "DEBUG",
+   "fpid": "faderunner:Header_1x05",
+   "side": "top",
+   "pos": [
+    87.5,
+    -121.0
+   ],
+   "rot": 90.0,
+   "bbox": [
+    85.955,
+    -122.545,
+    99.205,
+    -119.455
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x05_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "Q401",
+   "value": "AO3400A",
+   "fpid": "Package_TO_SOT_SMD:SOT-23",
+   "side": "top",
+   "pos": [
+    61.2,
+    -124.65
+   ],
+   "rot": 180.0,
+   "bbox": [
+    59.225,
+    -126.395,
+    63.175,
+    -122.905
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "U3",
+   "value": "TPS61085DGKR",
+   "fpid": "Package_SO:VSSOP-8_3x3mm_P0.65mm",
+   "side": "top",
+   "pos": [
+    92.0,
+    -60.2
+   ],
+   "rot": -90.0,
+   "bbox": [
+    90.205,
+    -63.425,
+    93.795,
+    -56.975
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/VSSOP-8_3x3mm_P0.65mm.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D4",
+   "value": "SS34",
+   "fpid": "Diode_SMD:D_SMA",
+   "side": "top",
+   "pos": [
+    86.6,
+    -64.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    83.055,
+    -66.395,
+    90.145,
+    -62.805
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "F2",
+   "value": "MF-R050 0.5A 60V",
+   "fpid": "faderunner:Fuse_PTC_Radial_P5.1mm",
+   "side": "top",
+   "pos": [
+    72.0,
+    -146.2
+   ],
+   "rot": 180.0,
+   "bbox": [
+    67.005,
+    -148.095,
+    76.995,
+    -144.305
+   ],
+   "models": [],
+   "edges": [
+    "S"
+   ],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C205",
+   "value": "not fitted",
+   "fpid": "Capacitor_THT:C_Disc_D3.0mm_W2.0mm_P2.50mm",
+   "side": "top",
+   "pos": [
+    58.6,
+    -82.74
+   ],
+   "rot": -90.0,
+   "bbox": [
+    57.305,
+    -86.335,
+    59.895,
+    -81.645
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Disc_D3.0mm_W2.0mm_P2.50mm.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": true
+  },
+  {
+   "ref": "R510",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    132.82,
+    -127.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    131.295,
+    -128.375,
+    134.345,
+    -126.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R501",
+   "value": "0.1",
+   "fpid": "Resistor_SMD:R_1206_3216Metric",
+   "side": "top",
+   "pos": [
+    63.9,
+    -135.41
+   ],
+   "rot": 180.0,
+   "bbox": [
+    61.575,
+    -136.585,
+    66.225,
+    -134.235
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R5",
+   "value": "100k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    107.2,
+    -63.2
+   ],
+   "rot": 0.0,
+   "bbox": [
+    105.675,
+    -63.975,
+    108.725,
+    -62.425
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R410",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    121.39,
+    -127.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    119.865,
+    -128.375,
+    122.915,
+    -126.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP1",
+   "value": "GND",
+   "fpid": "TestPoint:TestPoint_Pad_D1.5mm",
+   "side": "top",
+   "pos": [
+    84.6,
+    -83.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    83.3025,
+    -84.8962,
+    85.895,
+    -82.3037
+   ],
+   "models": [],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R18",
+   "value": "1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    71.9,
+    -64.25
+   ],
+   "rot": 0.0,
+   "bbox": [
+    70.375,
+    -65.025,
+    73.425,
+    -63.475
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R32",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    117.6,
+    -89.0
+   ],
+   "rot": 0.0,
+   "bbox": [
+    116.075,
+    -89.775,
+    119.125,
+    -88.225
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R203",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    136.5,
+    -83.97
+   ],
+   "rot": 180.0,
+   "bbox": [
+    134.975,
+    -84.745,
+    138.025,
+    -83.195
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R101",
+   "value": "0.1",
+   "fpid": "Resistor_SMD:R_1206_3216Metric",
+   "side": "top",
+   "pos": [
+    63.9,
+    -74.45
+   ],
+   "rot": 180.0,
+   "bbox": [
+    61.575,
+    -75.625,
+    66.225,
+    -73.275
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R506",
+   "value": "680",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    129.5,
+    -125.9
+   ],
+   "rot": 0.0,
+   "bbox": [
+    127.975,
+    -126.675,
+    131.025,
+    -125.125
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R1",
+   "value": "5.1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    113.6,
+    -60.8
+   ],
+   "rot": 0.0,
+   "bbox": [
+    112.075,
+    -61.575,
+    115.125,
+    -60.025
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R24",
+   "value": "1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    75.5,
+    -65.8
+   ],
+   "rot": 0.0,
+   "bbox": [
+    73.975,
+    -66.575,
+    77.025,
+    -65.025
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R310",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    109.96,
+    -127.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    108.435,
+    -128.375,
+    111.485,
+    -126.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C505",
+   "value": "not fitted",
+   "fpid": "Capacitor_THT:C_Disc_D3.0mm_W2.0mm_P2.50mm",
+   "side": "top",
+   "pos": [
+    58.6,
+    -128.46
+   ],
+   "rot": -90.0,
+   "bbox": [
+    57.305,
+    -132.055,
+    59.895,
+    -127.365
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Disc_D3.0mm_W2.0mm_P2.50mm.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": true
+  },
+  {
+   "ref": "C501",
+   "value": "10u 50V",
+   "fpid": "Capacitor_SMD:C_1206_3216Metric",
+   "side": "top",
+   "pos": [
+    64.0,
+    -130.66
+   ],
+   "rot": 180.0,
+   "bbox": [
+    61.655,
+    -131.855,
+    66.345,
+    -129.465
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R7",
+   "value": "1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    111.5,
+    -68.0
+   ],
+   "rot": 180.0,
+   "bbox": [
+    109.975,
+    -68.775,
+    113.025,
+    -67.225
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP2",
+   "value": "GND",
+   "fpid": "TestPoint:TestPoint_Pad_D1.5mm",
+   "side": "top",
+   "pos": [
+    88.6,
+    -83.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    87.3025,
+    -84.8962,
+    89.895,
+    -82.3037
+   ],
+   "models": [],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP9",
+   "value": "EN",
+   "fpid": "TestPoint:TestPoint_Pad_D1.5mm",
+   "side": "top",
+   "pos": [
+    116.6,
+    -83.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    115.3025,
+    -84.8962,
+    117.895,
+    -82.3037
+   ],
+   "models": [],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "F1",
+   "value": "MF-R160 1.6A 30V",
+   "fpid": "faderunner:Fuse_PTC_Radial_P5.1mm",
+   "side": "top",
+   "pos": [
+    75.2,
+    -56.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    70.205,
+    -58.495,
+    80.195,
+    -54.705
+   ],
+   "models": [],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C305",
+   "value": "not fitted",
+   "fpid": "Capacitor_THT:C_Disc_D3.0mm_W2.0mm_P2.50mm",
+   "side": "top",
+   "pos": [
+    58.6,
+    -97.98
+   ],
+   "rot": -90.0,
+   "bbox": [
+    57.305,
+    -101.575,
+    59.895,
+    -96.885
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Disc_D3.0mm_W2.0mm_P2.50mm.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": true
+  },
+  {
+   "ref": "R27",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    88.6,
+    -80.2
+   ],
+   "rot": 0.0,
+   "bbox": [
+    87.075,
+    -80.975,
+    90.125,
+    -79.425
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C4",
+   "value": "1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    124.6,
+    -96.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    123.075,
+    -97.175,
+    126.125,
+    -95.625
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R208",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    102.83,
+    -127.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    101.305,
+    -128.175,
+    104.355,
+    -126.625
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "L1",
+   "value": "10uH 3.4A",
+   "fpid": "Inductor_SMD:L_TDK_VLS6045EX_VLS6045AF",
+   "side": "top",
+   "pos": [
+    95.0,
+    -68.9
+   ],
+   "rot": 180.0,
+   "bbox": [
+    91.655,
+    -72.195,
+    98.345,
+    -65.605
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_TDK_VLS6045EX_VLS6045AF.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D1",
+   "value": "SMF6.5CA",
+   "fpid": "Diode_SMD:D_SOD-123F",
+   "side": "top",
+   "pos": [
+    117.8,
+    -61.2
+   ],
+   "rot": 90.0,
+   "bbox": [
+    116.605,
+    -63.445,
+    118.995,
+    -58.955
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123F.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C24",
+   "value": "47n 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    121.0,
+    -94.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    119.475,
+    -95.175,
+    122.525,
+    -93.625
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C102",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    68.3,
+    -68.85
+   ],
+   "rot": 90.0,
+   "bbox": [
+    67.525,
+    -70.375,
+    69.075,
+    -67.325
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J302",
+   "value": "DISPLAY",
+   "fpid": "faderunner:Header_1x04",
+   "side": "top",
+   "pos": [
+    106.86,
+    -146.0
+   ],
+   "rot": 90.0,
+   "bbox": [
+    105.315,
+    -147.545,
+    116.025,
+    -144.455
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x04_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J402",
+   "value": "DISPLAY",
+   "fpid": "faderunner:Header_1x04",
+   "side": "top",
+   "pos": [
+    118.29,
+    -146.0
+   ],
+   "rot": 90.0,
+   "bbox": [
+    116.745,
+    -147.545,
+    127.455,
+    -144.455
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x04_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R209",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    95.13,
+    -127.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    93.605,
+    -128.375,
+    96.655,
+    -126.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C1",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    112.4,
+    -88.7
+   ],
+   "rot": 90.0,
+   "bbox": [
+    111.625,
+    -90.225,
+    113.175,
+    -87.175
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "U1",
+   "value": "STM32F072RBT6",
+   "fpid": "Package_QFP:LQFP-64_10x10mm_P0.5mm",
+   "side": "top",
+   "pos": [
+    112.0,
+    -100.0
+   ],
+   "rot": 180.0,
+   "bbox": [
+    105.255,
+    -106.745,
+    118.745,
+    -93.255
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_QFP.3dshapes/LQFP-64_10x10mm_P0.5mm.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J102",
+   "value": "DISPLAY",
+   "fpid": "faderunner:Header_1x04",
+   "side": "top",
+   "pos": [
+    84.0,
+    -146.0
+   ],
+   "rot": 90.0,
+   "bbox": [
+    82.455,
+    -147.545,
+    93.165,
+    -144.455
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x04_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J501",
+   "value": "FADER",
+   "fpid": "faderunner:Header_1x05",
+   "side": "top",
+   "pos": [
+    146.0,
+    -125.88
+   ],
+   "rot": 0.0,
+   "bbox": [
+    144.455,
+    -137.585,
+    147.545,
+    -124.335
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x05_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R19",
+   "value": "1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    71.9,
+    -65.8
+   ],
+   "rot": 0.0,
+   "bbox": [
+    70.375,
+    -66.575,
+    73.425,
+    -65.025
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R31",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    94.5,
+    -102.8
+   ],
+   "rot": 0.0,
+   "bbox": [
+    92.975,
+    -103.575,
+    96.025,
+    -102.025
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J505",
+   "value": "MOTOR",
+   "fpid": "faderunner:Header_1x02",
+   "side": "top",
+   "pos": [
+    53.5,
+    -128.46
+   ],
+   "rot": 0.0,
+   "bbox": [
+    51.955,
+    -132.545,
+    55.045,
+    -126.915
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D402",
+   "value": "SMF28CA",
+   "fpid": "Diode_SMD:D_SOD-123F",
+   "side": "top",
+   "pos": [
+    119.69,
+    -130.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    117.445,
+    -131.595,
+    121.935,
+    -129.205
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123F.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C12",
+   "value": "1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    95.6,
+    -61.5
+   ],
+   "rot": 0.0,
+   "bbox": [
+    94.075,
+    -62.275,
+    97.125,
+    -60.725
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "FB1",
+   "value": "600R@100MHz",
+   "fpid": "Inductor_SMD:L_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    128.0,
+    -96.4
+   ],
+   "rot": 180.0,
+   "bbox": [
+    126.475,
+    -97.175,
+    129.525,
+    -95.625
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C3",
+   "value": "10u 10V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    130.6,
+    -64.3
+   ],
+   "rot": 0.0,
+   "bbox": [
+    129.075,
+    -65.075,
+    132.125,
+    -63.525
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J4",
+   "value": "TOUCH SPARE",
+   "fpid": "faderunner:Header_1x09",
+   "side": "top",
+   "pos": [
+    131.8,
+    -69.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    130.255,
+    -91.465,
+    133.345,
+    -68.055
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x09_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": true
+  },
+  {
+   "ref": "J404",
+   "value": "BUTTON LED",
+   "fpid": "faderunner:Header_1x03",
+   "side": "top",
+   "pos": [
+    53.5,
+    -119.57
+   ],
+   "rot": 0.0,
+   "bbox": [
+    51.955,
+    -126.195,
+    55.045,
+    -118.025
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R103",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    136.5,
+    -70.0
+   ],
+   "rot": 180.0,
+   "bbox": [
+    134.975,
+    -70.775,
+    138.025,
+    -69.225
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R2",
+   "value": "5.1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    113.6,
+    -62.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    112.075,
+    -63.175,
+    115.125,
+    -61.625
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R26",
+   "value": "1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    118.6,
+    -56.0
+   ],
+   "rot": 0.0,
+   "bbox": [
+    117.075,
+    -56.775,
+    120.125,
+    -55.225
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D301",
+   "value": "H15VL10B",
+   "fpid": "Diode_SMD:D_SOD-882",
+   "side": "top",
+   "pos": [
+    137.8,
+    -107.54
+   ],
+   "rot": 0.0,
+   "bbox": [
+    136.955,
+    -108.185,
+    138.645,
+    -106.895
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-882.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C26",
+   "value": "10u 10V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    142.3,
+    -140.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    140.775,
+    -141.375,
+    143.825,
+    -139.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D7",
+   "value": "BAT54C",
+   "fpid": "Package_TO_SOT_SMD:SOT-23",
+   "side": "top",
+   "pos": [
+    108.0,
+    -122.5
+   ],
+   "rot": 0.0,
+   "bbox": [
+    106.025,
+    -124.245,
+    109.975,
+    -120.755
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J201",
+   "value": "FADER",
+   "fpid": "faderunner:Header_1x05",
+   "side": "top",
+   "pos": [
+    146.0,
+    -83.97
+   ],
+   "rot": 0.0,
+   "bbox": [
+    144.455,
+    -95.675,
+    147.545,
+    -82.425
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x05_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R307",
+   "value": "680",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    114.76,
+    -130.4
+   ],
+   "rot": 90.0,
+   "bbox": [
+    113.985,
+    -131.925,
+    115.535,
+    -128.875
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C204",
+   "value": "47n 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    125.5,
+    -98.8
+   ],
+   "rot": 0.0,
+   "bbox": [
+    123.975,
+    -99.575,
+    127.025,
+    -98.025
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C25",
+   "value": "47n 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    107.8,
+    -88.7
+   ],
+   "rot": 90.0,
+   "bbox": [
+    107.025,
+    -90.225,
+    108.575,
+    -87.175
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C201",
+   "value": "10u 50V",
+   "fpid": "Capacitor_SMD:C_1206_3216Metric",
+   "side": "top",
+   "pos": [
+    64.0,
+    -84.94
+   ],
+   "rot": 180.0,
+   "bbox": [
+    61.655,
+    -86.135,
+    66.345,
+    -83.745
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R28",
+   "value": "27k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    123.2,
+    -56.0
+   ],
+   "rot": 0.0,
+   "bbox": [
+    121.675,
+    -56.775,
+    124.725,
+    -55.225
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C23",
+   "value": "10u 10V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    120.0,
+    -108.0
+   ],
+   "rot": 0.0,
+   "bbox": [
+    118.475,
+    -108.775,
+    121.525,
+    -107.225
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R35",
+   "value": "1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    102.8,
+    -100.4
+   ],
+   "rot": 180.0,
+   "bbox": [
+    101.275,
+    -101.175,
+    104.325,
+    -99.625
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J2",
+   "value": "PJ-002AH",
+   "fpid": "faderunner:BarrelJack_XKB_DC-005-5A-2.0",
+   "side": "top",
+   "pos": [
+    65.2,
+    -49.0
+   ],
+   "rot": -90.0,
+   "bbox": [
+    59.255,
+    -63.845,
+    69.995,
+    -48.705
+   ],
+   "models": [],
+   "edges": [
+    "N"
+   ],
+   "edge_candidate": true,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R408",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    125.69,
+    -127.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    124.165,
+    -128.175,
+    127.215,
+    -126.625
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R509",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    129.42,
+    -127.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    127.895,
+    -128.375,
+    130.945,
+    -126.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D302",
+   "value": "SMF28CA",
+   "fpid": "Diode_SMD:D_SOD-123F",
+   "side": "top",
+   "pos": [
+    108.26,
+    -130.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    106.015,
+    -131.595,
+    110.505,
+    -129.205
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123F.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R12",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    92.3,
+    -55.2
+   ],
+   "rot": 90.0,
+   "bbox": [
+    91.525,
+    -56.725,
+    93.075,
+    -53.675
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R407",
+   "value": "680",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    126.19,
+    -130.4
+   ],
+   "rot": 90.0,
+   "bbox": [
+    125.415,
+    -131.925,
+    126.965,
+    -128.875
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R110",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    87.1,
+    -127.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    85.575,
+    -128.375,
+    88.625,
+    -126.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C27",
+   "value": "not fitted",
+   "fpid": "Capacitor_THT:C_Disc_D3.0mm_W2.0mm_P2.50mm",
+   "side": "top",
+   "pos": [
+    124.5,
+    -92.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    123.405,
+    -93.895,
+    128.095,
+    -91.305
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_THT.3dshapes/C_Disc_D3.0mm_W2.0mm_P2.50mm.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": true
+  },
+  {
+   "ref": "LED3",
+   "value": "Yellow LINK",
+   "fpid": "LED_SMD:LED_0805_2012Metric",
+   "side": "top",
+   "pos": [
+    127.8,
+    -51.9
+   ],
+   "rot": 0.0,
+   "bbox": [
+    126.075,
+    -52.895,
+    129.525,
+    -50.905
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0805_2012Metric.step"
+   ],
+   "edges": [
+    "N"
+   ],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP10",
+   "value": "VREF",
+   "fpid": "TestPoint:TestPoint_Pad_D1.5mm",
+   "side": "top",
+   "pos": [
+    120.6,
+    -83.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    119.3025,
+    -84.8962,
+    121.895,
+    -82.3037
+   ],
+   "models": [],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C101",
+   "value": "10u 50V",
+   "fpid": "Capacitor_SMD:C_1206_3216Metric",
+   "side": "top",
+   "pos": [
+    64.0,
+    -69.7
+   ],
+   "rot": 180.0,
+   "bbox": [
+    61.655,
+    -70.895,
+    66.345,
+    -68.505
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_1206_3216Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C9",
+   "value": "1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    93.1,
+    -64.2
+   ],
+   "rot": 0.0,
+   "bbox": [
+    91.575,
+    -64.975,
+    94.625,
+    -63.425
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C302",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    68.3,
+    -99.33
+   ],
+   "rot": 90.0,
+   "bbox": [
+    67.525,
+    -100.855,
+    69.075,
+    -97.805
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C22",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    121.0,
+    -102.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    119.475,
+    -103.175,
+    122.525,
+    -101.625
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "SW2",
+   "value": "BOOT",
+   "fpid": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
+   "side": "top",
+   "pos": [
+    88.5,
+    -101.0
+   ],
+   "rot": 0.0,
+   "bbox": [
+    84.705,
+    -103.845,
+    92.295,
+    -98.155
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C304",
+   "value": "47n 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    125.5,
+    -102.0
+   ],
+   "rot": 0.0,
+   "bbox": [
+    123.975,
+    -102.775,
+    127.025,
+    -101.225
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP4",
+   "value": "+3V3",
+   "fpid": "TestPoint:TestPoint_Pad_D1.5mm",
+   "side": "top",
+   "pos": [
+    96.6,
+    -83.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    95.3025,
+    -84.8962,
+    97.895,
+    -82.3037
+   ],
+   "models": [],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R303",
+   "value": "4.7k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    136.5,
+    -97.94
+   ],
+   "rot": 180.0,
+   "bbox": [
+    134.975,
+    -98.715,
+    138.025,
+    -97.165
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP5",
+   "value": "+3V3A",
+   "fpid": "TestPoint:TestPoint_Pad_D1.5mm",
+   "side": "top",
+   "pos": [
+    100.6,
+    -83.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    99.3025,
+    -84.8962,
+    101.895,
+    -82.3037
+   ],
+   "models": [],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C13",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    96.6,
+    -54.4
+   ],
+   "rot": 0.0,
+   "bbox": [
+    95.075,
+    -55.175,
+    98.125,
+    -53.625
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R401",
+   "value": "0.1",
+   "fpid": "Resistor_SMD:R_1206_3216Metric",
+   "side": "top",
+   "pos": [
+    63.9,
+    -120.17
+   ],
+   "rot": 180.0,
+   "bbox": [
+    61.575,
+    -121.345,
+    66.225,
+    -118.995
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1206_3216Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "Q101",
+   "value": "AO3400A",
+   "fpid": "Package_TO_SOT_SMD:SOT-23",
+   "side": "top",
+   "pos": [
+    61.2,
+    -78.93
+   ],
+   "rot": 180.0,
+   "bbox": [
+    59.225,
+    -80.675,
+    63.175,
+    -77.185
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "U501",
+   "value": "DRV8870DDAR",
+   "fpid": "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias",
+   "side": "top",
+   "pos": [
+    71.0,
+    -134.46
+   ],
+   "rot": 180.0,
+   "bbox": [
+    67.205,
+    -137.255,
+    74.795,
+    -131.665
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/HTSOP-8-1EP_3.9x4.9mm_Pitch1.27mm.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "TP7",
+   "value": "+12V",
+   "fpid": "TestPoint:TestPoint_Pad_D1.5mm",
+   "side": "top",
+   "pos": [
+    108.6,
+    -83.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    107.3025,
+    -84.8962,
+    109.895,
+    -82.3037
+   ],
+   "models": [],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "C202",
+   "value": "0.1u 50V",
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    68.3,
+    -84.09
+   ],
+   "rot": 90.0,
+   "bbox": [
+    67.525,
+    -85.615,
+    69.075,
+    -82.565
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D6",
+   "value": "BZT52C4V7",
+   "fpid": "Diode_SMD:D_SOD-123",
+   "side": "top",
+   "pos": [
+    83.8,
+    -80.2
+   ],
+   "rot": 180.0,
+   "bbox": [
+    81.405,
+    -81.395,
+    86.195,
+    -79.005
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-123.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "H2",
+   "value": "M3",
+   "fpid": "MountingHole:MountingHole_3.2mm_M3",
+   "side": "top",
+   "pos": [
+    145.5,
+    -54.5
+   ],
+   "rot": 0.0,
+   "bbox": [
+    142.0075,
+    -57.9975,
+    148.995,
+    -51.0025
+   ],
+   "models": [],
+   "edges": [
+    "E",
+    "N"
+   ],
+   "edge_candidate": false,
+   "is_mount": true,
+   "dnp": false
+  },
+  {
+   "ref": "R30",
+   "value": "1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    132.9,
+    -56.0
+   ],
+   "rot": 0.0,
+   "bbox": [
+    131.375,
+    -56.775,
+    134.425,
+    -55.225
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "J203",
+   "value": "SWITCH",
+   "fpid": "faderunner:Header_1x02",
+   "side": "top",
+   "pos": [
+    97.97,
+    -137.11
+   ],
+   "rot": 90.0,
+   "bbox": [
+    96.425,
+    -138.655,
+    102.055,
+    -135.565
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R4",
+   "value": "100k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    113.6,
+    -65.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    112.075,
+    -66.375,
+    115.125,
+    -64.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "D9",
+   "value": "BAT54C",
+   "fpid": "Package_TO_SOT_SMD:SOT-23",
+   "side": "top",
+   "pos": [
+    120.0,
+    -122.5
+   ],
+   "rot": 0.0,
+   "bbox": [
+    118.025,
+    -124.245,
+    121.975,
+    -120.755
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R202",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    65.5,
+    -95.12
+   ],
+   "rot": 0.0,
+   "bbox": [
+    63.975,
+    -95.895,
+    67.025,
+    -94.345
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R409",
+   "value": "10k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    117.99,
+    -127.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    116.465,
+    -128.375,
+    119.515,
+    -126.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  },
+  {
+   "ref": "R11",
+   "value": "100k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "top",
+   "pos": [
+    89.2,
+    -55.6
+   ],
+   "rot": 0.0,
+   "bbox": [
+    87.675,
+    -56.375,
+    90.725,
+    -54.825
+   ],
+   "models": [
+    "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+   ],
+   "edges": [],
+   "edge_candidate": false,
+   "is_mount": false,
+   "dnp": false
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="57.050mm" height="63.742mm" viewBox="0 0 57.050 63.742">
+<title>faderunner display plate, piece B of 2 (left to right, seen from the front), 3 mm, 1:1 mm</title>
+<path d="M 9.0000 62.7419 L 53.9750 62.7419 A 2.0750 2.0750 0 0 0 56.0500 60.6669 L 56.0500 3.0750 A 2.0750 2.0750 0 0 0 53.9750 1.0000 L 1.0000 1.0000 L 1.0000 11.0500 L 5.0000 11.0500 L 5.0000 16.0419 L 48.3850 16.0419 A 2.0250 2.0250 0 0 1 50.4100 18.0669 L 50.4100 45.1669 A 2.0250 2.0250 0 0 1 48.3850 47.1919 L 5.0000 47.1919 L 5.0000 52.6419 L 9.0000 52.6419 L 9.0000 62.7419 Z" fill="none" stroke="#FF0000" stroke-width="0.01"/>
+<circle cx="51.9750" cy="58.6669" r="1.6250" fill="none" stroke="#FF0000" stroke-width="0.01"/>
+<circle cx="51.9750" cy="5.0750" r="1.6250" fill="none" stroke="#FF0000" stroke-width="0.01"/>
+<circle cx="4.9750" cy="5.0750" r="1.6250" fill="none" stroke="#FF0000" stroke-width="0.01"/>
+</svg>

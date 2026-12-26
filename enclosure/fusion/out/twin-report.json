@@ -1,0 +1,236 @@
+{
+ "valid": {
+  "wrap": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 131663.0,
+   "bbox": [
+    -111.0,
+    5.23,
+    0.0,
+    111.0,
+    248.32,
+    108.06
+   ]
+  },
+  "chassis": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 457549.5,
+   "bbox": [
+    -111.75,
+    13.01,
+    0.0,
+    111.75,
+    246.29,
+    106.02
+   ]
+  },
+  "cheek left": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 165302.9,
+   "bbox": [
+    -123.75,
+    2.23,
+    0.0,
+    -111.75,
+    251.32,
+    111.06
+   ]
+  },
+  "cheek right": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 165302.9,
+   "bbox": [
+    111.75,
+    2.23,
+    0.0,
+    123.75,
+    251.32,
+    111.06
+   ]
+  },
+  "display holder": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 31655.2,
+   "bbox": [
+    -100.5,
+    212.69,
+    62.47,
+    100.5,
+    240.68,
+    102.65
+   ]
+  }
+ },
+ "interference": [],
+ "clear": {
+  "lever to slot edge (least, all five)": 1.2,
+  "display holder to side wall": 0.4,
+  "fader bodies to chassis": 5.91,
+  "buttons to chassis": 14.4,
+  "plugs to wrap": 27.21,
+  "board to wrap": 22.77,
+  "fader bodies to the front lip and face": 7.02,
+  "cheek to wrap": 0.75
+ },
+ "fit": [
+  [
+   "chassis",
+   "P1S",
+   [
+    233.3,
+    223.5,
+    106.0
+   ],
+   true
+  ],
+  [
+   "display holder",
+   "P1S",
+   [
+    201.0,
+    40.2,
+    28.0
+   ],
+   true
+  ],
+  [
+   "cheek, printed (lying on its side)",
+   "P1S",
+   [
+    249.1,
+    111.1,
+    12.0
+   ],
+   true
+  ],
+  [
+   "cheek ply layer 1 front",
+   "K40",
+   [
+    117.8,
+    48.9
+   ],
+   true
+  ],
+  [
+   "cheek ply layer 1 rear",
+   "K40",
+   [
+    131.3,
+    111.1
+   ],
+   true
+  ],
+  [
+   "cheek ply layer 2 front",
+   "K40",
+   [
+    137.8,
+    51.7
+   ],
+   true
+  ],
+  [
+   "cheek ply layer 2 rear",
+   "K40",
+   [
+    111.3,
+    111.1
+   ],
+   true
+  ],
+  [
+   "cheek ply layer 3 front",
+   "K40",
+   [
+    117.8,
+    48.9
+   ],
+   true
+  ],
+  [
+   "cheek ply layer 3 rear",
+   "K40",
+   [
+    131.3,
+    111.1
+   ],
+   true
+  ],
+  [
+   "cheek ply layer 4 front",
+   "K40",
+   [
+    137.8,
+    51.7
+   ],
+   true
+  ],
+  [
+   "cheek ply layer 4 rear",
+   "K40",
+   [
+    111.3,
+    111.1
+   ],
+   true
+  ],
+  [
+   "wrap, flat",
+   "SendCutSend bending (30 x 96 in)",
+   [
+    317.4,
+    222.0
+   ],
+   true
+  ]
+ ],
+ "flat": {
+  "length": 317.386,
+  "width": 222.0,
+  "bends": [
+   {
+    "name": "front face / lip facet",
+    "u": 20.97824251384443,
+    "ba": 1.6424850276888634,
+    "angle": 48.50000000000001,
+    "direction": "up"
+   },
+   {
+    "name": "lip facet / deck",
+    "u": 31.751727541533295,
+    "ba": 1.6424850276888634,
+    "angle": 48.50000000000001,
+    "direction": "up"
+   },
+   {
+    "name": "deck / display face",
+    "u": 227.32047749290166,
+    "ba": 1.761014875047853,
+    "angle": 51.99999999999999,
+    "direction": "down"
+   },
+   {
+    "name": "display face / top cap",
+    "u": 284.96095505064545,
+    "ba": 2.03194024043983,
+    "angle": 59.999999999999986,
+    "direction": "up"
+   },
+   {
+    "name": "top cap / rear flange",
+    "u": 296.8268803511953,
+    "ba": 3.0479103606597455,
+    "angle": 90.0,
+    "direction": "up"
+   }
+  ],
+  "from_layout": 317.39,
+  "area_mm2": 70460.0
+ }
+}

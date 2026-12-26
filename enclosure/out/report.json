@@ -1,0 +1,2690 @@
+{
+ "main": {
+  "buttons": "above",
+  "front_h": 30.0,
+  "binding": null,
+  "W": 222.6,
+  "D": 246.28558563877502,
+  "H_rear": 115.22511564357033,
+  "pitch": 38.0,
+  "supports": {
+   "front": [
+    "front ledge",
+    15.25
+   ],
+   "rear": [
+    "cross rib",
+    13.75
+   ]
+  },
+  "xribs": [
+   [
+    156.0,
+    159.0,
+    "rear"
+   ]
+  ],
+  "seams": {
+   "fader plate": [
+    57.0
+   ],
+   "display plate": [
+    57.0
+   ]
+  },
+  "split_ok": {
+   "fader plate": true,
+   "display plate": true
+  },
+  "straddle": {
+   "fader plate": [],
+   "display plate": []
+  },
+  "inserts": {
+   "fader plate": 24,
+   "display plate": 10,
+   "board": 4,
+   "total": 38
+  },
+  "printed_fit": {
+   "case": [
+    222.60000019999998,
+    246.28558583877503,
+    115.22511584357032,
+    true
+   ],
+   "display bezel (print orientation)": [
+    204.82000000000002,
+    34.300000000000004,
+    6.500000000000003,
+    true
+   ],
+   "printed fader plate": [
+    216.0,
+    193.0,
+    3.000000000000001,
+    true
+   ],
+   "printed display plate": [
+    216.0,
+    61.59192748960944,
+    3.0,
+    true
+   ],
+   "printed channel strip": [
+    38.0,
+    193.0,
+    3.0,
+    true
+   ],
+   "printed bench leg": [
+    16.0,
+    16.0,
+    45.0,
+    true
+   ],
+   "printed bezel test": [
+    40.500000000000014,
+    34.30000000000001,
+    6.500000000000007,
+    true
+   ]
+  },
+  "solids": {
+   "case": {
+    "valid": true,
+    "solids": 1,
+    "shells": 1
+   },
+   "display bezel (print orientation)": {
+    "valid": true,
+    "solids": 1,
+    "shells": 1
+   }
+  },
+  "front_edge": {
+   "lip flat strip between fillet and plate pocket": 3.1163043870580527,
+   "wall round the plate pocket's front edge": 4.347777480404861,
+   "front wall behind the step-back": 4.647886115829085,
+   "wall at a front corner, at the floor": 3.0183272904141942,
+   "side wall behind the step-back": 3.0,
+   "overhang of the front face, deg from vertical": 15.781814977568361,
+   "overhang of the plinth chamfer, deg from vertical": 0.0
+  },
+  "tipping": {
+   "lever tip at the front of travel, y": 41.65161819288337,
+   "lever tip height above the desk": 40.09502899211134,
+   "front foot line, y": 21.2,
+   "footprint's front edge, y": 7.199999999999999,
+   "plate-normal push meets the desk, y": 47.28660703485128,
+   "margin, plate-normal push": 26.08660703485128,
+   "margin, vertical push": 20.45161819288337
+  },
+  "footprint": [
+   7.199999999999999,
+   245.28558563877502,
+   110.3
+  ],
+  "laser_fit": {
+   "fader-plate-A": [
+    169.05,
+    193.14999999999998,
+    true,
+    true,
+    true
+   ],
+   "fader-plate-B": [
+    55.050000000000004,
+    193.14999999999998,
+    true,
+    true,
+    true
+   ],
+   "display-plate-A": [
+    169.05,
+    61.741927489609445,
+    true,
+    true,
+    true
+   ],
+   "display-plate-B": [
+    55.050000000000004,
+    61.741927489609445,
+    true,
+    true,
+    true
+   ],
+   "coupon-fader-slot": [
+    34.15,
+    137.55,
+    true,
+    true,
+    true
+   ],
+   "coupon-button-hole": [
+    28.15,
+    34.15,
+    true,
+    true,
+    true
+   ],
+   "coupon-kerf-comb": [
+    90.0,
+    36.0,
+    true,
+    true,
+    true
+   ]
+  },
+  "stl": {
+   "case": {
+    "triangles": 25990,
+    "open": 0,
+    "non-manifold": 0
+   },
+   "display bezel (print orientation)": {
+    "triangles": 8136,
+    "open": 0,
+    "non-manifold": 0
+   }
+  },
+  "printed_plates_stl": {
+   "fader plate": {
+    "triangles": 14132,
+    "open": 0,
+    "non-manifold": 0
+   },
+   "display plate": {
+    "triangles": 3104,
+    "open": 0,
+    "non-manifold": 0
+   },
+   "channel strip": {
+    "triangles": 1812,
+    "open": 0,
+    "non-manifold": 0
+   },
+   "bench leg": {
+    "triangles": 1138,
+    "open": 0,
+    "non-manifold": 0
+   },
+   "bezel test": {
+    "triangles": 2272,
+    "open": 0,
+    "non-manifold": 0
+   }
+  },
+  "hits": [],
+  "gaps": [
+   [
+    "J204 BUTTON LED",
+    "plug",
+    "case",
+    23.045058269910776,
+    4.0
+   ],
+   [
+    "J105 MOTOR",
+    "plug",
+    "case",
+    44.489945470482205,
+    4.0
+   ],
+   [
+    "J105 MOTOR",
+    "plug",
+    "display bezel",
+    60.41866824231112,
+    4.0
+   ],
+   [
+    "J105 MOTOR",
+    "plug",
+    "display 1 board",
+    58.01866824231109,
+    4.0
+   ],
+   [
+    "J105 MOTOR",
+    "plug",
+    "display 1 back parts",
+    57.452821901045375,
+    4.0
+   ],
+   [
+    "J105 MOTOR",
+    "plug",
+    "display 1 plug",
+    52.18949457070493,
+    4.0
+   ],
+   [
+    "J105 MOTOR",
+    "plug",
+    "display 2 board",
+    58.01866824231109,
+    4.0
+   ],
+   [
+    "J105 MOTOR",
+    "plug",
+    "display 2 back parts",
+    57.452821901045375,
+    4.0
+   ],
+   [
+    "J504 BUTTON LED",
+    "plug",
+    "case",
+    20.00032966990875,
+    4.0
+   ],
+   [
+    "J504 BUTTON LED",
+    "plug",
+    "fader 1 body",
+    10.406967730981897,
+    1.0
+   ],
+   [
+    "J504 BUTTON LED",
+    "plug",
+    "fader 2 body",
+    10.406967730981897,
+    1.0
+   ],
+   [
+    "J403 SWITCH",
+    "plug",
+    "case",
+    20.605256754064314,
+    4.0
+   ],
+   [
+    "J502 DISPLAY",
+    "plug",
+    "fader 4 body",
+    1.0480835008855536,
+    1.0
+   ],
+   [
+    "J202 DISPLAY",
+    "plug",
+    "fader 3 body",
+    1.0480835008855536,
+    1.0
+   ],
+   [
+    "J303 SWITCH",
+    "plug",
+    "case",
+    22.408447001892164,
+    4.0
+   ],
+   [
+    "J303 SWITCH",
+    "plug",
+    "fader 3 body",
+    10.825076714221513,
+    1.0
+   ],
+   [
+    "J303 SWITCH",
+    "plug",
+    "button 3 nut",
+    31.077043026144253,
+    4.0
+   ],
+   [
+    "J305 MOTOR",
+    "plug",
+    "case",
+    25.533422332141917,
+    4.0
+   ],
+   [
+    "J305 MOTOR",
+    "plug",
+    "button 1 nut",
+    33.10712912603156,
+    4.0
+   ],
+   [
+    "J305 MOTOR",
+    "plug",
+    "button 2 nut",
+    33.10712912603155,
+    4.0
+   ],
+   [
+    "J101 FADER",
+    "plug",
+    "case",
+    34.369945470482186,
+    4.0
+   ],
+   [
+    "J101 FADER",
+    "plug",
+    "display bezel",
+    54.56288726098783,
+    4.0
+   ],
+   [
+    "J101 FADER",
+    "plug",
+    "display plate A",
+    46.89031406971406,
+    4.0
+   ],
+   [
+    "J101 FADER",
+    "plug",
+    "display plate B",
+    46.89031406971406,
+    4.0
+   ],
+   [
+    "J101 FADER",
+    "plug",
+    "display 4 board",
+    55.95474568969204,
+    4.0
+   ],
+   [
+    "J101 FADER",
+    "plug",
+    "display 4 back parts",
+    57.452821901045375,
+    4.0
+   ],
+   [
+    "J101 FADER",
+    "plug",
+    "display 5 board",
+    55.95474568969204,
+    4.0
+   ],
+   [
+    "J101 FADER",
+    "plug",
+    "display 5 back parts",
+    57.452821901045375,
+    4.0
+   ],
+   [
+    "J101 FADER",
+    "plug",
+    "display 5 plug",
+    53.632870243679,
+    4.0
+   ],
+   [
+    "J104 BUTTON LED",
+    "plug",
+    "case",
+    35.59994547048222,
+    4.0
+   ],
+   [
+    "J104 BUTTON LED",
+    "plug",
+    "display bezel",
+    54.56288726098783,
+    4.0
+   ],
+   [
+    "J104 BUTTON LED",
+    "plug",
+    "display plate A",
+    49.020736563023824,
+    4.0
+   ],
+   [
+    "J104 BUTTON LED",
+    "plug",
+    "display 1 board",
+    55.95474568969204,
+    4.0
+   ],
+   [
+    "J104 BUTTON LED",
+    "plug",
+    "display 1 plug",
+    55.85566878005907,
+    4.0
+   ],
+   [
+    "J104 BUTTON LED",
+    "plug",
+    "display 2 board",
+    55.95474568969204,
+    4.0
+   ],
+   [
+    "J503 SWITCH",
+    "plug",
+    "case",
+    22.408447001892164,
+    4.0
+   ],
+   [
+    "J503 SWITCH",
+    "plug",
+    "fader 4 body",
+    10.825076714221513,
+    1.0
+   ],
+   [
+    "J503 SWITCH",
+    "plug",
+    "button 4 nut",
+    30.615007718793024,
+    4.0
+   ],
+   [
+    "J503 SWITCH",
+    "plug",
+    "button 4 body",
+    16.426814205624304,
+    4.0
+   ],
+   [
+    "J405 MOTOR",
+    "plug",
+    "case",
+    23.39158001127747,
+    4.0
+   ],
+   [
+    "J405 MOTOR",
+    "plug",
+    "button 1 nut",
+    30.965286805167104,
+    4.0
+   ],
+   [
+    "J405 MOTOR",
+    "plug",
+    "button 1 body",
+    19.559909296462003,
+    4.0
+   ],
+   [
+    "J405 MOTOR",
+    "plug",
+    "button 2 nut",
+    30.96684110705489,
+    4.0
+   ],
+   [
+    "J205 MOTOR",
+    "plug",
+    "case",
+    29.249945470482196,
+    4.0
+   ],
+   [
+    "J205 MOTOR",
+    "plug",
+    "display plate A",
+    43.525134148384126,
+    4.0
+   ],
+   [
+    "J304 BUTTON LED",
+    "plug",
+    "case",
+    24.284014311637655,
+    4.0
+   ],
+   [
+    "J304 BUTTON LED",
+    "plug",
+    "button 1 nut",
+    31.857721105527297,
+    4.0
+   ],
+   [
+    "J304 BUTTON LED",
+    "plug",
+    "button 1 body",
+    16.710307517748028,
+    4.0
+   ],
+   [
+    "J304 BUTTON LED",
+    "plug",
+    "button 2 nut",
+    31.857721105527283,
+    4.0
+   ],
+   [
+    "J301 FADER",
+    "plug",
+    "case",
+    24.468122805097792,
+    4.0
+   ],
+   [
+    "J301 FADER",
+    "plug",
+    "button 4 nut",
+    32.04182959898743,
+    4.0
+   ],
+   [
+    "J301 FADER",
+    "plug",
+    "button 5 nut",
+    32.04182959898739,
+    4.0
+   ],
+   [
+    "J301 FADER",
+    "plug",
+    "button 5 body",
+    16.894416011208158,
+    4.0
+   ],
+   [
+    "J103 SWITCH",
+    "plug",
+    "case",
+    22.408447001892164,
+    4.0
+   ],
+   [
+    "J103 SWITCH",
+    "plug",
+    "button 3 nut",
+    31.351634642196075,
+    4.0
+   ],
+   [
+    "J401 FADER",
+    "plug",
+    "case",
+    22.504767344305378,
+    4.0
+   ],
+   [
+    "J401 FADER",
+    "plug",
+    "button 4 nut",
+    30.920095806566977,
+    4.0
+   ],
+   [
+    "J401 FADER",
+    "plug",
+    "button 5 nut",
+    30.773484969399625,
+    4.0
+   ],
+   [
+    "J401 FADER",
+    "plug",
+    "button 5 body",
+    16.7875095047456,
+    4.0
+   ],
+   [
+    "J302 DISPLAY",
+    "plug",
+    "fader 3 body",
+    1.0480835008855536,
+    1.0
+   ],
+   [
+    "J402 DISPLAY",
+    "plug",
+    "case",
+    15.866321017137928,
+    4.0
+   ],
+   [
+    "J102 DISPLAY",
+    "plug",
+    "case",
+    17.234637377900647,
+    4.0
+   ],
+   [
+    "J102 DISPLAY",
+    "plug",
+    "fader 3 body",
+    1.0480835008855536,
+    1.0
+   ],
+   [
+    "J501 FADER",
+    "plug",
+    "case",
+    20.541411883512964,
+    4.0
+   ],
+   [
+    "J501 FADER",
+    "plug",
+    "fader 4 body",
+    10.948049944586106,
+    1.0
+   ],
+   [
+    "J501 FADER",
+    "plug",
+    "fader 5 body",
+    10.948049944586106,
+    1.0
+   ],
+   [
+    "J505 MOTOR",
+    "plug",
+    "case",
+    21.249737690413014,
+    4.0
+   ],
+   [
+    "J505 MOTOR",
+    "plug",
+    "fader 1 body",
+    11.65637575148616,
+    1.0
+   ],
+   [
+    "J505 MOTOR",
+    "plug",
+    "fader 2 body",
+    11.65637575148616,
+    1.0
+   ],
+   [
+    "J404 BUTTON LED",
+    "plug",
+    "case",
+    22.1421719907732,
+    4.0
+   ],
+   [
+    "J404 BUTTON LED",
+    "plug",
+    "fader 1 body",
+    12.548810051846342,
+    1.0
+   ],
+   [
+    "J404 BUTTON LED",
+    "plug",
+    "fader 2 body",
+    12.548810051846342,
+    1.0
+   ],
+   [
+    "J404 BUTTON LED",
+    "plug",
+    "button 1 nut",
+    30.745238468671786,
+    4.0
+   ],
+   [
+    "J201 FADER",
+    "plug",
+    "case",
+    23.045058269910776,
+    4.0
+   ],
+   [
+    "J201 FADER",
+    "plug",
+    "display plate A",
+    43.52513414838412,
+    4.0
+   ],
+   [
+    "J201 FADER",
+    "plug",
+    "display plate B",
+    43.52513414838412,
+    4.0
+   ],
+   [
+    "J203 SWITCH",
+    "plug",
+    "case",
+    22.408447001892164,
+    4.0
+   ],
+   [
+    "J203 SWITCH",
+    "plug",
+    "fader 3 body",
+    10.825076714221513,
+    1.0
+   ],
+   [
+    "J203 SWITCH",
+    "plug",
+    "button 3 nut",
+    30.600909572734302,
+    4.0
+   ],
+   [
+    "J203 SWITCH",
+    "plug",
+    "button 3 body",
+    16.40100211612306,
+    4.0
+   ],
+   [
+    "C14",
+    "tall",
+    "case",
+    24.22494547048222,
+    2.0
+   ],
+   [
+    "C14",
+    "tall",
+    "display bezel",
+    40.562887260987814,
+    2.0
+   ],
+   [
+    "C14",
+    "tall",
+    "display plate A",
+    39.56736993289211,
+    2.0
+   ],
+   [
+    "C14",
+    "tall",
+    "display 3 board",
+    41.95474568969204,
+    2.0
+   ],
+   [
+    "C14",
+    "tall",
+    "display 3 back parts",
+    43.729170403579396,
+    2.0
+   ],
+   [
+    "F1",
+    "tall",
+    "case",
+    78.20620640729729,
+    2.0
+   ],
+   [
+    "F1",
+    "tall",
+    "display bezel",
+    72.551020934523,
+    2.0
+   ],
+   [
+    "F1",
+    "tall",
+    "display plate A",
+    76.551020934523,
+    2.0
+   ],
+   [
+    "F1",
+    "tall",
+    "display 2 board",
+    70.15102093452296,
+    2.0
+   ],
+   [
+    "F1",
+    "tall",
+    "display 2 back parts",
+    65.75102093452313,
+    2.0
+   ],
+   [
+    "F2",
+    "tall",
+    "fader 2 body",
+    1.7920468970693335,
+    1.0
+   ],
+   [
+    "board",
+    "board",
+    "case",
+    24.824705587623264,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display bezel",
+    60.56288726098783,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display plate A",
+    49.52513414838413,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "fader 2 body",
+    15.231343648696397,
+    1.0
+   ],
+   [
+    "board",
+    "board",
+    "fader 3 body",
+    15.231343648696397,
+    1.0
+   ],
+   [
+    "board",
+    "board",
+    "fader 4 body",
+    15.231343648696397,
+    1.0
+   ],
+   [
+    "board",
+    "board",
+    "button 2 nut",
+    36.6009095727343,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "button 2 body",
+    22.40100211612306,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "button 3 nut",
+    36.6009095727343,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "button 3 body",
+    22.40100211612306,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "button 4 nut",
+    36.6009095727343,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "button 4 body",
+    22.40100211612306,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display 2 board",
+    61.95474568969204,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display 2 back parts",
+    63.452821901045375,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display 2 plug",
+    53.96455331082736,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display 3 board",
+    61.95474568969204,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display 3 back parts",
+    63.452821901045375,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display 3 plug",
+    53.96455331082736,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display 4 board",
+    61.95474568969204,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display 4 back parts",
+    63.452821901045375,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display 4 plug",
+    53.96455331082736,
+    5.0
+   ],
+   [
+    "floor",
+    "floor",
+    "fader 1 body",
+    13.75145958049005,
+    1.0
+   ],
+   [
+    "floor",
+    "floor",
+    "fader 2 body",
+    13.75145958049005,
+    1.0
+   ],
+   [
+    "floor",
+    "floor",
+    "fader 3 body",
+    13.75145958049005,
+    1.0
+   ],
+   [
+    "floor",
+    "floor",
+    "fader 4 body",
+    13.75145958049005,
+    1.0
+   ],
+   [
+    "floor",
+    "floor",
+    "fader 5 body",
+    13.75145958049005,
+    1.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 1 nut",
+    44.200909572734304,
+    3.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 1 body",
+    30.00100211612306,
+    3.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 2 nut",
+    44.200909572734304,
+    3.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 2 body",
+    30.00100211612306,
+    3.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 3 nut",
+    44.200909572734304,
+    3.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 3 body",
+    30.00100211612306,
+    3.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 4 nut",
+    44.200909572734304,
+    3.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 4 body",
+    30.00100211612306,
+    3.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 5 nut",
+    44.200909572734304,
+    3.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 5 body",
+    30.00100211612306,
+    3.0
+   ]
+  ],
+  "clearances": {
+   "fader body lowest point above the floor (mm)": 13.75145958049005,
+   "button body lowest point above the floor (mm)": 30.00100211612306,
+   "button thread spare (mm)": 3.0,
+   "fader body over the board: lowest point above the board top (mm)": 15.231343648696397,
+   "button body over the board: lowest point above the board top (mm)": 22.40100211612306,
+   "display plug lowest point above the board top (mm)": 53.96455331082736
+  },
+  "headroom": {
+   "J204 BUTTON LED": [
+    29.045058269910776,
+    "case",
+    23.045058269910776,
+    4.0
+   ],
+   "J105 MOTOR": [
+    50.489945470482205,
+    "case",
+    44.489945470482205,
+    4.0
+   ],
+   "J504 BUTTON LED": [
+    16.406967730981897,
+    "fader 1 body",
+    10.406967730981897,
+    1.0
+   ],
+   "J403 SWITCH": [
+    26.605256754064314,
+    "case",
+    20.605256754064314,
+    4.0
+   ],
+   "J502 DISPLAY": [
+    7.048083500885555,
+    "fader 4 body",
+    1.0480835008855536,
+    1.0
+   ],
+   "J202 DISPLAY": [
+    7.048083500885555,
+    "fader 3 body",
+    1.0480835008855536,
+    1.0
+   ],
+   "J303 SWITCH": [
+    16.825076714221517,
+    "fader 3 body",
+    10.825076714221513,
+    1.0
+   ],
+   "J305 MOTOR": [
+    31.533422332141917,
+    "case",
+    25.533422332141917,
+    4.0
+   ],
+   "J101 FADER": [
+    40.369945470482186,
+    "case",
+    34.369945470482186,
+    4.0
+   ],
+   "J104 BUTTON LED": [
+    41.59994547048222,
+    "case",
+    35.59994547048222,
+    4.0
+   ],
+   "J503 SWITCH": [
+    16.825076714221517,
+    "fader 4 body",
+    10.825076714221513,
+    1.0
+   ],
+   "J405 MOTOR": [
+    25.559909296462003,
+    "button 1 body",
+    19.559909296462003,
+    4.0
+   ],
+   "J205 MOTOR": [
+    35.249945470482196,
+    "case",
+    29.249945470482196,
+    4.0
+   ],
+   "J304 BUTTON LED": [
+    22.710307517748028,
+    "button 1 body",
+    16.710307517748028,
+    4.0
+   ],
+   "J301 FADER": [
+    22.894416011208158,
+    "button 5 body",
+    16.894416011208158,
+    4.0
+   ],
+   "J103 SWITCH": [
+    28.408447001892164,
+    "case",
+    22.408447001892164,
+    4.0
+   ],
+   "J401 FADER": [
+    22.7875095047456,
+    "button 5 body",
+    16.7875095047456,
+    4.0
+   ],
+   "J302 DISPLAY": [
+    7.048083500885555,
+    "fader 3 body",
+    1.0480835008855536,
+    1.0
+   ],
+   "J402 DISPLAY": [
+    21.866321017137928,
+    "case",
+    15.866321017137928,
+    4.0
+   ],
+   "J102 DISPLAY": [
+    7.048083500885555,
+    "fader 3 body",
+    1.0480835008855536,
+    1.0
+   ],
+   "J501 FADER": [
+    16.94804994458611,
+    "fader 4 body",
+    10.948049944586106,
+    1.0
+   ],
+   "J505 MOTOR": [
+    17.65637575148616,
+    "fader 1 body",
+    11.65637575148616,
+    1.0
+   ],
+   "J404 BUTTON LED": [
+    18.548810051846345,
+    "fader 1 body",
+    12.548810051846342,
+    1.0
+   ],
+   "J201 FADER": [
+    29.045058269910776,
+    "case",
+    23.045058269910776,
+    4.0
+   ],
+   "J203 SWITCH": [
+    16.825076714221517,
+    "fader 3 body",
+    10.825076714221513,
+    1.0
+   ]
+  },
+  "coplanarity": [
+   1.2434497875801753e-14,
+   1,
+   {
+    "front ledge": true,
+    "bend lip": true,
+    "left side ledge": true,
+    "right side ledge": true,
+    "rib 1": true,
+    "rib 2": true,
+    "rib 3": true,
+    "rib 4": true,
+    "rear cross rib, channel 1": true,
+    "rear cross rib, channel 2": true,
+    "rear cross rib, channel 3": true,
+    "rear cross rib, channel 4": true,
+    "rear cross rib, channel 5": true,
+    "boss at s -57, t 158": true,
+    "boss at s -19, t 158": true,
+    "boss at s 19, t 158": true,
+    "boss at s 57, t 158": true,
+    "post at s -57, t 73": true,
+    "post at s -57, t 120": true,
+    "post at s -19, t 67": true,
+    "post at s 19, t 67": true,
+    "post at s 57, t 73": true,
+    "post at s 57, t 120": true,
+    "seam land at s 57, left": true,
+    "seam land at s 57, right": true
+   }
+  ],
+  "printed_plates": {
+   "solids": {
+    "fader plate": {
+     "valid": true,
+     "solids": 1,
+     "shells": 1
+    },
+    "display plate": {
+     "valid": true,
+     "solids": 1,
+     "shells": 1
+    },
+    "channel strip": {
+     "valid": true,
+     "solids": 1,
+     "shells": 1
+    },
+    "bench leg": {
+     "valid": true,
+     "solids": 1,
+     "shells": 1
+    },
+    "bezel test": {
+     "valid": true,
+     "solids": 1,
+     "shells": 1
+    }
+   },
+   "hits": [],
+   "legs": {
+    "fader plate": {
+     "ok": 24,
+     "holes": 24,
+     "want": 10,
+     "want_blocked": [],
+     "blocked": []
+    },
+    "display plate": {
+     "ok": 10,
+     "holes": 10,
+     "want": 4,
+     "want_blocked": [],
+     "blocked": []
+    }
+   },
+   "bench": {
+    "under the faders and buttons, pins as modelled": 18.5,
+    "under the faders, pins at full length": 18.5,
+    "under the display plugs": 25.3
+   }
+  }
+ },
+ "other": {
+  "buttons": "below",
+  "front_h": 26.0,
+  "binding": [
+   "J504 BUTTON LED",
+   "fader 1 body",
+   0.118896703967458
+  ],
+  "W": 222.6,
+  "D": 246.28558563877502,
+  "H_rear": 111.22511564357033,
+  "pitch": 38.0,
+  "supports": {
+   "front": [
+    "cross rib",
+    15.25
+   ],
+   "rear": [
+    "bend lip",
+    14.5
+   ]
+  },
+  "xribs": [
+   [
+    33.25,
+    36.25,
+    "front"
+   ]
+  ],
+  "seams": {
+   "fader plate": [
+    57.0
+   ],
+   "display plate": [
+    57.0
+   ]
+  },
+  "split_ok": {
+   "fader plate": true,
+   "display plate": true
+  },
+  "straddle": {
+   "fader plate": [],
+   "display plate": []
+  },
+  "inserts": {
+   "fader plate": 24,
+   "display plate": 10,
+   "board": 4,
+   "total": 38
+  },
+  "printed_fit": {
+   "case": [
+    222.60000019999998,
+    246.28558583877503,
+    111.22511584357032,
+    true
+   ],
+   "display bezel (print orientation)": [
+    204.82000000000002,
+    34.300000000000004,
+    6.500000000000003,
+    true
+   ],
+   "printed fader plate": [
+    216.0,
+    193.0,
+    3.000000000000001,
+    true
+   ],
+   "printed display plate": [
+    216.0,
+    61.59192748960944,
+    3.0,
+    true
+   ],
+   "printed channel strip": [
+    38.0,
+    193.0,
+    3.0,
+    true
+   ],
+   "printed bench leg": [
+    16.0,
+    16.0,
+    45.0,
+    true
+   ],
+   "printed bezel test": [
+    40.500000000000014,
+    34.30000000000001,
+    6.500000000000007,
+    true
+   ]
+  },
+  "solids": {
+   "case": {
+    "valid": true,
+    "solids": 1,
+    "shells": 1
+   },
+   "display bezel (print orientation)": {
+    "valid": true,
+    "solids": 1,
+    "shells": 1
+   }
+  },
+  "front_edge": {
+   "lip flat strip between fillet and plate pocket": 3.1163043870580527,
+   "wall round the plate pocket's front edge": 4.347777480404861,
+   "front wall behind the step-back": 4.851801898003606,
+   "wall at a front corner, at the floor": 3.0027378762315364,
+   "side wall behind the step-back": 3.0,
+   "overhang of the front face, deg from vertical": 19.320698575394598,
+   "overhang of the plinth chamfer, deg from vertical": 0.0
+  },
+  "tipping": {
+   "lever tip at the front of travel, y": 70.61695920357431,
+   "lever tip height above the desk": 40.16584219519325,
+   "front foot line, y": 21.2,
+   "footprint's front edge, y": 7.199999999999998,
+   "plate-normal push meets the desk, y": 76.2619001922113,
+   "margin, plate-normal push": 55.0619001922113,
+   "margin, vertical push": 49.41695920357431
+  },
+  "footprint": [
+   7.199999999999998,
+   245.28558563877502,
+   110.3
+  ],
+  "laser_fit": {
+   "fader-plate-A": [
+    169.05,
+    193.14999999999998,
+    true,
+    true,
+    true
+   ],
+   "fader-plate-B": [
+    55.050000000000004,
+    193.14999999999998,
+    true,
+    true,
+    true
+   ],
+   "display-plate-A": [
+    169.05,
+    61.741927489609445,
+    true,
+    true,
+    true
+   ],
+   "display-plate-B": [
+    55.050000000000004,
+    61.741927489609445,
+    true,
+    true,
+    true
+   ],
+   "coupon-fader-slot": [
+    34.15,
+    137.55,
+    true,
+    true,
+    true
+   ],
+   "coupon-button-hole": [
+    28.15,
+    34.15,
+    true,
+    true,
+    true
+   ],
+   "coupon-kerf-comb": [
+    90.0,
+    36.0,
+    true,
+    true,
+    true
+   ]
+  },
+  "hits": [],
+  "gaps": [
+   [
+    "J204 BUTTON LED",
+    "plug",
+    "case",
+    19.045058269910776,
+    4.0
+   ],
+   [
+    "J105 MOTOR",
+    "plug",
+    "case",
+    40.4899454704822,
+    4.0
+   ],
+   [
+    "J105 MOTOR",
+    "plug",
+    "display bezel",
+    56.41866824231112,
+    4.0
+   ],
+   [
+    "J105 MOTOR",
+    "plug",
+    "display 1 board",
+    54.018668242311115,
+    4.0
+   ],
+   [
+    "J105 MOTOR",
+    "plug",
+    "display 1 back parts",
+    53.452821901045375,
+    4.0
+   ],
+   [
+    "J105 MOTOR",
+    "plug",
+    "display 1 plug",
+    48.18949457070496,
+    4.0
+   ],
+   [
+    "J105 MOTOR",
+    "plug",
+    "display 2 board",
+    54.018668242311115,
+    4.0
+   ],
+   [
+    "J105 MOTOR",
+    "plug",
+    "display 2 back parts",
+    53.452821901045375,
+    4.0
+   ],
+   [
+    "J504 BUTTON LED",
+    "plug",
+    "case",
+    16.00032966990875,
+    4.0
+   ],
+   [
+    "J504 BUTTON LED",
+    "plug",
+    "fader 1 body",
+    1.1188967039674687,
+    1.0
+   ],
+   [
+    "J504 BUTTON LED",
+    "plug",
+    "fader 2 body",
+    1.1188967039674687,
+    1.0
+   ],
+   [
+    "J403 SWITCH",
+    "plug",
+    "case",
+    16.60525675406432,
+    4.0
+   ],
+   [
+    "J502 DISPLAY",
+    "plug",
+    "fader 4 body",
+    16.41054509347171,
+    1.0
+   ],
+   [
+    "J202 DISPLAY",
+    "plug",
+    "fader 3 body",
+    16.41054509347172,
+    1.0
+   ],
+   [
+    "J303 SWITCH",
+    "plug",
+    "fader 3 body",
+    1.2710250653691162,
+    1.0
+   ],
+   [
+    "J305 MOTOR",
+    "plug",
+    "case",
+    21.533422332141903,
+    4.0
+   ],
+   [
+    "J305 MOTOR",
+    "plug",
+    "fader 1 body",
+    11.940060393215045,
+    1.0
+   ],
+   [
+    "J305 MOTOR",
+    "plug",
+    "fader 2 body",
+    11.940060393215045,
+    1.0
+   ],
+   [
+    "J101 FADER",
+    "plug",
+    "case",
+    30.369945470482193,
+    4.0
+   ],
+   [
+    "J101 FADER",
+    "plug",
+    "display bezel",
+    50.562887260987814,
+    4.0
+   ],
+   [
+    "J101 FADER",
+    "plug",
+    "display plate A",
+    42.890314069714,
+    4.0
+   ],
+   [
+    "J101 FADER",
+    "plug",
+    "display plate B",
+    42.89031406971403,
+    4.0
+   ],
+   [
+    "J101 FADER",
+    "plug",
+    "display 4 board",
+    51.95474568969207,
+    4.0
+   ],
+   [
+    "J101 FADER",
+    "plug",
+    "display 4 back parts",
+    53.452821901045375,
+    4.0
+   ],
+   [
+    "J101 FADER",
+    "plug",
+    "display 5 board",
+    51.95474568969207,
+    4.0
+   ],
+   [
+    "J101 FADER",
+    "plug",
+    "display 5 back parts",
+    53.452821901045375,
+    4.0
+   ],
+   [
+    "J101 FADER",
+    "plug",
+    "display 5 plug",
+    49.63287024367903,
+    4.0
+   ],
+   [
+    "J104 BUTTON LED",
+    "plug",
+    "case",
+    31.599945470482204,
+    4.0
+   ],
+   [
+    "J104 BUTTON LED",
+    "plug",
+    "display bezel",
+    50.562887260987814,
+    4.0
+   ],
+   [
+    "J104 BUTTON LED",
+    "plug",
+    "display plate A",
+    45.02073656302381,
+    4.0
+   ],
+   [
+    "J104 BUTTON LED",
+    "plug",
+    "display 1 board",
+    51.954745689692054,
+    4.0
+   ],
+   [
+    "J104 BUTTON LED",
+    "plug",
+    "display 1 plug",
+    51.8556687800591,
+    4.0
+   ],
+   [
+    "J104 BUTTON LED",
+    "plug",
+    "display 2 board",
+    51.954745689692054,
+    4.0
+   ],
+   [
+    "J503 SWITCH",
+    "plug",
+    "fader 4 body",
+    1.2710250653691162,
+    1.0
+   ],
+   [
+    "J405 MOTOR",
+    "plug",
+    "case",
+    19.391580011277455,
+    4.0
+   ],
+   [
+    "J405 MOTOR",
+    "plug",
+    "fader 1 body",
+    9.798218072350593,
+    1.0
+   ],
+   [
+    "J405 MOTOR",
+    "plug",
+    "fader 2 body",
+    9.798218072350593,
+    1.0
+   ],
+   [
+    "J205 MOTOR",
+    "plug",
+    "case",
+    25.249945470482196,
+    4.0
+   ],
+   [
+    "J205 MOTOR",
+    "plug",
+    "display plate A",
+    39.52513414838413,
+    4.0
+   ],
+   [
+    "J304 BUTTON LED",
+    "plug",
+    "case",
+    20.284014311637648,
+    4.0
+   ],
+   [
+    "J304 BUTTON LED",
+    "plug",
+    "fader 1 body",
+    10.690652372710783,
+    1.0
+   ],
+   [
+    "J304 BUTTON LED",
+    "plug",
+    "fader 2 body",
+    10.690652372710783,
+    1.0
+   ],
+   [
+    "J301 FADER",
+    "plug",
+    "case",
+    20.468122805097778,
+    4.0
+   ],
+   [
+    "J301 FADER",
+    "plug",
+    "fader 4 body",
+    10.874760866170917,
+    1.0
+   ],
+   [
+    "J301 FADER",
+    "plug",
+    "fader 5 body",
+    10.874760866170917,
+    1.0
+   ],
+   [
+    "J401 FADER",
+    "plug",
+    "case",
+    18.50476734430537,
+    4.0
+   ],
+   [
+    "J401 FADER",
+    "plug",
+    "fader 4 body",
+    8.91140540537851,
+    1.0
+   ],
+   [
+    "J401 FADER",
+    "plug",
+    "fader 5 body",
+    8.91140540537851,
+    1.0
+   ],
+   [
+    "J302 DISPLAY",
+    "plug",
+    "fader 3 body",
+    16.41054509347171,
+    1.0
+   ],
+   [
+    "J402 DISPLAY",
+    "plug",
+    "case",
+    11.866321017137931,
+    4.0
+   ],
+   [
+    "J102 DISPLAY",
+    "plug",
+    "case",
+    13.234637377900658,
+    4.0
+   ],
+   [
+    "J102 DISPLAY",
+    "plug",
+    "fader 3 body",
+    16.41054509347171,
+    1.0
+   ],
+   [
+    "J501 FADER",
+    "plug",
+    "case",
+    16.541411883512964,
+    4.0
+   ],
+   [
+    "J501 FADER",
+    "plug",
+    "fader 4 body",
+    1.3939982957337094,
+    1.0
+   ],
+   [
+    "J501 FADER",
+    "plug",
+    "fader 5 body",
+    1.3939982957337094,
+    1.0
+   ],
+   [
+    "J505 MOTOR",
+    "plug",
+    "case",
+    17.24973769041302,
+    4.0
+   ],
+   [
+    "J505 MOTOR",
+    "plug",
+    "fader 1 body",
+    7.656375751486156,
+    1.0
+   ],
+   [
+    "J505 MOTOR",
+    "plug",
+    "fader 2 body",
+    7.656375751486156,
+    1.0
+   ],
+   [
+    "J404 BUTTON LED",
+    "plug",
+    "case",
+    18.1421719907732,
+    4.0
+   ],
+   [
+    "J404 BUTTON LED",
+    "plug",
+    "fader 1 body",
+    8.548810051846338,
+    1.0
+   ],
+   [
+    "J404 BUTTON LED",
+    "plug",
+    "fader 2 body",
+    8.548810051846338,
+    1.0
+   ],
+   [
+    "J201 FADER",
+    "plug",
+    "case",
+    19.045058269910776,
+    4.0
+   ],
+   [
+    "J201 FADER",
+    "plug",
+    "display plate A",
+    39.525134148384126,
+    4.0
+   ],
+   [
+    "J201 FADER",
+    "plug",
+    "display plate B",
+    39.525134148384126,
+    4.0
+   ],
+   [
+    "J203 SWITCH",
+    "plug",
+    "fader 3 body",
+    1.2710250653691162,
+    1.0
+   ],
+   [
+    "C14",
+    "tall",
+    "case",
+    20.22494547048221,
+    2.0
+   ],
+   [
+    "C14",
+    "tall",
+    "display bezel",
+    36.562887260987814,
+    2.0
+   ],
+   [
+    "C14",
+    "tall",
+    "display plate A",
+    35.567369932892085,
+    2.0
+   ],
+   [
+    "C14",
+    "tall",
+    "display 3 board",
+    37.954745689692054,
+    2.0
+   ],
+   [
+    "C14",
+    "tall",
+    "display 3 back parts",
+    39.72917040357941,
+    2.0
+   ],
+   [
+    "F1",
+    "tall",
+    "case",
+    74.20620640729726,
+    2.0
+   ],
+   [
+    "F1",
+    "tall",
+    "display bezel",
+    68.551020934523,
+    2.0
+   ],
+   [
+    "F1",
+    "tall",
+    "display plate A",
+    72.551020934523,
+    2.0
+   ],
+   [
+    "F1",
+    "tall",
+    "display 2 board",
+    66.15102093452302,
+    2.0
+   ],
+   [
+    "F1",
+    "tall",
+    "display 2 back parts",
+    61.751020934523105,
+    2.0
+   ],
+   [
+    "F2",
+    "tall",
+    "fader 2 body",
+    11.929632912329993,
+    1.0
+   ],
+   [
+    "board",
+    "board",
+    "case",
+    20.82470558762327,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display bezel",
+    56.56288726098783,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display plate A",
+    45.525134148384126,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "fader 2 body",
+    7.11889670396747,
+    1.0
+   ],
+   [
+    "board",
+    "board",
+    "fader 3 body",
+    7.11889670396747,
+    1.0
+   ],
+   [
+    "board",
+    "board",
+    "fader 4 body",
+    7.11889670396747,
+    1.0
+   ],
+   [
+    "board",
+    "board",
+    "display 2 board",
+    57.95474568969207,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display 2 back parts",
+    59.452821901045375,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display 2 plug",
+    49.96455331082739,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display 3 board",
+    57.95474568969207,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display 3 back parts",
+    59.452821901045375,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display 3 plug",
+    49.96455331082739,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display 4 board",
+    57.95474568969207,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display 4 back parts",
+    59.452821901045375,
+    5.0
+   ],
+   [
+    "board",
+    "board",
+    "display 4 plug",
+    49.96455331082739,
+    5.0
+   ],
+   [
+    "floor",
+    "floor",
+    "fader 1 body",
+    13.822272783571957,
+    1.0
+   ],
+   [
+    "floor",
+    "floor",
+    "fader 2 body",
+    13.822272783571957,
+    1.0
+   ],
+   [
+    "floor",
+    "floor",
+    "fader 3 body",
+    13.822272783571957,
+    1.0
+   ],
+   [
+    "floor",
+    "floor",
+    "fader 4 body",
+    13.822272783571957,
+    1.0
+   ],
+   [
+    "floor",
+    "floor",
+    "fader 5 body",
+    13.822272783571957,
+    1.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 1 nut",
+    18.66387219916418,
+    3.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 1 body",
+    4.4639647425529345,
+    3.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 2 nut",
+    18.66387219916418,
+    3.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 2 body",
+    4.4639647425529345,
+    3.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 3 nut",
+    18.66387219916418,
+    3.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 3 body",
+    4.4639647425529345,
+    3.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 4 nut",
+    18.66387219916418,
+    3.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 4 body",
+    4.4639647425529345,
+    3.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 5 nut",
+    18.66387219916418,
+    3.0
+   ],
+   [
+    "floor",
+    "floor",
+    "button 5 body",
+    4.4639647425529345,
+    3.0
+   ]
+  ],
+  "clearances": {
+   "fader body lowest point above the floor (mm)": 13.822272783571957,
+   "button body lowest point above the floor (mm)": 4.4639647425529345,
+   "button thread spare (mm)": 3.0,
+   "fader body over the board: lowest point above the board top (mm)": 7.11889670396747,
+   "button body over the board: lowest point above the board top (mm)": null,
+   "display plug lowest point above the board top (mm)": 49.96455331082739
+  },
+  "headroom": {
+   "J204 BUTTON LED": [
+    25.045058269910776,
+    "case",
+    19.045058269910776,
+    4.0
+   ],
+   "J105 MOTOR": [
+    46.4899454704822,
+    "case",
+    40.4899454704822,
+    4.0
+   ],
+   "J504 BUTTON LED": [
+    7.11889670396747,
+    "fader 1 body",
+    1.1188967039674687,
+    1.0
+   ],
+   "J403 SWITCH": [
+    22.60525675406432,
+    "case",
+    16.60525675406432,
+    4.0
+   ],
+   "J502 DISPLAY": [
+    22.41054509347171,
+    "fader 4 body",
+    16.41054509347171,
+    1.0
+   ],
+   "J202 DISPLAY": [
+    22.41054509347172,
+    "fader 3 body",
+    16.41054509347172,
+    1.0
+   ],
+   "J303 SWITCH": [
+    7.271025065369118,
+    "fader 3 body",
+    1.2710250653691162,
+    1.0
+   ],
+   "J305 MOTOR": [
+    17.94006039321505,
+    "fader 1 body",
+    11.940060393215045,
+    1.0
+   ],
+   "J101 FADER": [
+    36.36994547048219,
+    "case",
+    30.369945470482193,
+    4.0
+   ],
+   "J104 BUTTON LED": [
+    37.599945470482204,
+    "case",
+    31.599945470482204,
+    4.0
+   ],
+   "J503 SWITCH": [
+    7.271025065369118,
+    "fader 4 body",
+    1.2710250653691162,
+    1.0
+   ],
+   "J405 MOTOR": [
+    15.798218072350595,
+    "fader 1 body",
+    9.798218072350593,
+    1.0
+   ],
+   "J205 MOTOR": [
+    31.249945470482196,
+    "case",
+    25.249945470482196,
+    4.0
+   ],
+   "J304 BUTTON LED": [
+    16.690652372710787,
+    "fader 1 body",
+    10.690652372710783,
+    1.0
+   ],
+   "J301 FADER": [
+    16.874760866170917,
+    "fader 4 body",
+    10.874760866170917,
+    1.0
+   ],
+   "J401 FADER": [
+    14.911405405378511,
+    "fader 4 body",
+    8.91140540537851,
+    1.0
+   ],
+   "J302 DISPLAY": [
+    22.41054509347171,
+    "fader 3 body",
+    16.41054509347171,
+    1.0
+   ],
+   "J402 DISPLAY": [
+    17.866321017137935,
+    "case",
+    11.866321017137931,
+    4.0
+   ],
+   "J102 DISPLAY": [
+    19.23463737790066,
+    "case",
+    13.234637377900658,
+    4.0
+   ],
+   "J501 FADER": [
+    7.393998295733711,
+    "fader 4 body",
+    1.3939982957337094,
+    1.0
+   ],
+   "J505 MOTOR": [
+    13.656375751486157,
+    "fader 1 body",
+    7.656375751486156,
+    1.0
+   ],
+   "J404 BUTTON LED": [
+    14.54881005184634,
+    "fader 1 body",
+    8.548810051846338,
+    1.0
+   ],
+   "J201 FADER": [
+    25.045058269910776,
+    "case",
+    19.045058269910776,
+    4.0
+   ],
+   "J203 SWITCH": [
+    7.271025065369118,
+    "fader 3 body",
+    1.2710250653691162,
+    1.0
+   ],
+   "J103 SWITCH": [
+    250.0,
+    "nothing",
+    250.0,
+    0.0
+   ]
+  },
+  "coplanarity": [
+   1.0658141036401503e-14,
+   1,
+   {
+    "front ledge": true,
+    "bend lip": true,
+    "left side ledge": true,
+    "right side ledge": true,
+    "rib 1": true,
+    "rib 2": true,
+    "rib 3": true,
+    "rib 4": true,
+    "front cross rib, channel 1": true,
+    "front cross rib, channel 2": true,
+    "front cross rib, channel 3": true,
+    "front cross rib, channel 4": true,
+    "front cross rib, channel 5": true,
+    "boss at s -57, t 35": true,
+    "boss at s -19, t 35": true,
+    "boss at s 19, t 35": true,
+    "boss at s 57, t 35": true,
+    "post at s -57, t 73": true,
+    "post at s -57, t 120": true,
+    "post at s -19, t 67": true,
+    "post at s 19, t 67": true,
+    "post at s 57, t 73": true,
+    "post at s 57, t 120": true,
+    "seam land at s 57, left": true,
+    "seam land at s 57, right": true
+   }
+  ],
+  "printed_plates": {
+   "solids": {
+    "fader plate": {
+     "valid": true,
+     "solids": 1,
+     "shells": 1
+    },
+    "display plate": {
+     "valid": true,
+     "solids": 1,
+     "shells": 1
+    },
+    "channel strip": {
+     "valid": true,
+     "solids": 1,
+     "shells": 1
+    },
+    "bench leg": {
+     "valid": true,
+     "solids": 1,
+     "shells": 1
+    },
+    "bezel test": {
+     "valid": true,
+     "solids": 1,
+     "shells": 1
+    }
+   },
+   "hits": [],
+   "legs": {
+    "fader plate": {
+     "ok": 24,
+     "holes": 24,
+     "want": 10,
+     "want_blocked": [],
+     "blocked": []
+    },
+    "display plate": {
+     "ok": 10,
+     "holes": 10,
+     "want": 4,
+     "want_blocked": [],
+     "blocked": []
+    }
+   },
+   "bench": {
+    "under the faders and buttons, pins as modelled": 18.5,
+    "under the faders, pins at full length": 18.5,
+    "under the display plugs": 25.3
+   }
+  }
+ },
+ "sizes": [
+  {
+   "buttons": "above",
+   "headers": "right_angle",
+   "pins": "trimmed",
+   "W": 222.6,
+   "D": 246.28558563877502,
+   "front_h": 29.5,
+   "H_rear": 114.72511564357033,
+   "binding": [
+    "F2",
+    "fader 2 body",
+    0.2920468970693548
+   ],
+   "depth": 21.0
+  },
+  {
+   "buttons": "above",
+   "headers": "right_angle",
+   "pins": "full",
+   "W": 222.6,
+   "D": 246.28558563877502,
+   "front_h": 30.0,
+   "H_rear": 115.22511564357033,
+   "binding": [
+    "J102 DISPLAY",
+    "fader 3 body",
+    0.04808350088556068
+   ],
+   "depth": 26.5
+  },
+  {
+   "buttons": "above",
+   "headers": "straight",
+   "pins": "trimmed",
+   "W": 222.6,
+   "D": 246.28558563877502,
+   "front_h": 44.5,
+   "H_rear": 129.72511564357035,
+   "binding": [
+    "J102 DISPLAY",
+    "fader 3 body",
+    0.027182105744948615
+   ],
+   "depth": 21.0
+  },
+  {
+   "buttons": "above",
+   "headers": "straight",
+   "pins": "full",
+   "W": 222.6,
+   "D": 246.28558563877502,
+   "front_h": 44.5,
+   "H_rear": 129.72511564357035,
+   "binding": [
+    "J102 DISPLAY",
+    "fader 3 body",
+    0.027182105744948615
+   ],
+   "depth": 26.5
+  },
+  {
+   "buttons": "below",
+   "headers": "right_angle",
+   "pins": "trimmed",
+   "W": 222.6,
+   "D": 246.28558563877502,
+   "front_h": 25.0,
+   "H_rear": 110.22511564357033,
+   "binding": [
+    "floor",
+    "button 1 body",
+    0.46396474255293185
+   ],
+   "depth": 21.0
+  },
+  {
+   "buttons": "below",
+   "headers": "right_angle",
+   "pins": "full",
+   "W": 222.6,
+   "D": 246.28558563877502,
+   "front_h": 26.0,
+   "H_rear": 111.22511564357033,
+   "binding": [
+    "J504 BUTTON LED",
+    "fader 1 body",
+    0.118896703967458
+   ],
+   "depth": 26.5
+  },
+  {
+   "buttons": "below",
+   "headers": "straight",
+   "pins": "trimmed",
+   "W": 222.6,
+   "D": 246.28558563877502,
+   "front_h": 43.5,
+   "H_rear": 128.72511564357035,
+   "binding": [
+    "J504 BUTTON LED",
+    "fader 2 body",
+    0.06537108204610576
+   ],
+   "depth": 21.0
+  },
+  {
+   "buttons": "below",
+   "headers": "straight",
+   "pins": "full",
+   "W": 222.6,
+   "D": 246.28558563877502,
+   "front_h": 49.0,
+   "H_rear": 134.22511564357035,
+   "binding": [
+    "J504 BUTTON LED",
+    "fader 2 body",
+    0.1188967039674722
+   ],
+   "depth": 26.5
+  }
+ ],
+ "displays": [
+  {
+   "display": "1.3",
+   "pitch": 38.0,
+   "W": 222.6,
+   "D": 246.28558563877502,
+   "H_rear": 115.22511564357033,
+   "plates": {
+    "fader plate": [
+     216.0,
+     193.0
+    ],
+    "display plate": [
+     216.0,
+     61.59192748960944
+    ]
+   },
+   "pieces": {
+    "fader plate": 2,
+    "display plate": 2
+   },
+   "case_fits_p1s": true
+  },
+  {
+   "display": "0.96",
+   "pitch": 30.0,
+   "W": 182.4,
+   "D": 243.29539325991036,
+   "H_rear": 110.0459505189715,
+   "plates": {
+    "fader plate": [
+     175.8,
+     193.0
+    ],
+    "display plate": [
+     175.8,
+     55.61154273188011
+    ]
+   },
+   "pieces": {
+    "fader plate": 2,
+    "display plate": 1
+   },
+   "case_fits_p1s": true
+  }
+ ]
+}

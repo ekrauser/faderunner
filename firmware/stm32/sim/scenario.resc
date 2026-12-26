@@ -1,0 +1,440 @@
+# The loader and the firmware on an emulated board: `make sim`. The Makefile
+# sets $loader_elf, $image, $stub, $whole, $cut, $uart, $app, $loader and
+# $hang. After each step this prints the boost enable pin (PB11), then the
+# FAULT LED; sim/check.py reads those, the console text ($uart), what the
+# firmware sent on the app's port ($app) and what the loader answered
+# ($loader).
+#
+# Flash starts as `make recover` leaves it: the loader, then the firmware.
+# The chip starts in the loader, which checks the firmware and jumps to it,
+# and everything up to the three hangs in a row is the firmware's story.
+# From there on it is the loader's: firmware that hangs at every start, a
+# wrong file, a load cut off by a power cut, a whole load, and two trips
+# into the chip's own loader.
+#
+# There is no fader and no display here: no motor moves a wiper and no
+# display answers.
+#
+# Voltages are in microvolts at the chip's pin. Channel 5 is the barrel jack
+# through its divide-by-five, 15 the USB-C CC reading, 17 the chip's own
+# reference, 10 to 14 the wipers.
+
+mach create "faderunner"
+machine LoadPlatformDescription $ORIGIN/faderunner.repl
+sysbus.usart1 CreateFileBackend $uart true
+sysbus.usart2 CreateFileBackend $app true
+sysbus.usart3 CreateFileBackend $loader true
+
+# What the Windows app would send, on the app's port. `app_says` adds the
+# checksum (CRC-16/CCITT-FALSE, docs/protocol.md) and the newline; `app_raw`
+# sends the line as given, for one that is wrong.
+python
+"""
+def mc_app_raw(line):
+    uart = self.Machine["sysbus.usart2"]
+    for c in line:
+        uart.WriteChar(ord(c))
+    uart.WriteChar(10)
+
+def mc_console_types(text):
+    uart = self.Machine["sysbus.usart1"]
+    for c in text:
+        uart.WriteChar(ord(c))
+    uart.WriteChar(13)
+
+def framed(body):
+    crc = 0xFFFF
+    for c in body:
+        crc ^= ord(c) << 8
+        for _ in range(8):
+            crc = ((crc << 1) ^ 0x1021) & 0xFFFF if crc & 0x8000 else (crc << 1) & 0xFFFF
+    return "%s*%04X" % (body, crc)
+
+def mc_app_says(body):
+    mc_app_raw(framed(body))
+
+# What a PC would send the loader, on the loader's port (docs/loader.md).
+def mc_loader_says(body):
+    uart = self.Machine["sysbus.usart3"]
+    for c in framed(body):
+        uart.WriteChar(ord(c))
+    uart.WriteChar(10)
+
+# Renode's models keep no record of why the chip was reset. It is kept
+# here, in two words of the factory memory (sim/faderunner.repl). This runs
+# after every reset: one that no program asked for is the watchdog's.
+def mc_after_reset():
+    bus = self.Machine.SystemBus
+    if bus.ReadDoubleWord(0x1FFFF008) == 0:
+        bus.WriteDoubleWord(0x1FFFF004, bus.ReadDoubleWord(0x1FFFF004) | 0x24000000)
+    bus.WriteDoubleWord(0x1FFFF008, 0)
+
+# Power taken away and given back: RAM is lost, and the record says power-up.
+def mc_power_cut():
+    bus = self.Machine.SystemBus
+    self.Machine["sysbus.sram"].ZeroAll()
+    bus.WriteDoubleWord(0x1FFFF004, 0x0C000000)
+    bus.WriteDoubleWord(0x1FFFF008, 1)
+"""
+
+# Renode's clock model has no 48 MHz oscillator: report it ready, and report
+# the clock switch as done.
+sysbus.rcc AddAfterReadDoubleWordHook 0x34 "value = value | 0x30000"
+sysbus.rcc AddAfterReadDoubleWordHook 0x04 "value = (value & ~0xC) | ((value & 0x3) << 2)"
+
+# The record of resets (RCC_CSR, bits 25 and up): read from where it is kept
+# above, cleared when a program writes the bit that clears it, and added to
+# when a program asks the processor for a reset.
+sysbus.rcc AddAfterReadDoubleWordHook 0x24 "value = (value & 0x01FFFFFF) | self.GetMachine().SystemBus.ReadDoubleWord(0x1FFFF004)"
+sysbus AddWatchpointHook 0x40021024 4 Write "if value & 0x01000000: self.WriteDoubleWord(0x1FFFF004, 0)"
+sysbus AddWatchpointHook 0xE000ED0C 4 Write "if (value >> 16) == 0x05FA and (value & 4): self.WriteDoubleWord(0x1FFFF004, self.ReadDoubleWord(0x1FFFF004) | 0x14000000); self.WriteDoubleWord(0x1FFFF008, 1)"
+
+macro inputs
+"""
+    sysbus WriteDoubleWord 0x1FFFF7AC 0x01234567
+    sysbus WriteDoubleWord 0x1FFFF7B0 0x89ABCDEF
+    sysbus WriteDoubleWord 0x1FFFF7B4 0x00C0FFEE
+    sysbus WriteWord 0x1FFFF7BA 1520
+    sysbus.adc SetVoltage 1225000 17
+    sysbus.adc SetVoltage 0 10
+    sysbus.adc SetVoltage 550000 11
+    sysbus.adc SetVoltage 1100000 12
+    sysbus.adc SetVoltage 1650000 13
+    sysbus.adc SetVoltage 2200000 14
+    sysbus.gpioPortA OnGPIO 15 true
+    sysbus.gpioPortC OnGPIO 10 true
+    sysbus.gpioPortC OnGPIO 11 true
+    sysbus.gpioPortC OnGPIO 12 true
+    sysbus.gpioPortD OnGPIO 2 true
+"""
+
+macro pins
+"""
+    sysbus.gpioPortB.boostEnable State
+    sysbus.gpioPortF.faultLed State
+"""
+
+# Fader 1's two driver inputs as its timer has them (TIM3 compare 1 and 2:
+# 0x7D0 is held high, 0 held low), then how many touch readings have been
+# started so far.
+macro motor
+"""
+    echo "motor:"
+    sysbus ReadDoubleWord 0x40000434
+    sysbus ReadDoubleWord 0x40000438
+    sysbus ReadDoubleWord 0x400243F8
+"""
+
+# Button LED 1 three times, 3.1 ms apart: its dimming cycle is 8 ms long.
+macro led
+"""
+    echo "led:"
+    sysbus.gpioPortB.buttonLed1 State
+    emulation RunFor "0.0031"
+    echo "led:"
+    sysbus.gpioPortB.buttonLed1 State
+    emulation RunFor "0.0031"
+    echo "led:"
+    sysbus.gpioPortB.buttonLed1 State
+"""
+
+# The LINK LED three times, 0.3 s apart. It blinks at 1 Hz with no app, so
+# three readings that are all lit mean it is on and not blinking.
+macro link
+"""
+    echo "link:"
+    sysbus.gpioPortF.linkLed State
+    emulation RunFor "0.3"
+    echo "link:"
+    sysbus.gpioPortF.linkLed State
+    emulation RunFor "0.3"
+    echo "link:"
+    sysbus.gpioPortF.linkLed State
+"""
+
+# The outputs that have to stay off while the loader runs: the boost enable,
+# fader 1's first driver input, button LED 1 and the master's button LED.
+macro off
+"""
+    echo "off:"
+    sysbus.gpioPortB.boostEnable State
+    sysbus.gpioPortC.driver1In1 State
+    sysbus.gpioPortB.buttonLed1 State
+    sysbus.gpioPortA.buttonLedM State
+"""
+
+# The two status LEDs four times, 0.3 s apart. In the loader they take turns.
+macro turns
+"""
+    echo "turns:"
+    sysbus.gpioPortF.linkLed State
+    sysbus.gpioPortF.faultLed State
+    emulation RunFor "0.3"
+    sysbus.gpioPortF.linkLed State
+    sysbus.gpioPortF.faultLed State
+    emulation RunFor "0.3"
+    sysbus.gpioPortF.linkLed State
+    sysbus.gpioPortF.faultLed State
+    emulation RunFor "0.3"
+    sysbus.gpioPortF.linkLed State
+    sysbus.gpioPortF.faultLed State
+"""
+
+# How many times the stand-in for the chip's loader has started, and how
+# many pages have been erased since the last reset.
+macro counts
+"""
+    echo "counts:"
+    sysbus ReadDoubleWord 0x1FFFF00C
+    sysbus ReadDoubleWord 0x400223F8
+"""
+
+# Renode runs this after every reset of the machine, the watchdog's included.
+# A reset keeps what is in flash and in RAM and forgets the input voltages.
+# The port and barrel values here are the ones in force when the resets
+# below happen: a 1.5 A port and an empty jack.
+macro reset
+"""
+    after_reset
+    runMacro $inputs
+    sysbus.adc SetVoltage 460000 15
+    sysbus.adc SetVoltage 60000 5
+"""
+
+# Flash as `make recover` leaves it, the stand-in for the chip's loader, and
+# a chip that has just been given power.
+sysbus LoadELF $loader_elf
+sysbus LoadBinary $image 0x08004000
+sysbus LoadBinary $stub 0x1FFFC800
+power_cut
+sysbus WriteDoubleWord 0x1FFFF008 0
+runMacro $inputs
+
+# A 3 A port, nothing in the barrel jack.
+sysbus.adc SetVoltage 840000 15
+sysbus.adc SetVoltage 60000 5
+
+emulation RunFor "0.9"
+runMacro $pins
+emulation RunFor "0.2"
+runMacro $pins
+emulation RunFor "1.4"
+
+# A 5 V adapter goes into the barrel jack, and comes out.
+sysbus.adc SetVoltage 1000000 5
+emulation RunFor "0.01"
+runMacro $pins
+emulation RunFor "0.5"
+runMacro $pins
+sysbus.adc SetVoltage 60000 5
+emulation RunFor "0.09"
+runMacro $pins
+emulation RunFor "0.05"
+runMacro $pins
+
+# The 12 V supply goes in, and is pulled out through 6 V.
+sysbus.adc SetVoltage 2420000 5
+emulation RunFor "0.5"
+runMacro $pins
+sysbus.adc SetVoltage 1200000 5
+emulation RunFor "0.01"
+runMacro $pins
+sysbus.adc SetVoltage 60000 5
+emulation RunFor "0.09"
+runMacro $pins
+emulation RunFor "0.05"
+runMacro $pins
+
+# The port drops to 0.5 A, then comes back at 1.5 A.
+sysbus.adc SetVoltage 210000 15
+emulation RunFor "0.05"
+runMacro $pins
+sysbus.adc SetVoltage 460000 15
+emulation RunFor "0.05"
+runMacro $pins
+
+# b and Enter on the console, twice.
+console_types "b"
+emulation RunFor "0.05"
+runMacro $pins
+console_types "b"
+emulation RunFor "0.3"
+runMacro $pins
+
+# cal 1 with no fader there. The motor is driven one way, then the other,
+# each until the reading has stood still for 0.2 s, and calibration gives up.
+# No touch reading is started while it is driven.
+runMacro $motor
+console_types "cal 1"
+emulation RunFor "0.05"
+runMacro $motor
+emulation RunFor "0.1"
+runMacro $motor
+emulation RunFor "0.15"
+runMacro $motor
+emulation RunFor "0.3"
+runMacro $motor
+emulation RunFor "0.2"
+runMacro $motor
+
+# The app connects on the other port: the handshake, a keep-alive, a line
+# with a bad checksum, then what it says about a channel and the meters.
+runMacro $link
+app_says "HELLO,3"
+emulation RunFor "0.05"
+runMacro $link
+app_says "PING"
+app_raw "PING*0000"
+app_says "SLOT,1,1,500,0,0,Firefox"
+app_says "METER,0,0,40,60,0,0,0,0,0,0"
+emulation RunFor "1.2"
+runMacro $pins
+
+# The master's button goes down and comes up; then the app lights button
+# LED 1, dims it, and puts it out.
+sysbus.gpioPortD OnGPIO 2 false
+emulation RunFor "0.1"
+sysbus.gpioPortD OnGPIO 2 true
+emulation RunFor "0.1"
+runMacro $led
+app_says "LED,1,2,100"
+emulation RunFor "0.05"
+runMacro $led
+app_says "LED,1,2,50"
+emulation RunFor "0.05"
+runMacro $led
+app_says "LED,1,1,100"
+emulation RunFor "0.05"
+runMacro $led
+app_says "LED,1,2,100"
+
+# The app stops without a word: no PING for 6 s, and the link is dropped.
+# The button LED it left lit goes dark.
+emulation RunFor "5.5"
+runMacro $link
+runMacro $led
+app_says "PING"
+emulation RunFor "1.2"
+
+# Buttons 1 and 3 held; a finger on lever 2.
+sysbus.gpioPortA OnGPIO 15 false
+sysbus.gpioPortC OnGPIO 11 false
+sysbus WriteDoubleWord 0x400243E4 1400
+emulation RunFor "1.5"
+runMacro $pins
+
+# The firmware hangs: the processor is sent to spin in the default handler.
+# The pin stays where it was until the watchdog resets the chip.
+cpu PC $hang
+emulation RunFor "0.15"
+runMacro $pins
+emulation RunFor "0.2"
+runMacro $pins
+emulation RunFor "1.2"
+runMacro $pins
+
+# The tick stops (SysTick switched off) with the loop still running. The loop
+# feeds the watchdog only as the tick moves, so this ends in a reset too.
+sysbus WriteDoubleWord 0xE000E010 0x4
+emulation RunFor "0.15"
+runMacro $pins
+emulation RunFor "0.2"
+runMacro $pins
+emulation RunFor "1.2"
+runMacro $pins
+
+# The firmware runs on for six seconds, long enough for it to tell the loader
+# it is well: the two watchdog resets above no longer count. Then it hangs
+# three times, each within a second of starting. Twice the loader starts it
+# again. The third time the loader keeps the chip, with everything off, and
+# says why; RUN then starts the firmware, which has done nothing wrong.
+emulation RunFor "6.0"
+cpu PC $hang
+emulation RunFor "0.8"
+cpu PC $hang
+emulation RunFor "0.8"
+cpu PC $hang
+emulation RunFor "0.8"
+runMacro $off
+loader_says "INFO"
+emulation RunFor "0.1"
+loader_says "RUN"
+emulation RunFor "1.5"
+runMacro $pins
+
+# "loader" and Enter on the console: the boost goes off at once and the chip
+# is reset 50 ms later. The loader finds the word the firmware left and
+# stays: its two LEDs take turns, and everything else is off.
+console_types "loader"
+emulation RunFor "0.03"
+runMacro $pins
+emulation RunFor "0.5"
+runMacro $off
+runMacro $turns
+loader_says "INFO"
+emulation RunFor "0.1"
+
+# A file that is not firmware: refused at its first block, nothing erased.
+# RUN then starts the firmware that was there all along.
+loader_says "BEGIN,2000"
+emulation RunFor "0.01"
+loader_says "DATA,0,00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF00112233445566778899AABBCCDDEEFF"
+emulation RunFor "0.01"
+runMacro $counts
+loader_says "RUN"
+emulation RunFor "1.5"
+runMacro $pins
+
+# The loader again, and a load that is cut off after three blocks by the
+# power going. At the next power-up the loader finds firmware that does not
+# check out, and stays. Nothing is driven.
+console_types "loader"
+emulation RunFor "0.5"
+include $cut
+runMacro $counts
+power_cut
+machine Reset
+emulation RunFor "1.5"
+runMacro $off
+runMacro $turns
+loader_says "INFO"
+emulation RunFor "0.1"
+loader_says "RUN"
+emulation RunFor "0.1"
+
+# The whole load, and RUN: the loader checks the image, resets the chip,
+# checks the image again from its first instructions, and starts it.
+include $whole
+runMacro $counts
+runMacro $off
+loader_says "INFO"
+emulation RunFor "0.1"
+loader_says "RUN"
+emulation RunFor "1.5"
+runMacro $pins
+
+# Into the chip's own loader, from the firmware: "loader chip". Its stand-in
+# leaves at once, by jumping to the start of flash with no reset, as the
+# real one does when dfu-util tells it to. The loader resets the chip and
+# the firmware starts clean.
+sysbus WriteDoubleWord 0x1FFFF010 1
+console_types "loader chip"
+emulation RunFor "1.5"
+runMacro $counts
+runMacro $pins
+
+# Into the chip's own loader from the loader: "loader", then CHIP. This time
+# the stand-in stays and feeds no watchdog, which is what a jump that went
+# wrong looks like: the watchdog the loader started for it resets the chip
+# after about 4 s, and the firmware is back.
+sysbus WriteDoubleWord 0x1FFFF010 0
+console_types "loader"
+emulation RunFor "0.5"
+loader_says "CHIP"
+emulation RunFor "1.0"
+runMacro $counts
+runMacro $off
+emulation RunFor "6.0"
+runMacro $pins
+
+quit

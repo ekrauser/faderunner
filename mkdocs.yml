@@ -1,0 +1,17 @@
+site_name: faderunner
+docs_dir: docs
+plugins:
+  - techdocs-core
+nav:
+  - Home: index.md
+  - Design: design.md
+  - Protocol: protocol.md
+  - MIDI mode (draft): midi.md
+  - Firmware: firmware.md
+  - Loader: loader.md
+  - Releases and app updates: releases.md
+  - Parts: bom.md
+  - Controller board: pcb.md
+  - Home Assistant lights: home-assistant.md
+  - Bench and build guide: bench.md
+  - Enclosure: enclosure.md

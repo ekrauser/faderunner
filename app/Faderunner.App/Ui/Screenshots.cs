@@ -1,0 +1,204 @@
+using Faderunner.Core.Loading;
+using Faderunner.Core.Protocol;
+
+namespace Faderunner.App.Ui;
+
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+
+/// <summary>For --demo --shots: a picture of each page, of the window's own drawing and not of the screen.</summary>
+internal static class Screenshots
+{
+    /// <param name="pretend">The made-up board behind the mock: it is loaded, unplugged and plugged in for the App page's pictures.</param>
+    public static async Task Take(ControlWindow window, MockDevice board, SimulatedBoard pretend, string folder, Action done)
+    {
+        try
+        {
+            Directory.CreateDirectory(folder);
+            window.ShowActivated = false;
+            window.Show();
+            await Task.Delay(1800);
+
+            // A hand on fader 2, so that the live view shows one.
+            board.TouchDown(2);
+            board.Move(2, 540);
+            foreach (bool dark in new[] { true, false })
+            {
+                string theme = dark ? "dark" : "light";
+                window.UseTheme(dark);
+                for (int page = 0; page < window.PageCount; page++)
+                {
+                    window.GoTo(page);
+                    await Task.Delay(window.PageAt(page) is CalibratePage ? 2200 : 700);
+                    string name = $"{theme}-{page + 1}-{window.PageAt(page).Title.ToLowerInvariant().Replace(' ', '-')}";
+                    Save(window, Path.Combine(folder, name + ".png"), 1);
+                    if (page == 0)
+                    {
+                        Save(window, Path.Combine(folder, name + "-200.png"), 2);
+                    }
+                    else if (window.PageAt(page).Content is ScrollViewer { ScrollableHeight: > 0 } scroll)
+                    {
+                        scroll.ScrollToEnd();
+                        await Task.Delay(200);
+                        Save(window, Path.Combine(folder, name + "-end.png"), 1);
+                        scroll.ScrollToTop();
+                        await Task.Delay(100);
+                    }
+                    if (window.PageAt(page) is FadersPage faders && faders.OpenList(4) is FrameworkElement list)
+                    {
+                        // A list is a window of its own, so it gets a picture of its own.
+                        await Task.Delay(400);
+                        Save(list, Path.Combine(folder, name + "-list.png"), 1);
+                        faders.OpenList(null);
+                        faders.Hold("spotify.exe", 1);
+                        await Task.Delay(200);
+                        Save(window, Path.Combine(folder, name + "-drag.png"), 1);
+                        faders.LetGo();
+                        await Task.Delay(400);
+                        Save(window, Path.Combine(folder, name + "-dropped.png"), 1);
+                        faders.Hold("spotify.exe", 2); // and back
+                        faders.LetGo();
+                    }
+                    if (window.PageAt(page) is LightsPage lights)
+                    {
+                        lights.Choose(LedMode.BlinkSlow, LedMode.Pulse);
+                        await Task.Delay(400);
+                        Save(window, Path.Combine(folder, name + "-patterns.png"), 1);
+                        lights.Choose(LedMode.On, LedMode.Off);
+                    }
+                    if (window.PageAt(page) is HomePage home)
+                    {
+                        // The states the made-up house never gets into, in the words the real connection uses.
+                        (string, HomeStatus)[] states =
+                        [
+                            ("refused", new HomeStatus(HomeState.Refused, "The broker refused the login \"faderunner\": wrong name or password.")),
+                            ("lost", new HomeStatus(HomeState.Waiting, "The broker's certificate was not accepted: it ran out on 2027-02-09. Nothing was sent to it. Trying again in 60 s.")),
+                            ("not-set-up", new HomeStatus(HomeState.NotSetUp, "No broker is set.")),
+                        ];
+                        foreach ((string word, HomeStatus status) in states)
+                        {
+                            home.Pretend = status;
+                            await Task.Delay(200);
+                            Save(window, Path.Combine(folder, $"{name}-{word}.png"), 1);
+                        }
+                        home.Pretend = null;
+                    }
+                    if (window.PageAt(page) is CalibratePage calibrate)
+                    {
+                        calibrate.Ask(1);
+                        await Task.Delay(300);
+                        Save(window, Path.Combine(folder, name + "-ask.png"), 1);
+                        calibrate.Ask(null);
+                    }
+                }
+            }
+            window.UseTheme(true);
+            (window.Width, window.Height) = (window.MinWidth, window.MinHeight);
+            for (int page = 0; page < window.PageCount; page++)
+            {
+                window.GoTo(page);
+                await Task.Delay(window.PageAt(page) is CalibratePage ? 2200 : 500);
+                Save(window, Path.Combine(folder, $"smallest-{page + 1}.png"), 1);
+            }
+            board.TouchUp(2);
+            (window.Width, window.Height) = (1200, 800);
+            await Firmware(window, board, pretend, folder);
+        }
+        catch (Exception ex)
+        {
+            Directory.CreateDirectory(folder);
+            File.WriteAllText(Path.Combine(folder, "failed.txt"), ex.ToString());
+        }
+        finally
+        {
+            done();
+        }
+    }
+
+    /// <summary>
+    /// The App page through a firmware load, on the made-up board. The offer itself is in
+    /// the page's own picture above; here are a load part way, a load done, a load cut by
+    /// the cable, the board then found in its loader, and a board that speaks another
+    /// protocol.
+    /// </summary>
+    private static async Task Firmware(ControlWindow window, MockDevice board, SimulatedBoard pretend, string folder)
+    {
+        int page = Enumerable.Range(0, window.PageCount).First(i => window.PageAt(i) is AppPage);
+        var app = (AppPage)window.PageAt(page);
+        string name = Path.Combine(folder, $"dark-{page + 1}-app-");
+        window.GoTo(page);
+        await Task.Delay(700);
+
+        int sent = pretend.Loader.LinesSent;
+        app.PressUpdate();
+        await Until(() => pretend.Loader.LinesSent - sent > 110);
+        await Task.Delay(100);
+        Save(window, name + "loading.png", 1);
+        await Until(() => pretend.Running == AppParts.DemoCarriedFirmware && board.Linked);
+        await Task.Delay(1200);
+        Save(window, name + "updated.png", 1);
+
+        // The older firmware again, and this time the cable comes out part way.
+        await Put(pretend, board, AppParts.DemoImage(carried: false));
+        await Task.Delay(1500);
+        sent = pretend.Loader.LinesSent;
+        app.PressUpdate();
+        await Until(() => pretend.Loader.LinesSent - sent > 90);
+        pretend.Unplug();
+        await Task.Delay(1000);
+        Save(window, name + "cut.png", 1);
+        pretend.PlugIn();
+        await Until(() => pretend.LoaderThere);
+        await Task.Delay(3800);
+        Save(window, name + "in-loader.png", 1);
+
+        // The older firmware once more, speaking the protocol before this app's.
+        pretend.Speaks = version => version == AppParts.DemoBoardFirmware ? ProtocolConstants.Version - 1 : ProtocolConstants.Version;
+        await Put(pretend, board, AppParts.DemoImage(carried: false), linked: false);
+        window.GoTo(0);
+        await Task.Delay(300);
+        window.GoTo(page);
+        await Task.Delay(2500);
+        Save(window, name + "protocol.png", 1);
+    }
+
+    /// <summary>Unplugs the made-up board, puts an image in its flash and plugs it in.</summary>
+    private static async Task Put(SimulatedBoard pretend, MockDevice board, byte[] image, bool linked = true)
+    {
+        pretend.Unplug();
+        Array.Fill(pretend.Loader.Flash, (byte)0xFF);
+        image.CopyTo(pretend.Loader.Flash, 0);
+        pretend.PlugIn();
+        await Until(() => pretend.FirmwareThere && (!linked || board.Linked));
+    }
+
+    private static async Task Until(Func<bool> there)
+    {
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        while (!there())
+        {
+            if (watch.Elapsed > TimeSpan.FromSeconds(30))
+            {
+                throw new TimeoutException("The made-up board did not get where the pictures needed it.");
+            }
+            await Task.Delay(50);
+        }
+    }
+
+    private static void Save(ControlWindow window, string path, double scale) => Save(window.Everything, path, scale);
+
+    private static void Save(FrameworkElement all, string path, double scale)
+    {
+        // At least as fine as the screen the window was laid out for, or its lines fall between pixels.
+        scale = Math.Max(scale, VisualTreeHelper.GetDpi(all).DpiScaleX);
+        var picture = new RenderTargetBitmap(
+            (int)(all.ActualWidth * scale), (int)(all.ActualHeight * scale), 96 * scale, 96 * scale, PixelFormats.Pbgra32);
+        picture.Render(all);
+        var encoder = new PngBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(picture));
+        using FileStream file = File.Create(path);
+        encoder.Save(file);
+    }
+}

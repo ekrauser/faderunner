@@ -1,0 +1,55 @@
+# The two images that go onto the board, as they are built for it, in the
+# emulator: the second part of `make sim`. The Makefile sets $loader_elf,
+# $image, $first and $main. sim/scenario.resc runs builds made for the
+# emulator, with each serial port on a UART; these two have the USB stack in
+# them, and Renode has no model of this chip's USB, so they are run only as
+# far as they go without it:
+#
+# - the loader's first instructions, its check of the firmware and its jump,
+#   up to the firmware's main;
+# - the loader staying when there is no firmware: what it drives, and its
+#   two LEDs. Its USB writes go nowhere.
+#
+# sim/check_builds.py reads what this prints.
+
+mach create "faderunner"
+machine LoadPlatformDescription $ORIGIN/faderunner.repl
+
+sysbus.rcc AddAfterReadDoubleWordHook 0x34 "value = value | 0x30000"
+sysbus.rcc AddAfterReadDoubleWordHook 0x04 "value = (value & ~0xC) | ((value & 0x3) << 2)"
+sysbus.rcc AddAfterReadDoubleWordHook 0x24 "value = (value & 0x01FFFFFF) | self.GetMachine().SystemBus.ReadDoubleWord(0x1FFFF004)"
+sysbus AddWatchpointHook 0x40021024 4 Write "if value & 0x01000000: self.WriteDoubleWord(0x1FFFF004, 0)"
+
+sysbus.cpu AddHook $first "self.InfoLog('REACHED the first instruction of the firmware')"
+sysbus.cpu AddHook $main "self.InfoLog('REACHED main in the firmware')"
+
+# Power-up with the firmware behind the loader.
+sysbus LoadELF $loader_elf
+sysbus LoadBinary $image 0x08004000
+sysbus WriteDoubleWord 0x1FFFF004 0x0C000000
+emulation RunFor "0.3"
+echo "table:"
+sysbus.cpu VectorTableOffset
+sysbus ReadDoubleWord 0x20000004
+sysbus ReadDoubleWord 0x08004004
+
+# Power-up with nothing behind the loader.
+sysbus.flash ZeroRange 0x4000 0x1B800
+sysbus.sram ZeroAll
+sysbus WriteDoubleWord 0x1FFFF004 0x0C000000
+machine Reset
+emulation RunFor "0.25"
+echo "stay:"
+sysbus.cpu PC
+sysbus.gpioPortB.boostEnable State
+sysbus.gpioPortC.driver1In1 State
+sysbus.gpioPortB.buttonLed1 State
+sysbus.gpioPortA.buttonLedM State
+sysbus.gpioPortF.linkLed State
+sysbus.gpioPortF.faultLed State
+emulation RunFor "0.4"
+sysbus.gpioPortF.linkLed State
+sysbus.gpioPortF.faultLed State
+sysbus.gpioPortB.boostEnable State
+
+quit

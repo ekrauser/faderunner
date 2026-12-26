@@ -1,0 +1,103 @@
+using Faderunner.Core.Mixing;
+using Faderunner.Core.Protocol;
+
+namespace Faderunner.App.Ui;
+
+using System.Globalization;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+
+/// <summary>
+/// The instrument as it is now, as a spinner's instrument would show it: five columns of light
+/// with the sound as ground flown over behind them, the master on the right as on the desk.
+/// </summary>
+internal sealed class LivePage : Page
+{
+    private readonly ControlHub hub;
+    private readonly Terrain ground = new();
+    private readonly TextBlock output = Parts.Read(size: 14, colour: "Bright");
+    private readonly TextBlock input = Parts.Read(size: 14, colour: "Bright");
+    private readonly TextBlock time = Parts.Read(size: 18, colour: "Bright");
+    private readonly GlassStrip[] strips = [new(1), new(2), new(3), new(4), new(ProtocolConstants.MasterChannel)];
+    private MixerSnapshot? named;
+
+    public LivePage(ControlHub hub)
+        : base("Live")
+    {
+        this.hub = hub;
+        Grid row = Parts.Columns("*", "*", "*", "*", "*");
+        row.Margin = new Thickness(82, 0, 82, 0);
+        for (int i = 0; i < strips.Length; i++)
+        {
+            row.Children.Add(strips[i].At(i));
+        }
+
+        // What the sound comes out of and goes into.
+        Grid where = Parts.Columns("auto", "auto", "*", "auto");
+        where.VerticalAlignment = VerticalAlignment.Top;
+        where.Margin = new Thickness(48, 30, 46, 0);
+        StackPanel from = Parts.Across(9, Parts.Read("OUTPUT", 12, "Soft"), output);
+        StackPanel to = Parts.Across(9, Parts.Read("INPUT", 12, "Soft"), input);
+        output.MaxWidth = input.MaxWidth = 260;
+        to.Margin = new Thickness(44, 0, 0, 0);
+        where.Children.Add(from.At(0));
+        where.Children.Add(to.At(1));
+        where.Children.Add(time.At(3));
+
+        // The curve goes over the picture as a whole. Nothing on it takes a click.
+        var all = new Grid { Effect = new TubeCurve(), IsHitTestVisible = false };
+        all.Children.Add(ground);
+        all.Children.Add(new Scales());
+        all.Children.Add(row);
+        all.Children.Add(where);
+        Content = all;
+    }
+
+    public override void Frame(double seconds, long milliseconds)
+    {
+        MixerSnapshot now = hub.Mixer;
+        for (int i = 0; i < strips.Length; i++)
+        {
+            strips[i].Show(now.Faders[i < 4 ? i + 1 : ProtocolConstants.MasterChannel]);
+            strips[i].Step(seconds, milliseconds);
+        }
+        ground.Step(seconds, now.Faders);
+        time.Set(DateTime.Now.ToString("HH:mm:ss", CultureInfo.InvariantCulture));
+        if (!ReferenceEquals(now, named))
+        {
+            named = now;
+            output.Set((now.OutputName ?? "None").ToUpper(CultureInfo.CurrentCulture));
+            input.Set((now.MicName ?? "None").ToUpper(CultureInfo.CurrentCulture));
+        }
+    }
+}
+
+/// <summary>The scale down each side of the glass, and the scan over the horizon.</summary>
+internal sealed class Scales : Still
+{
+    private static readonly Pen Long = Paint.Line("#d9fff6", 1.6);
+    private static readonly Pen Short = Paint.Line("#8cbef5eb", 1.6);
+
+    protected override void Draw(Size size)
+    {
+        double foot = Math.Round(size.Height - GlassStrip.Under);
+        Layer(drawing =>
+        {
+            for (int i = 0; i <= 20; i++)
+            {
+                double y = Math.Round(foot - (foot - GlassStrip.Top) * i / 20);
+                (Pen pen, double length) = i % 2 == 0 ? (Long, 34.0) : (Short, 20.0);
+                drawing.DrawLine(pen, new Point(38, y), new Point(38 + length, y));
+                drawing.DrawLine(pen, new Point(size.Width - 38, y), new Point(size.Width - 38 - length, y));
+            }
+            var random = new Random(4);
+            for (int i = 0; i < 19; i++)
+            {
+                double y = 70 + i * 8.5 + random.NextDouble() * 8;
+                Pen scan = Paint.Line(Color.FromArgb((byte)(26 + random.Next(80)), 50, 235, 205), 0.8);
+                drawing.DrawLine(scan, new Point(120 + random.NextDouble() * 140, y + 34 - i * 1.5), new Point(size.Width - 110 - random.NextDouble() * 150, y - 7 + random.NextDouble() * 14));
+            }
+        });
+    }
+}

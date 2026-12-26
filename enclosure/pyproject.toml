@@ -1,0 +1,13 @@
+[project]
+name = "faderunner-enclosure"
+version = "0.1.0"
+description = "Parametric enclosure for faderunner: printed case, laser-cut plates, fit coupons"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "build123d==0.14.0",
+    "ezdxf>=1.4",
+    "vtk>=9.3",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,231 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "4312343f-bc9a-5b1c-ac26-8fe5e83f6efb")
+	(paper "A3")
+	(title_block
+		(title "faderunner assembled board")
+		(date "2026-12-14")
+		(rev "3")
+	)
+	(lib_symbols)
+	(text "faderunner assembled board, revision 3. The specification is docs/pcb.md."
+		(exclude_from_sim no)
+		(at 38.1 30.48 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "3fd7a04a-2f60-555f-b3d0-a2b1e0738321")
+	)
+	(text "All sheets share nets by global label. JLCPCB places every surface-mount part (field Assembly = JLCPCB, part number in field LCSC)."
+		(exclude_from_sim no)
+		(at 38.1 38.1 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left)
+		)
+		(uuid "fa381b10-acb3-5814-8310-f5fd24f011c2")
+	)
+	(text "The owner solders the parts marked Assembly = Owner: barrel jack, two polyfuses, the electrolytic and the pin headers."
+		(exclude_from_sim no)
+		(at 38.1 45.72 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left)
+		)
+		(uuid "8ae4dc4b-4f56-50ac-8872-167f8737f7ba")
+	)
+	(text "Parts marked not fitted are spare pads for fault finding."
+		(exclude_from_sim no)
+		(at 38.1 53.34 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left)
+		)
+		(uuid "d1eeccad-a354-58ec-9cd7-8028d2b6db9a")
+	)
+	(sheet
+		(at 38.1 76.2)
+		(size 81.28 40.64)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "922a1cb6-553b-5446-bce6-7607b787e8a4")
+		(property "Sheetname" "Power"
+			(at 38.1 75.4 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 38.1 117.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "faderunner"
+				(path "/4312343f-bc9a-5b1c-ac26-8fe5e83f6efb"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 139.7 76.2)
+		(size 81.28 40.64)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "a7ef7cc6-e67f-503f-adfa-33d1c74e770d")
+		(property "Sheetname" "Controller"
+			(at 139.7 75.4 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "controller.kicad_sch"
+			(at 139.7 117.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "faderunner"
+				(path "/4312343f-bc9a-5b1c-ac26-8fe5e83f6efb"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 38.1 139.7)
+		(size 81.28 40.64)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "3d9c45ea-6cc1-5ecf-8983-837acac084d8")
+		(property "Sheetname" "Motor drivers"
+			(at 38.1 138.9 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "motors.kicad_sch"
+			(at 38.1 181.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "faderunner"
+				(path "/4312343f-bc9a-5b1c-ac26-8fe5e83f6efb"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 139.7 139.7)
+		(size 81.28 40.64)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "d742d46b-d840-567f-8d02-6e19b81b7a21")
+		(property "Sheetname" "Headers"
+			(at 139.7 138.9 0)
+			(effects
+				(font
+					(size 2 2)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "headers.kicad_sch"
+			(at 139.7 181.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "faderunner"
+				(path "/4312343f-bc9a-5b1c-ac26-8fe5e83f6efb"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

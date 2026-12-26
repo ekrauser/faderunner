@@ -1,0 +1,81 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- A Windows version in the name is what gives a project the Windows Runtime types. The
+         media sessions (Windows.Media.Control, for now playing) came with Windows 10 1809. -->
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <!-- The build stays in the folder it had before that version was in the name: the
+         firmware's make flash, make test-flash and recover.py, and the docs, look there. -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin\$(Configuration)\net10.0-windows\</OutputPath>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AssemblyName>Faderunner</AssemblyName>
+    <RootNamespace>Faderunner.App</RootNamespace>
+    <!-- A release's number comes from .github/workflows/release.yml. A build without one is
+         this PC's own, and does not look for updates (AppUpdater.cs). -->
+    <Version Condition="'$(Version)' == ''">0.0.0</Version>
+    <ApplicationIcon>Assets\faderunner.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MQTTnet" Version="5.2.0.1603" />
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+    <PackageReference Include="System.IO.Ports" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The control window is WPF, which takes System.IO out of the implicit usings. -->
+    <Using Include="System.IO" />
+    <Resource Include="Ui\Fonts\*.ttf" />
+    <Resource Include="Ui\Shaders\*.ps" />
+    <Content Include="Ui\Fonts\*.txt" CopyToOutputDirectory="PreserveNewest" Link="Fonts\%(Filename)%(Extension)" />
+    <!-- Drawn by art/logo_gen.py. Read by AppIcons.cs. -->
+    <EmbeddedResource Include="Assets\*.ico" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Faderunner.Core\Faderunner.Core.csproj" />
+    <!-- The connection to the broker and the password store are tested from outside (Faderunner.App.Tests). -->
+    <InternalsVisibleTo Include="Faderunner.App.Tests" />
+  </ItemGroup>
+
+  <!--
+    The firmware this build carries, for the control window's "Update the board"
+    (docs/loader.md, "The firmware in the app"). It is the image make leaves in
+    firmware/stm32/build, built into Faderunner.dll, so that build output and publish
+    output both have it and nothing has to be copied. No image there, no firmware in the
+    app: it says so and takes a file.
+
+    The image's header does not say which version of the app's protocol the firmware
+    speaks, so that is read here from fr_protocol.h and put beside it. For that to be
+    true of the image, the image must not be older than the two headers that name the
+    protocol and the firmware: one that is, is left out.
+  -->
+  <PropertyGroup>
+    <FirmwareTree>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '..', '..', 'firmware'))</FirmwareTree>
+    <FirmwareImage>$(FirmwareTree)stm32\build\faderunner.bin</FirmwareImage>
+    <FirmwareProtocolHeader>$(FirmwareTree)components\fr_core\include\fr_protocol.h</FirmwareProtocolHeader>
+    <FirmwareVersionHeader>$(FirmwareTree)stm32\src\fr_version.h</FirmwareVersionHeader>
+    <FirmwareCarried>none</FirmwareCarried>
+    <FirmwareCarried Condition="Exists('$(FirmwareImage)') And Exists('$(FirmwareProtocolHeader)') And Exists('$(FirmwareVersionHeader)')">stale</FirmwareCarried>
+    <FirmwareCarried Condition="'$(FirmwareCarried)' == 'stale' And $([System.IO.File]::GetLastWriteTime('$(FirmwareImage)').Ticks) &gt;= $([System.IO.File]::GetLastWriteTime('$(FirmwareProtocolHeader)').Ticks) And $([System.IO.File]::GetLastWriteTime('$(FirmwareImage)').Ticks) &gt;= $([System.IO.File]::GetLastWriteTime('$(FirmwareVersionHeader)').Ticks)">yes</FirmwareCarried>
+    <FirmwareProtocol Condition="'$(FirmwareCarried)' == 'yes'">$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(FirmwareProtocolHeader)')), '#define\s+FR_PROTOCOL_VERSION\s+(\d+)').Groups.get_Item(1).Value)</FirmwareProtocol>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(FirmwareCarried)' == 'yes'">
+    <!-- Read by CarriedImage.cs. -->
+    <EmbeddedResource Include="$(FirmwareImage)" LogicalName="faderunner.bin" Link="Firmware\faderunner.bin" />
+    <AssemblyMetadata Include="FirmwareProtocol" Value="$(FirmwareProtocol)" />
+  </ItemGroup>
+
+  <Target Name="SayWhatFirmwareIsCarried" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(FirmwareCarried)' == 'yes' And '$(FirmwareProtocol)' == ''" Text="FR_PROTOCOL_VERSION was not found in $(FirmwareProtocolHeader), so this build cannot say which protocol the firmware it carries speaks. Faderunner.App.csproj reads it there." />
+    <Message Condition="'$(FirmwareCarried)' == 'yes'" Importance="high" Text="  Faderunner carries the firmware in $(FirmwareImage), which speaks protocol $(FirmwareProtocol)." />
+    <Message Condition="'$(FirmwareCarried)' == 'stale'" Importance="high" Text="  Faderunner carries NO firmware: $(FirmwareImage) is older than fr_protocol.h or fr_version.h. Run make -C firmware/stm32 and build the app again." />
+    <Message Condition="'$(FirmwareCarried)' == 'none'" Importance="high" Text="  Faderunner carries NO firmware: there is none at $(FirmwareImage). Run make -C firmware/stm32 and build the app again to have it carry one." />
+  </Target>
+
+</Project>

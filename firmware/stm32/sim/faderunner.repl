@@ -1,0 +1,214 @@
+// The assembled board for the Renode emulator: Renode's own STM32F072, plus
+// what the firmware needs that Renode leaves out.
+
+using "platforms/cpus/stm32f072.repl"
+
+// The chip's factory area: its serial number at 0x1FFFF7AC and the analog
+// reference's calibration at 0x1FFFF7BA. The scenario fills them in. Its
+// first words are the scenario's own, for what Renode's models leave out:
+//   0x1FFFF004   the record of resets, as RCC_CSR's top bits
+//   0x1FFFF008   set when a program asked for the reset that is coming
+//   0x1FFFF00C   how many times the stand-in for the chip's loader started
+//   0x1FFFF010   whether that stand-in leaves (1) or stays (0)
+factory: Memory.MappedMemory @ sysbus 0x1FFFF000
+    size: 0x1000
+
+// After a reset the chip shows its flash at address 0 as well, which is
+// where the processor reads its first stack and its first instruction from.
+flash: @ {sysbus 0x08000000; sysbus 0x0}
+
+// Where the chip's own loader is: its table is at 0x1FFFC800. The scenario
+// puts sim/chip_loader_stub.s there.
+systemMemory: Memory.MappedMemory @ sysbus 0x1FFFC000
+    size: 0x3000
+
+// SYSCFG, as far as the two programs use it: the two low bits of its first
+// register say what the chip shows at address 0. The processor reads its
+// interrupt table from there. Nothing is remapped here; the table's address
+// is set instead: RAM (11), the chip's loader (01), or flash. A reset puts
+// it back to flash.
+syscfg: Python.PythonPeripheral @ sysbus 0x40010000
+    size: 0x400
+    initable: true
+    script: '''
+if request.IsInit:
+    regs = {}
+elif request.IsWrite:
+    regs[request.Offset] = request.Value
+    if request.Offset == 0:
+        table = {3: 0x20000000, 1: 0x1FFFC800}.get(request.Value & 3, 0)
+        self.GetMachine()["sysbus.cpu"].VectorTableOffset = table
+elif request.IsRead:
+    request.Value = regs.get(request.Offset, 0)
+'''
+
+// The flash controller, written from the same reading of the reference
+// manual as chip.c and board.c, so it checks their sequence and not that
+// reading. Locked until the two keys are written in order; a page erase
+// (PER and STRT with the address in AR) fills the page with 0xFF at once;
+// never busy and never a fault. A word written to flash lands whatever
+// this says: Renode's flash is plain memory, so that a write needs PG and
+// an unlocked controller is not checked. 0x3F8 reads the number of erases.
+flashControl: Python.PythonPeripheral @ sysbus 0x40022000
+    size: 0x400
+    initable: true
+    script: '''
+if request.IsInit:
+    acr = 0
+    cr = 0x80
+    ar = 0
+    key = 0
+    erases = 0
+elif request.IsWrite:
+    off = request.Offset
+    val = request.Value
+    if off == 0x00:
+        acr = val
+    elif off == 0x04:
+        if val == 0x45670123:
+            key = 1
+        elif val == 0xCDEF89AB and key == 1:
+            cr = cr & ~0x80
+            key = 0
+        else:
+            key = 0
+    elif off == 0x10:
+        if val & 0x80:
+            cr = cr | 0x80
+        elif not (cr & 0x80):
+            if (val & 0x42) == 0x42:
+                page = ar & ~0x7FF
+                if page >= 0x08000000 and page < 0x08020000:
+                    bus = self.GetMachine().SystemBus
+                    for i in range(0, 0x800, 4):
+                        bus.WriteDoubleWord(page + i, 0xFFFFFFFF)
+                    erases += 1
+            cr = val & ~0x40
+    elif off == 0x14:
+        ar = val
+elif request.IsRead:
+    off = request.Offset
+    if off == 0x00:
+        request.Value = acr
+    elif off == 0x10:
+        request.Value = cr
+    elif off == 0x14:
+        request.Value = ar
+    elif off == 0x3F8:
+        request.Value = erases
+    else:
+        request.Value = 0
+'''
+
+// The firmware runs the tick from the 48 MHz clock.
+nvic:
+    systickFrequency: 48000000
+
+// The timers count the 48 MHz clock, as on the chip: 14 is the button LEDs'
+// dimming interrupt, the other five give the motor drivers their inputs.
+timer1:
+    frequency: 48000000
+
+timer3:
+    frequency: 48000000
+
+timer14:
+    frequency: 48000000
+
+timer15:
+    frequency: 48000000
+
+timer16:
+    frequency: 48000000
+
+timer17:
+    frequency: 48000000
+
+// The watchdog, from Renode's own model: a missed feed resets the machine.
+iwdg: Timers.STM32_IndependentWatchdog @ sysbus 0x40003000
+    frequency: 40000
+    windowOption: true
+    defaultPrescaler: 0x0
+
+// A stand-in for the touch controller, written from the same reading of the
+// reference manual as board.c, so it checks the firmware's sequence and
+// bookkeeping, not that reading. A run finishes as soon as it is started.
+// Counts per lever are set from the monitor by writing to 0x3E0 onwards
+// (levers 1 to 4, then the master); 0 means "runs to the count limit".
+tsc: Python.PythonPeripheral @ sysbus 0x40024000
+    size: 0x400
+    initable: true
+    script: '''
+if request.IsInit:
+    regs = {}
+    counts = [2101, 2102, 2103, 2104, 0]
+    done = False
+    starts = 0
+elif request.IsWrite:
+    off = request.Offset
+    val = request.Value
+    if off >= 0x3E0 and off < 0x3F4:
+        counts[(off - 0x3E0) // 4] = val
+    elif off == 0x00:
+        if val & 0x2:
+            done = True
+            starts += 1
+        regs[off] = val & ~0x2
+    elif off == 0x08:
+        if val & 0x1:
+            done = False
+    else:
+        regs[off] = val
+elif request.IsRead:
+    off = request.Offset
+    # which lever each channel bit of IOCCR is: G1_IO2, G1_IO3, G1_IO4, G3_IO2, G3_IO3
+    lever_of_bit = {1: 0, 2: 1, 3: 2, 9: 3, 10: 4}
+    ioccr = regs.get(0x28, 0)
+    enables = regs.get(0x30, 0) & 0xFF
+    def group_count(group):
+        for bit, lever in lever_of_bit.items():
+            if (ioccr >> bit) & 1 and bit // 4 == group:
+                return counts[lever]
+        return 0
+    if off == 0x0C:
+        request.Value = 1 if done else 0
+    elif off == 0x30:
+        status = 0
+        for group in range(8):
+            if done and (enables >> group) & 1 and group_count(group) != 0:
+                status |= 1 << (16 + group)
+        request.Value = enables | status
+    elif off >= 0x34 and off < 0x54:
+        group = (off - 0x34) // 4
+        count = group_count(group)
+        request.Value = count if count != 0 else 16383
+    elif off == 0x3F8:
+        request.Value = starts
+    else:
+        request.Value = regs.get(off, 0)
+'''
+
+// The outputs worth watching. Fader 1's first driver input and the master's
+// button LED are read only while the loader runs, when they are plain
+// outputs; the firmware's motor inputs are timer outputs, which Renode does
+// not put on a pin.
+boostEnable: Miscellaneous.LED @ gpioPortB 11
+buttonLed1: Miscellaneous.LED @ gpioPortB 12
+linkLed: Miscellaneous.LED @ gpioPortF 0
+faultLed: Miscellaneous.LED @ gpioPortF 1
+driver1In1: Miscellaneous.LED @ gpioPortC 6
+buttonLedM: Miscellaneous.LED @ gpioPortA 9
+
+gpioPortA:
+    9 -> buttonLedM@0
+
+gpioPortB:
+    11 -> boostEnable@0
+    12 -> buttonLed1@0
+
+gpioPortC:
+    6 -> driver1In1@0
+
+gpioPortF:
+    0 -> linkLed@0
+    1 -> faultLed@0

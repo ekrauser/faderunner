@@ -1,0 +1,2084 @@
+{
+ "T": 2.032,
+ "R": 0.965,
+ "K": 0.48,
+ "wrap_w": 222.0,
+ "names": [
+  "front face",
+  "lip facet",
+  "deck",
+  "display face",
+  "top cap",
+  "rear flange"
+ ],
+ "chain": [
+  [
+   12.508284539237453,
+   0.5259202996483232
+  ],
+  [
+   7.1786855872427555,
+   20.41625437245837
+  ],
+  [
+   12.698055440363337,
+   28.75511259313005
+  ],
+  [
+   206.5560992224748,
+   56.00008388004074
+  ],
+  [
+   235.43769810532362,
+   106.02448054895937
+  ],
+  [
+   246.28558563877502,
+   106.02448054895937
+  ],
+  [
+   246.28558563877502,
+   86.02448054895937
+  ]
+ ],
+ "corners": [
+  {
+   "i": 1,
+   "name": "front face / lip facet",
+   "turn": -48.50000000000001,
+   "r_in": 0.965,
+   "r_out": 2.997,
+   "centre": [
+    8.22331285643012,
+    20.246126018355003
+   ],
+   "ti": [
+    [
+     7.291194434061167,
+     19.996365639831073
+    ],
+    [
+     7.270861362699495,
+     20.401242594162692
+    ],
+    [
+     7.418613038135303,
+     20.77874520918114
+    ]
+   ],
+   "to": [
+    [
+     5.328433155041781,
+     19.47044534018275
+    ],
+    [
+     5.2652847458491046,
+     20.727871487469667
+    ],
+    [
+     5.724157047694817,
+     21.90028116333524
+    ]
+   ],
+   "bend_inside_r": 0.965
+  },
+  {
+   "i": 2,
+   "name": "lip facet / deck",
+   "turn": -48.50000000000001,
+   "r_in": 0.965,
+   "r_out": 2.997,
+   "centre": [
+    13.262827807765607,
+    27.860002565581144
+   ],
+   "ti": [
+    [
+     12.458127989470789,
+     28.39262175640728
+    ],
+    [
+     12.747889799907043,
+     28.67612991352548
+    ],
+    [
+     13.128525765339145,
+     28.81561125191676
+    ]
+   ],
+   "to": [
+    [
+     10.763671999030302,
+     29.51415771056138
+    ],
+    [
+     11.663585103566522,
+     30.394648847227955
+    ],
+    [
+     12.845726024188291,
+     30.827835967599633
+    ]
+   ],
+   "bend_inside_r": 0.965
+  },
+  {
+   "i": 3,
+   "name": "deck / display face",
+   "turn": 51.99999999999999,
+   "r_in": 2.997,
+   "r_out": 0.965,
+   "centre": [
+    204.69148837129873,
+    58.76448314945962
+   ],
+   "ti": [
+    [
+     205.10859015487605,
+     55.79664974744114
+    ],
+    [
+     206.3673895030006,
+     56.27985754451219
+    ],
+    [
+     207.28696650644073,
+     57.26598314945959
+    ]
+   ],
+   "to": [
+    [
+     204.8257904137252,
+     57.808874463124006
+    ],
+    [
+     205.231109523148,
+     57.96446189194401
+    ],
+    [
+     205.52720288595074,
+     58.28198314945959
+    ]
+   ],
+   "bend_inside_r": 0.965
+  },
+  {
+   "i": 4,
+   "name": "display face / top cap",
+   "turn": -59.999999999999986,
+   "r_in": 0.965,
+   "r_out": 2.997,
+   "centre": [
+    235.99484111509162,
+    105.05948054895937
+   ],
+   "ti": [
+    [
+     235.15912660043963,
+     105.54198054895937
+    ],
+    [
+     235.5123411150916,
+     105.89519506361135
+    ],
+    [
+     235.99484111509162,
+     106.02448054895937
+    ]
+   ],
+   "to": [
+    [
+     233.39936297994964,
+     106.55798054895938
+    ],
+    [
+     234.4963411150916,
+     107.65495868410133
+    ],
+    [
+     235.99484111509162,
+     108.05648054895937
+    ]
+   ],
+   "bend_inside_r": 0.965
+  },
+  {
+   "i": 5,
+   "name": "top cap / rear flange",
+   "turn": -90.0,
+   "r_in": 0.965,
+   "r_out": 2.997,
+   "centre": [
+    245.32058563877501,
+    105.05948054895937
+   ],
+   "ti": [
+    [
+     245.32058563877501,
+     106.02448054895937
+    ],
+    [
+     246.00294368262004,
+     105.74183859280438
+    ],
+    [
+     246.28558563877502,
+     105.05948054895937
+    ]
+   ],
+   "to": [
+    [
+     245.32058563877501,
+     108.05648054895937
+    ],
+    [
+     247.4397846619911,
+     107.17867957217545
+    ],
+    [
+     248.31758563877503,
+     105.05948054895937
+    ]
+   ],
+   "bend_inside_r": 0.965
+  }
+ ],
+ "inner": [
+  [
+   "line",
+   [
+    12.508284539237453,
+    0.5259202996483232
+   ],
+   [
+    7.291194434061167,
+    19.996365639831073
+   ]
+  ],
+  [
+   "arc",
+   [
+    7.291194434061167,
+    19.996365639831073
+   ],
+   [
+    7.270861362699495,
+    20.401242594162692
+   ],
+   [
+    7.418613038135303,
+    20.77874520918114
+   ]
+  ],
+  [
+   "line",
+   [
+    7.418613038135303,
+    20.77874520918114
+   ],
+   [
+    12.458127989470789,
+    28.39262175640728
+   ]
+  ],
+  [
+   "arc",
+   [
+    12.458127989470789,
+    28.39262175640728
+   ],
+   [
+    12.747889799907043,
+    28.67612991352548
+   ],
+   [
+    13.128525765339145,
+    28.81561125191676
+   ]
+  ],
+  [
+   "line",
+   [
+    13.128525765339145,
+    28.81561125191676
+   ],
+   [
+    205.10859015487605,
+    55.79664974744114
+   ]
+  ],
+  [
+   "arc",
+   [
+    205.10859015487605,
+    55.79664974744114
+   ],
+   [
+    206.3673895030006,
+    56.27985754451219
+   ],
+   [
+    207.28696650644073,
+    57.26598314945959
+   ]
+  ],
+  [
+   "line",
+   [
+    207.28696650644073,
+    57.26598314945959
+   ],
+   [
+    235.15912660043963,
+    105.54198054895937
+   ]
+  ],
+  [
+   "arc",
+   [
+    235.15912660043963,
+    105.54198054895937
+   ],
+   [
+    235.5123411150916,
+    105.89519506361135
+   ],
+   [
+    235.99484111509162,
+    106.02448054895937
+   ]
+  ],
+  [
+   "line",
+   [
+    235.99484111509162,
+    106.02448054895937
+   ],
+   [
+    245.32058563877501,
+    106.02448054895937
+   ]
+  ],
+  [
+   "arc",
+   [
+    245.32058563877501,
+    106.02448054895937
+   ],
+   [
+    246.00294368262004,
+    105.74183859280438
+   ],
+   [
+    246.28558563877502,
+    105.05948054895937
+   ]
+  ],
+  [
+   "line",
+   [
+    246.28558563877502,
+    105.05948054895937
+   ],
+   [
+    246.28558563877502,
+    86.02448054895937
+   ]
+  ]
+ ],
+ "outer": [
+  [
+   "line",
+   [
+    10.545523260218065,
+    8.881784197001252e-16
+   ],
+   [
+    5.328433155041781,
+    19.47044534018275
+   ]
+  ],
+  [
+   "arc",
+   [
+    5.328433155041781,
+    19.47044534018275
+   ],
+   [
+    5.2652847458491046,
+    20.727871487469667
+   ],
+   [
+    5.724157047694817,
+    21.90028116333524
+   ]
+  ],
+  [
+   "line",
+   [
+    5.724157047694817,
+    21.90028116333524
+   ],
+   [
+    10.763671999030302,
+    29.51415771056138
+   ]
+  ],
+  [
+   "arc",
+   [
+    10.763671999030302,
+    29.51415771056138
+   ],
+   [
+    11.663585103566522,
+    30.394648847227955
+   ],
+   [
+    12.845726024188291,
+    30.827835967599633
+   ]
+  ],
+  [
+   "line",
+   [
+    12.845726024188291,
+    30.827835967599633
+   ],
+   [
+    204.8257904137252,
+    57.808874463124006
+   ]
+  ],
+  [
+   "arc",
+   [
+    204.8257904137252,
+    57.808874463124006
+   ],
+   [
+    205.231109523148,
+    57.96446189194401
+   ],
+   [
+    205.52720288595074,
+    58.28198314945959
+   ]
+  ],
+  [
+   "line",
+   [
+    205.52720288595074,
+    58.28198314945959
+   ],
+   [
+    233.39936297994964,
+    106.55798054895938
+   ]
+  ],
+  [
+   "arc",
+   [
+    233.39936297994964,
+    106.55798054895938
+   ],
+   [
+    234.4963411150916,
+    107.65495868410133
+   ],
+   [
+    235.99484111509162,
+    108.05648054895937
+   ]
+  ],
+  [
+   "line",
+   [
+    235.99484111509162,
+    108.05648054895937
+   ],
+   [
+    245.32058563877501,
+    108.05648054895937
+   ]
+  ],
+  [
+   "arc",
+   [
+    245.32058563877501,
+    108.05648054895937
+   ],
+   [
+    247.4397846619911,
+    107.17867957217545
+   ],
+   [
+    248.31758563877503,
+    105.05948054895937
+   ]
+  ],
+  [
+   "line",
+   [
+    248.31758563877503,
+    105.05948054895937
+   ],
+   [
+    248.31758563877503,
+    86.02448054895937
+   ]
+  ]
+ ],
+ "segments": [
+  {
+   "name": "front face",
+   "mould": 20.592,
+   "flat": 20.157
+  },
+  {
+   "name": "lip facet",
+   "mould": 10.0,
+   "flat": 9.131
+  },
+  {
+   "name": "deck",
+   "mould": 195.763,
+   "flat": 193.867
+  },
+  {
+   "name": "display face",
+   "mould": 57.763,
+   "flat": 55.744
+  },
+  {
+   "name": "top cap",
+   "mould": 10.848,
+   "flat": 9.326
+  },
+  {
+   "name": "rear flange",
+   "mould": 20.0,
+   "flat": 19.035
+  }
+ ],
+ "flat_length": 317.39,
+ "deck": {
+  "origin": [
+   10.3,
+   31.44757059743463
+  ],
+  "angle": 8.0,
+  "d": [
+   0.9902680687415704,
+   0.13917310096006544
+  ],
+  "n": [
+   -0.13917310096006544,
+   0.9902680687415704
+  ]
+ },
+ "display": {
+  "origin": [
+   206.3396218939703,
+   61.62513414838413
+  ],
+  "angle": 60.0,
+  "d": [
+   0.5000000000000001,
+   0.8660254037844386
+  ],
+  "n": [
+   -0.8660254037844386,
+   0.5000000000000001
+  ]
+ },
+ "features": [
+  {
+   "kind": "fader slot",
+   "face": "deck",
+   "ch": 1,
+   "x": -76.0,
+   "t": 82.0,
+   "len": 108.0,
+   "w": 4.0,
+   "large": true,
+   "to_bend": 26.0,
+   "need": 14.0,
+   "yz_outer": [
+    91.6367011985381,
+    41.901185385618156
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "fader screw",
+   "face": "deck",
+   "ch": 1,
+   "x": -76.0,
+   "t": 12.0,
+   "d": 3.4,
+   "end": "front",
+   "large": false,
+   "to_bend": 8.3,
+   "need": 6.0,
+   "yz_outer": [
+    22.31793638662819,
+    32.159068318413574
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "fader screw",
+   "face": "deck",
+   "ch": 1,
+   "x": -76.0,
+   "t": 152.0,
+   "d": 3.4,
+   "end": "rear",
+   "large": false,
+   "to_bend": 44.06,
+   "need": 6.0,
+   "yz_outer": [
+    160.95546601044805,
+    51.64330245282273
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "button hole",
+   "face": "deck",
+   "ch": 1,
+   "x": -76.0,
+   "t": 173.5,
+   "d": 16.0,
+   "large": true,
+   "to_bend": 16.26,
+   "need": 14.0,
+   "yz_outer": [
+    182.24622948839183,
+    54.635524123464144
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "display window",
+   "face": "display face",
+   "ch": 1,
+   "x": -76.0,
+   "t": 31.05,
+   "w": 30.42,
+   "h": 15.7,
+   "r": 0.8,
+   "large": true,
+   "to_bend": 14.1,
+   "need": 14.0,
+   "yz_outer": [
+    222.70293448483363,
+    88.03122293589095
+   ],
+   "normal": [
+    -0.8660254037844386,
+    0.5000000000000001
+   ]
+  },
+  {
+   "kind": "fader slot",
+   "face": "deck",
+   "ch": 2,
+   "x": -38.0,
+   "t": 82.0,
+   "len": 108.0,
+   "w": 4.0,
+   "large": true,
+   "to_bend": 26.0,
+   "need": 14.0,
+   "yz_outer": [
+    91.6367011985381,
+    41.901185385618156
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "fader screw",
+   "face": "deck",
+   "ch": 2,
+   "x": -38.0,
+   "t": 12.0,
+   "d": 3.4,
+   "end": "front",
+   "large": false,
+   "to_bend": 8.3,
+   "need": 6.0,
+   "yz_outer": [
+    22.31793638662819,
+    32.159068318413574
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "fader screw",
+   "face": "deck",
+   "ch": 2,
+   "x": -38.0,
+   "t": 152.0,
+   "d": 3.4,
+   "end": "rear",
+   "large": false,
+   "to_bend": 44.06,
+   "need": 6.0,
+   "yz_outer": [
+    160.95546601044805,
+    51.64330245282273
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "button hole",
+   "face": "deck",
+   "ch": 2,
+   "x": -38.0,
+   "t": 173.5,
+   "d": 16.0,
+   "large": true,
+   "to_bend": 16.26,
+   "need": 14.0,
+   "yz_outer": [
+    182.24622948839183,
+    54.635524123464144
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "display window",
+   "face": "display face",
+   "ch": 2,
+   "x": -38.0,
+   "t": 31.05,
+   "w": 30.42,
+   "h": 15.7,
+   "r": 0.8,
+   "large": true,
+   "to_bend": 14.1,
+   "need": 14.0,
+   "yz_outer": [
+    222.70293448483363,
+    88.03122293589095
+   ],
+   "normal": [
+    -0.8660254037844386,
+    0.5000000000000001
+   ]
+  },
+  {
+   "kind": "fader slot",
+   "face": "deck",
+   "ch": 3,
+   "x": 0.0,
+   "t": 82.0,
+   "len": 108.0,
+   "w": 4.0,
+   "large": true,
+   "to_bend": 26.0,
+   "need": 14.0,
+   "yz_outer": [
+    91.6367011985381,
+    41.901185385618156
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "fader screw",
+   "face": "deck",
+   "ch": 3,
+   "x": 0.0,
+   "t": 12.0,
+   "d": 3.4,
+   "end": "front",
+   "large": false,
+   "to_bend": 8.3,
+   "need": 6.0,
+   "yz_outer": [
+    22.31793638662819,
+    32.159068318413574
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "fader screw",
+   "face": "deck",
+   "ch": 3,
+   "x": 0.0,
+   "t": 152.0,
+   "d": 3.4,
+   "end": "rear",
+   "large": false,
+   "to_bend": 44.06,
+   "need": 6.0,
+   "yz_outer": [
+    160.95546601044805,
+    51.64330245282273
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "button hole",
+   "face": "deck",
+   "ch": 3,
+   "x": 0.0,
+   "t": 173.5,
+   "d": 16.0,
+   "large": true,
+   "to_bend": 16.26,
+   "need": 14.0,
+   "yz_outer": [
+    182.24622948839183,
+    54.635524123464144
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "display window",
+   "face": "display face",
+   "ch": 3,
+   "x": 0.0,
+   "t": 31.05,
+   "w": 30.42,
+   "h": 15.7,
+   "r": 0.8,
+   "large": true,
+   "to_bend": 14.1,
+   "need": 14.0,
+   "yz_outer": [
+    222.70293448483363,
+    88.03122293589095
+   ],
+   "normal": [
+    -0.8660254037844386,
+    0.5000000000000001
+   ]
+  },
+  {
+   "kind": "fader slot",
+   "face": "deck",
+   "ch": 4,
+   "x": 38.0,
+   "t": 82.0,
+   "len": 108.0,
+   "w": 4.0,
+   "large": true,
+   "to_bend": 26.0,
+   "need": 14.0,
+   "yz_outer": [
+    91.6367011985381,
+    41.901185385618156
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "fader screw",
+   "face": "deck",
+   "ch": 4,
+   "x": 38.0,
+   "t": 12.0,
+   "d": 3.4,
+   "end": "front",
+   "large": false,
+   "to_bend": 8.3,
+   "need": 6.0,
+   "yz_outer": [
+    22.31793638662819,
+    32.159068318413574
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "fader screw",
+   "face": "deck",
+   "ch": 4,
+   "x": 38.0,
+   "t": 152.0,
+   "d": 3.4,
+   "end": "rear",
+   "large": false,
+   "to_bend": 44.06,
+   "need": 6.0,
+   "yz_outer": [
+    160.95546601044805,
+    51.64330245282273
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "button hole",
+   "face": "deck",
+   "ch": 4,
+   "x": 38.0,
+   "t": 173.5,
+   "d": 16.0,
+   "large": true,
+   "to_bend": 16.26,
+   "need": 14.0,
+   "yz_outer": [
+    182.24622948839183,
+    54.635524123464144
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "display window",
+   "face": "display face",
+   "ch": 4,
+   "x": 38.0,
+   "t": 31.05,
+   "w": 30.42,
+   "h": 15.7,
+   "r": 0.8,
+   "large": true,
+   "to_bend": 14.1,
+   "need": 14.0,
+   "yz_outer": [
+    222.70293448483363,
+    88.03122293589095
+   ],
+   "normal": [
+    -0.8660254037844386,
+    0.5000000000000001
+   ]
+  },
+  {
+   "kind": "fader slot",
+   "face": "deck",
+   "ch": 5,
+   "x": 76.0,
+   "t": 82.0,
+   "len": 108.0,
+   "w": 4.0,
+   "large": true,
+   "to_bend": 26.0,
+   "need": 14.0,
+   "yz_outer": [
+    91.6367011985381,
+    41.901185385618156
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "fader screw",
+   "face": "deck",
+   "ch": 5,
+   "x": 76.0,
+   "t": 12.0,
+   "d": 3.4,
+   "end": "front",
+   "large": false,
+   "to_bend": 8.3,
+   "need": 6.0,
+   "yz_outer": [
+    22.31793638662819,
+    32.159068318413574
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "fader screw",
+   "face": "deck",
+   "ch": 5,
+   "x": 76.0,
+   "t": 152.0,
+   "d": 3.4,
+   "end": "rear",
+   "large": false,
+   "to_bend": 44.06,
+   "need": 6.0,
+   "yz_outer": [
+    160.95546601044805,
+    51.64330245282273
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "button hole",
+   "face": "deck",
+   "ch": 5,
+   "x": 76.0,
+   "t": 173.5,
+   "d": 16.0,
+   "large": true,
+   "to_bend": 16.26,
+   "need": 14.0,
+   "yz_outer": [
+    182.24622948839183,
+    54.635524123464144
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "display window",
+   "face": "display face",
+   "ch": 5,
+   "x": 76.0,
+   "t": 31.05,
+   "w": 30.42,
+   "h": 15.7,
+   "r": 0.8,
+   "large": true,
+   "to_bend": 14.1,
+   "need": 14.0,
+   "yz_outer": [
+    222.70293448483363,
+    88.03122293589095
+   ],
+   "normal": [
+    -0.8660254037844386,
+    0.5000000000000001
+   ]
+  },
+  {
+   "kind": "wrap screw",
+   "face": "deck",
+   "x": -106.3,
+   "t": 12.0,
+   "d": 3.4,
+   "large": false,
+   "to_bend": 8.3,
+   "need": 6.0,
+   "yz_outer": [
+    22.31793638662819,
+    32.159068318413574
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "wrap screw",
+   "face": "deck",
+   "x": -106.3,
+   "t": 177.5,
+   "d": 3.4,
+   "large": false,
+   "to_bend": 18.56,
+   "need": 6.0,
+   "yz_outer": [
+    186.20730176335812,
+    55.1922165273044
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "wrap screw",
+   "face": "display face",
+   "x": -106.3,
+   "t": 25.0,
+   "d": 3.4,
+   "large": false,
+   "to_bend": 26.3,
+   "need": 6.0,
+   "yz_outer": [
+    219.67793448483363,
+    82.7917692429951
+   ],
+   "normal": [
+    -0.8660254037844386,
+    0.5000000000000001
+   ]
+  },
+  {
+   "kind": "wrap screw",
+   "face": "deck",
+   "x": 106.3,
+   "t": 12.0,
+   "d": 3.4,
+   "large": false,
+   "to_bend": 8.3,
+   "need": 6.0,
+   "yz_outer": [
+    22.31793638662819,
+    32.159068318413574
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "wrap screw",
+   "face": "deck",
+   "x": 106.3,
+   "t": 177.5,
+   "d": 3.4,
+   "large": false,
+   "to_bend": 18.56,
+   "need": 6.0,
+   "yz_outer": [
+    186.20730176335812,
+    55.1922165273044
+   ],
+   "normal": [
+    -0.13917310096006544,
+    0.9902680687415704
+   ]
+  },
+  {
+   "kind": "wrap screw",
+   "face": "display face",
+   "x": 106.3,
+   "t": 25.0,
+   "d": 3.4,
+   "large": false,
+   "to_bend": 26.3,
+   "need": 6.0,
+   "yz_outer": [
+    219.67793448483363,
+    82.7917692429951
+   ],
+   "normal": [
+    -0.8660254037844386,
+    0.5000000000000001
+   ]
+  },
+  {
+   "kind": "PEM stud hole",
+   "face": "display face",
+   "x": -97.5,
+   "t": 29.55,
+   "d": 3.1,
+   "large": false,
+   "note": "FH-M3 stud; hole size from the PEM catalogue (SendCutSend sizes it): 3.1 is a placeholder",
+   "to_bend": 21.9,
+   "need": 6.0,
+   "yz_outer": [
+    221.95293448483363,
+    86.7321848302143
+   ],
+   "normal": [
+    -0.8660254037844386,
+    0.5000000000000001
+   ]
+  },
+  {
+   "kind": "PEM stud hole",
+   "face": "display face",
+   "x": 97.5,
+   "t": 29.55,
+   "d": 3.1,
+   "large": false,
+   "note": "FH-M3 stud; hole size from the PEM catalogue (SendCutSend sizes it): 3.1 is a placeholder",
+   "to_bend": 21.9,
+   "need": 6.0,
+   "yz_outer": [
+    221.95293448483363,
+    86.7321848302143
+   ],
+   "normal": [
+    -0.8660254037844386,
+    0.5000000000000001
+   ]
+  }
+ ],
+ "rear_holes": [
+  {
+   "kind": "wrap screw",
+   "face": "rear flange",
+   "x": -106.3,
+   "z": 94.02448054895937,
+   "d": 3.4
+  },
+  {
+   "kind": "wrap screw",
+   "face": "rear flange",
+   "x": 106.3,
+   "z": 94.02448054895937,
+   "d": 3.4
+  }
+ ],
+ "chan_x": [
+  -76.0,
+  -38.0,
+  0.0,
+  38.0,
+  76.0
+ ],
+ "chassis": {
+  "side_wall": [
+   [
+    "line",
+    [
+     13.128525765339145,
+     0.0
+    ],
+    [
+     13.128525765339145,
+     28.815611251916764
+    ]
+   ],
+   [
+    "line",
+    [
+     13.128525765339145,
+     28.815611251916764
+    ],
+    [
+     205.10859015487605,
+     55.79664974744114
+    ]
+   ],
+   [
+    "arc",
+    [
+     205.10859015487605,
+     55.79664974744114
+    ],
+    [
+     206.3673895030006,
+     56.27985754451219
+    ],
+    [
+     207.28696650644073,
+     57.26598314945959
+    ]
+   ],
+   [
+    "line",
+    [
+     207.28696650644073,
+     57.26598314945959
+    ],
+    [
+     235.15912660043963,
+     105.54198054895937
+    ]
+   ],
+   [
+    "arc",
+    [
+     235.15912660043963,
+     105.54198054895937
+    ],
+    [
+     235.5123411150916,
+     105.89519506361135
+    ],
+    [
+     235.99484111509162,
+     106.02448054895937
+    ]
+   ],
+   [
+    "line",
+    [
+     235.99484111509162,
+     106.02448054895937
+    ],
+    [
+     245.32058563877501,
+     106.02448054895937
+    ]
+   ],
+   [
+    "arc",
+    [
+     245.32058563877501,
+     106.02448054895937
+    ],
+    [
+     246.00294368262004,
+     105.74183859280438
+    ],
+    [
+     246.28558563877502,
+     105.05948054895937
+    ]
+   ],
+   [
+    "line",
+    [
+     246.28558563877502,
+     105.05948054895937
+    ],
+    [
+     246.28558563877502,
+     86.02448054895937
+    ]
+   ],
+   [
+    "line",
+    [
+     246.28558563877502,
+     86.02448054895937
+    ],
+    [
+     246.28558563877502,
+     0.0
+    ]
+   ],
+   [
+    "line",
+    [
+     246.28558563877502,
+     0.0
+    ],
+    [
+     13.128525765339145,
+     0.0
+    ]
+   ]
+  ],
+  "x_in": 100.9,
+  "x_out": 111.75,
+  "floor_front": 13.008284539237453,
+  "floor": 3.0,
+  "rear_wall": 3.0,
+  "rear_in": 243.28558563877502,
+  "rear_out": 246.28558563877502,
+  "rear_top": 106.02448054895937,
+  "front_lip": [
+   13.008284539237453,
+   16.00828453923745,
+   9.0
+  ]
+ },
+ "cheek": {
+  "path": [
+   [
+    "line",
+    [
+     7.439694718987817,
+     0.0
+    ],
+    [
+     2.4306556761745775,
+     18.693988204875186
+    ]
+   ],
+   [
+    "arc",
+    [
+     2.4306556761745775,
+     18.693988204875186
+    ],
+    [
+     2.3042956461684074,
+     21.21009918428114
+    ],
+    [
+     3.222499581493312,
+     23.556092119271415
+    ]
+   ],
+   [
+    "line",
+    [
+     3.222499581493312,
+     23.556092119271415
+    ],
+    [
+     8.2620145328288,
+     31.169968666497557
+    ]
+   ],
+   [
+    "arc",
+    [
+     8.2620145328288,
+     31.169968666497557
+    ],
+    [
+     10.062741555819692,
+     32.93183231233988
+    ],
+    [
+     12.428206721308095,
+     33.79864017382434
+    ]
+   ],
+   [
+    "line",
+    [
+     12.428206721308095,
+     33.79864017382434
+    ],
+    [
+     203.42539458346317,
+     60.64154438178108
+    ]
+   ],
+   [
+    "line",
+    [
+     203.42539458346317,
+     60.64154438178108
+    ],
+    [
+     230.80128676859633,
+     108.05798054895938
+    ]
+   ],
+   [
+    "arc",
+    [
+     230.80128676859633,
+     108.05798054895938
+    ],
+    [
+     232.99634111509158,
+     110.25303489545463
+    ],
+    [
+     235.99484111509162,
+     111.05648054895937
+    ]
+   ],
+   [
+    "line",
+    [
+     235.99484111509162,
+     111.05648054895937
+    ],
+    [
+     245.32058563877501,
+     111.05648054895937
+    ]
+   ],
+   [
+    "arc",
+    [
+     245.32058563877501,
+     111.05648054895937
+    ],
+    [
+     249.56110500555073,
+     109.2999999157351
+    ],
+    [
+     251.31758563877503,
+     105.05948054895937
+    ]
+   ],
+   [
+    "line",
+    [
+     251.31758563877503,
+     105.05948054895937
+    ],
+    [
+     251.31758563877503,
+     0.0
+    ]
+   ],
+   [
+    "line",
+    [
+     251.31758563877503,
+     0.0
+    ],
+    [
+     7.439694718987817,
+     0.0
+    ]
+   ]
+  ],
+  "x_in": 111.75,
+  "t": 12.0,
+  "size": [
+   249.01328999260662,
+   111.05648054895937
+  ]
+ },
+ "sizes": {
+  "unit_w": 247.5,
+  "unit_d": 249.01,
+  "unit_h": 111.06,
+  "wrap_d": 243.05,
+  "wrap_h": 108.06,
+  "deck_top_at_lip": [
+   12.85,
+   30.83
+  ],
+  "front_face_top_outer": [
+   5.33,
+   19.47
+  ],
+  "lever_above_metal": 5.17,
+  "flat": [
+   317.39,
+   222.0
+  ],
+  "chassis": [
+   223.5,
+   233.28,
+   106.02
+  ]
+ },
+ "params": {
+  "metal": {
+   "value": "5052-H32 aluminium, .080 in",
+   "status": "choice",
+   "source": "docs/enclosure.md, 'Metal wrap concept', 'Material'"
+  },
+  "metal_t": {
+   "value": 2.032,
+   "status": "datasheet",
+   "source": "SendCutSend 5052 .080 in (.080 in = 2.032 mm). sendcutsend.com/materials/5052-aluminum/ datasheet, read 2026-12-15"
+  },
+  "bend_r": {
+   "value": 0.965,
+   "status": "datasheet",
+   "source": "SendCutSend 5052 .080 in effective bend radius, .038 in. sendcutsend.com/materials/5052-aluminum/ datasheet, read 2026-12-15; same in their Fusion rule '.080\" 5052'"
+  },
+  "k_factor": {
+   "value": 0.48,
+   "status": "datasheet",
+   "source": "SendCutSend 5052 .080 in K-factor. sendcutsend.com/materials/5052-aluminum/ datasheet, read 2026-12-15"
+  },
+  "die_w": {
+   "value": 11.99,
+   "status": "datasheet",
+   "source": "SendCutSend die width for 5052 .040-.090 in, .472 in. sendcutsend.com/materials/5052-aluminum/ datasheet, read 2026-12-15"
+  },
+  "feature_to_bend": {
+   "value": 6.0,
+   "status": "datasheet",
+   "source": "SendCutSend: cut features at least half the die width from a bend's centre line, .236 in (sendcutsend.com/guidelines/bending/, read 2026-12-15)"
+  },
+  "window_to_bend": {
+   "value": 14.0,
+   "status": "datasheet",
+   "source": "SendCutSend 'window bends': bend line to cutout edge .55 in for the .472 in die (sendcutsend.com/guidelines/bending/). Applied to every large cutout (slots, button holes, windows): the conservative reading of an unclear rule"
+  },
+  "min_flange": {
+   "value": 7.95,
+   "status": "datasheet",
+   "source": "SendCutSend 5052 .080 in minimum flange length after bend, .313 in. sendcutsend.com/materials/5052-aluminum/ datasheet, read 2026-12-15"
+  },
+  "max_bend_angle": {
+   "value": 130.0,
+   "status": "datasheet",
+   "source": "SendCutSend maximum bend angle (sendcutsend.com/guidelines/bending/)"
+  },
+  "fader_angle": {
+   "value": 8.0,
+   "status": "choice",
+   "source": "enclosure/params.py"
+  },
+  "display_angle": {
+   "value": 60.0,
+   "status": "choice",
+   "source": "enclosure/params.py"
+  },
+  "front_rake": {
+   "value": 15.0,
+   "status": "owner",
+   "source": "Front face leans back from the top to the floor, as PR #10's raked front (owner 2026-12-15, 15.8 deg there); an angle here because the metal face has no wall thickness to keep"
+  },
+  "lip": {
+   "value": "faceted",
+   "status": "choice",
+   "source": "Front lip: 'faceted' (two bends, each half the turn, with a flat between: reads as a soft corner) or 'tight' (one bend at the tooling radius). A separate rail is the third option, drawn in the doc"
+  },
+  "lip_facet": {
+   "value": 10.0,
+   "status": "choice",
+   "source": "Faceted lip: mould-line length of the flat between the two lip bends"
+  },
+  "lip_t": {
+   "value": 2.0,
+   "status": "choice",
+   "source": "Deck's front mould corner, along the deck from PR #10's plate front edge. 2 leaves the front fader screw hole's edge 8.3 mm from the bend centre line (SendCutSend asks 6.0) and brings the front as far back as that allows"
+  },
+  "top_t": {
+   "value": 53.0,
+   "status": "choice",
+   "source": "Display face's mould corner into the top cap, along the face from PR #10's display plate origin. The holder ends at 49.1 and the windows' top edge at 38.9, 14.1 below it"
+  },
+  "rear_flange": {
+   "value": 20.0,
+   "status": "choice",
+   "source": "Rear flange mould-line length, down the back from the top cap"
+  },
+  "wrap_w": {
+   "value": 222.0,
+   "status": "choice",
+   "source": "Wrap width. PR #10's plate is 216; 222 puts the wrap's screws at |x| 106.3, outside the display holder (100.5), with 3.0 mm of metal to the edge"
+  },
+  "cheek_gap": {
+   "value": 0.75,
+   "status": "choice",
+   "source": "Gap between a wrap edge and a cheek, per side (cut, bend and coat tolerance)"
+  },
+  "cheek_t": {
+   "value": 12.0,
+   "status": "choice",
+   "source": "Cheek thickness: 12 mm solid wood, 4 x 3 mm ply on the K40, or printed"
+  },
+  "cheek_proud": {
+   "value": 3.0,
+   "status": "choice",
+   "source": "How far a cheek stands out past the wrap's outer surface, all round"
+  },
+  "cheek_material": {
+   "value": "walnut",
+   "status": "choice",
+   "source": "'walnut' (solid wood), 'ply' (laminated 3 mm, K40), 'printed' (P1S)"
+  },
+  "slot_w": {
+   "value": 4.0,
+   "status": "choice",
+   "source": "Fader slot width in metal: lever_across 1.6 (estimate) plus 1.2 a side, so the lever stays clear of the grounded edge"
+  },
+  "slot_extra": {
+   "value": 2.0,
+   "status": "choice",
+   "source": "Slot beyond travel plus lever, per end (PR #10)"
+  },
+  "screw_x": {
+   "value": 106.3,
+   "status": "choice",
+   "source": "Wrap screws into the chassis side walls, |x|: the middle of the side wall"
+  },
+  "side_wall_in": {
+   "value": 100.9,
+   "status": "choice",
+   "source": "Chassis side wall inner face, |x|: 0.4 mm outside the display holder"
+  },
+  "floor": {
+   "value": 3.0,
+   "status": "choice",
+   "source": "Chassis floor thickness (PR #10)"
+  },
+  "rear_wall": {
+   "value": 3.0,
+   "status": "choice",
+   "source": "Chassis rear wall thickness (PR #10)"
+  },
+  "floor_gap": {
+   "value": 0.5,
+   "status": "choice",
+   "source": "Floor front edge behind the front face's inner surface at the floor"
+  },
+  "front_lip_h": {
+   "value": 6.0,
+   "status": "choice",
+   "source": "Upstand on the floor behind the front face's bottom edge"
+  },
+  "front_lip_w": {
+   "value": 3.0,
+   "status": "choice",
+   "source": "Upstand thickness"
+  },
+  "stud_x": {
+   "value": 97.5,
+   "status": "choice",
+   "source": "PEM studs in the display face's underside that carry the holder, |x|: between the outer module's pocket (94.0) and the holder's end (100.5)"
+  }
+ },
+ "checks": [
+  [
+   "fader slot to bend (deck)",
+   26.0,
+   ">=",
+   14.0,
+   true
+  ],
+  [
+   "fader screw to bend (deck)",
+   8.3,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "fader screw to bend (deck)",
+   44.06,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "button hole to bend (deck)",
+   16.26,
+   ">=",
+   14.0,
+   true
+  ],
+  [
+   "display window to bend (display face)",
+   14.1,
+   ">=",
+   14.0,
+   true
+  ],
+  [
+   "fader slot to bend (deck)",
+   26.0,
+   ">=",
+   14.0,
+   true
+  ],
+  [
+   "fader screw to bend (deck)",
+   8.3,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "fader screw to bend (deck)",
+   44.06,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "button hole to bend (deck)",
+   16.26,
+   ">=",
+   14.0,
+   true
+  ],
+  [
+   "display window to bend (display face)",
+   14.1,
+   ">=",
+   14.0,
+   true
+  ],
+  [
+   "fader slot to bend (deck)",
+   26.0,
+   ">=",
+   14.0,
+   true
+  ],
+  [
+   "fader screw to bend (deck)",
+   8.3,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "fader screw to bend (deck)",
+   44.06,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "button hole to bend (deck)",
+   16.26,
+   ">=",
+   14.0,
+   true
+  ],
+  [
+   "display window to bend (display face)",
+   14.1,
+   ">=",
+   14.0,
+   true
+  ],
+  [
+   "fader slot to bend (deck)",
+   26.0,
+   ">=",
+   14.0,
+   true
+  ],
+  [
+   "fader screw to bend (deck)",
+   8.3,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "fader screw to bend (deck)",
+   44.06,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "button hole to bend (deck)",
+   16.26,
+   ">=",
+   14.0,
+   true
+  ],
+  [
+   "display window to bend (display face)",
+   14.1,
+   ">=",
+   14.0,
+   true
+  ],
+  [
+   "fader slot to bend (deck)",
+   26.0,
+   ">=",
+   14.0,
+   true
+  ],
+  [
+   "fader screw to bend (deck)",
+   8.3,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "fader screw to bend (deck)",
+   44.06,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "button hole to bend (deck)",
+   16.26,
+   ">=",
+   14.0,
+   true
+  ],
+  [
+   "display window to bend (display face)",
+   14.1,
+   ">=",
+   14.0,
+   true
+  ],
+  [
+   "wrap screw to bend (deck)",
+   8.3,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "wrap screw to bend (deck)",
+   18.56,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "wrap screw to bend (display face)",
+   26.3,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "wrap screw to bend (deck)",
+   8.3,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "wrap screw to bend (deck)",
+   18.56,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "wrap screw to bend (display face)",
+   26.3,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "PEM stud hole to bend (display face)",
+   21.9,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "PEM stud hole to bend (display face)",
+   21.9,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "rear flange screw to bend",
+   10.3,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "rear flange screw to bend",
+   10.3,
+   ">=",
+   6.0,
+   true
+  ],
+  [
+   "wrap screw hole to the wrap's edge",
+   3.0,
+   ">=",
+   2.032,
+   true
+  ],
+  [
+   "straight length, front face",
+   20.16,
+   ">=",
+   7.95,
+   true
+  ],
+  [
+   "straight length, lip facet",
+   9.13,
+   ">=",
+   7.95,
+   true
+  ],
+  [
+   "straight length, deck",
+   193.87,
+   ">=",
+   7.95,
+   true
+  ],
+  [
+   "straight length, display face",
+   55.74,
+   ">=",
+   7.95,
+   true
+  ],
+  [
+   "straight length, top cap",
+   9.33,
+   ">=",
+   7.95,
+   true
+  ],
+  [
+   "straight length, rear flange",
+   19.03,
+   ">=",
+   7.95,
+   true
+  ],
+  [
+   "bend angle, front face / lip facet",
+   48.5,
+   "<=",
+   130.0,
+   true
+  ],
+  [
+   "bend angle, lip facet / deck",
+   48.5,
+   "<=",
+   130.0,
+   true
+  ],
+  [
+   "bend angle, deck / display face",
+   52.0,
+   "<=",
+   130.0,
+   true
+  ],
+  [
+   "bend angle, display face / top cap",
+   60.0,
+   "<=",
+   130.0,
+   true
+  ],
+  [
+   "bend angle, top cap / rear flange",
+   90.0,
+   "<=",
+   130.0,
+   true
+  ],
+  [
+   "flat pattern within 30 x 96 in (762 x 2438 mm)",
+   317.4,
+   "<=",
+   762.0,
+   true
+  ],
+  [
+   "fader motor end to the lip and front face, side section",
+   7.0,
+   ">=",
+   3.0,
+   true
+  ]
+ ]
+}

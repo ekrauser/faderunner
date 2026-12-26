@@ -1,0 +1,291 @@
+** Drc report for faderunner.kicad_pcb **
+** Created on 2026-12-14T16:53:19 **
+** Report includes: Errors, Warnings **
+
+** Found 72 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(52.0000 mm, 50.0000 mm): Segment on Edge.Cuts
+    @(60.6000 mm, 49.0000 mm): Segment of J2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(52.0000 mm, 50.0000 mm): Segment on Edge.Cuts
+    @(69.8000 mm, 49.0000 mm): Segment of J2 on F.Silkscreen
+[text_height]: Text height out of range (rule 'Silkscreen text' min height 1.0000 mm; actual 0.8000 mm)
+    Rule: Silkscreen text; warning
+    @(78.6250 mm, 66.2700 mm): Reference field of D5
+[text_height]: Text height out of range (rule 'Silkscreen text' min height 1.0000 mm; actual 0.8000 mm)
+    Rule: Silkscreen text; warning
+    @(53.1900 mm, 65.4100 mm): Reference field of J105
+[text_height]: Text height out of range (rule 'Silkscreen text' min height 1.0000 mm; actual 0.8000 mm)
+    Rule: Silkscreen text; warning
+    @(100.9850 mm, 63.5300 mm): Reference field of C7
+[text_height]: Text height out of range (rule 'Silkscreen text' min height 1.0000 mm; actual 0.8000 mm)
+    Rule: Silkscreen text; warning
+    @(91.9000 mm, 132.3250 mm): Reference field of R107
+[text_height]: Text height out of range (rule 'Silkscreen text' min height 1.0000 mm; actual 0.8000 mm)
+    Rule: Silkscreen text; warning
+    @(107.2000 mm, 66.0825 mm): Reference field of R6
+[text_height]: Text height out of range (rule 'Silkscreen text' min height 1.0000 mm; actual 0.8000 mm)
+    Rule: Silkscreen text; warning
+    @(103.3300 mm, 132.3250 mm): Reference field of R207
+[text_height]: Text height out of range (rule 'Silkscreen text' min height 1.0000 mm; actual 0.8000 mm)
+    Rule: Silkscreen text; warning
+    @(135.0850 mm, 79.6000 mm): Reference field of D101
+[text_height]: Text height out of range (rule 'Silkscreen text' min height 1.0000 mm; actual 0.8000 mm)
+    Rule: Silkscreen text; warning
+    @(69.2100 mm, 64.2500 mm): Reference field of R18
+[text_height]: Text height out of range (rule 'Silkscreen text' min height 1.0000 mm; actual 0.8000 mm)
+    Rule: Silkscreen text; warning
+    @(136.5000 mm, 85.2525 mm): Reference field of R203
+[text_height]: Text height out of range (rule 'Silkscreen text' min height 1.0000 mm; actual 0.8000 mm)
+    Rule: Silkscreen text; warning
+    @(136.5000 mm, 71.2825 mm): Reference field of R103
+[text_height]: Text height out of range (rule 'Silkscreen text' min height 1.0000 mm; actual 0.8000 mm)
+    Rule: Silkscreen text; warning
+    @(114.7600 mm, 132.3250 mm): Reference field of R307
+[text_height]: Text height out of range (rule 'Silkscreen text' min height 1.0000 mm; actual 0.8000 mm)
+    Rule: Silkscreen text; warning
+    @(126.1900 mm, 132.3250 mm): Reference field of R407
+[text_height]: Text height out of range (rule 'Silkscreen text' min height 1.0000 mm; actual 0.8000 mm)
+    Rule: Silkscreen text; warning
+    @(87.4700 mm, 126.3175 mm): Reference field of R110
+[text_height]: Text height out of range (rule 'Silkscreen text' min height 1.0000 mm; actual 0.8000 mm)
+    Rule: Silkscreen text; warning
+    @(124.9150 mm, 90.7200 mm): Reference field of C27
+[text_height]: Text height out of range (rule 'Silkscreen text' min height 1.0000 mm; actual 0.8000 mm)
+    Rule: Silkscreen text; warning
+    @(136.5000 mm, 99.2225 mm): Reference field of R303
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(83.7000 mm, 126.2175 mm): Reference field of R109
+    @(82.1000 mm, 118.5000 mm): Segment on F.Silkscreen
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0500 mm)
+    Rule: Pad to Silkscreen; warning
+    @(73.0750 mm, 121.7950 mm): Segment of U401 on F.Silkscreen
+    @(71.0000 mm, 119.2200 mm): Pad 9 [GND] of U401 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0500 mm)
+    Rule: Pad to Silkscreen; warning
+    @(73.0750 mm, 131.8850 mm): Segment of U501 on F.Silkscreen
+    @(71.0000 mm, 134.4600 mm): Pad 9 [GND] of U501 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0500 mm)
+    Rule: Pad to Silkscreen; warning
+    @(73.0750 mm, 137.0350 mm): Segment of U501 on F.Silkscreen
+    @(71.0000 mm, 134.4600 mm): Pad 9 [GND] of U501 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(76.7000 mm, 147.8000 mm): Rectangle of F2 on F.Silkscreen
+    @(74.5000 mm, 146.8000 mm): PTH pad 1 [+12V] of F2
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(76.7000 mm, 147.8000 mm): Rectangle of F2 on F.Silkscreen
+    @(69.5000 mm, 145.6000 mm): PTH pad 2 [+12V_LED] of F2
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0500 mm)
+    Rule: Pad to Silkscreen; warning
+    @(73.0750 mm, 116.6450 mm): Segment of U401 on F.Silkscreen
+    @(71.0000 mm, 119.2200 mm): Pad 9 [GND] of U401 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0500 mm)
+    Rule: Pad to Silkscreen; warning
+    @(73.0750 mm, 91.3150 mm): Segment of U201 on F.Silkscreen
+    @(71.0000 mm, 88.7400 mm): Pad 9 [GND] of U201 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0500 mm)
+    Rule: Pad to Silkscreen; warning
+    @(73.0750 mm, 101.4050 mm): Segment of U301 on F.Silkscreen
+    @(71.0000 mm, 103.9800 mm): Pad 9 [GND] of U301 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0500 mm)
+    Rule: Pad to Silkscreen; warning
+    @(73.0750 mm, 106.5550 mm): Segment of U301 on F.Silkscreen
+    @(71.0000 mm, 103.9800 mm): Pad 9 [GND] of U301 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(84.6000 mm, 83.6000 mm): Circle of TP1 on F.Silkscreen
+    @(84.6000 mm, 83.6000 mm): Pad 1 [GND] of TP1 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(88.6000 mm, 83.6000 mm): Circle of TP2 on F.Silkscreen
+    @(88.6000 mm, 83.6000 mm): Pad 1 [GND] of TP2 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(96.6000 mm, 83.6000 mm): Circle of TP4 on F.Silkscreen
+    @(96.6000 mm, 83.6000 mm): Pad 1 [+3V3] of TP4 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(92.6000 mm, 83.6000 mm): Circle of TP3 on F.Silkscreen
+    @(92.6000 mm, 83.6000 mm): Pad 1 [+5V] of TP3 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(100.6000 mm, 83.6000 mm): Circle of TP5 on F.Silkscreen
+    @(100.6000 mm, 83.6000 mm): Pad 1 [+3V3A] of TP5 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(84.6000 mm, 69.5000 mm): Rectangle of JP1 on F.Silkscreen
+    @(83.6000 mm, 68.0000 mm): Pad 1 [/Power/VBST_OUT] of JP1 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(84.6000 mm, 69.5000 mm): Rectangle of JP1 on F.Silkscreen
+    @(80.8000 mm, 68.0000 mm): Pad 2 [+12V] of JP1 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(124.6000 mm, 83.6000 mm): Circle of TP11 on F.Silkscreen
+    @(124.6000 mm, 83.6000 mm): Pad 1 [NRST] of TP11 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(120.6000 mm, 83.6000 mm): Circle of TP10 on F.Silkscreen
+    @(120.6000 mm, 83.6000 mm): Pad 1 [VREF] of TP10 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(112.6000 mm, 83.6000 mm): Circle of TP8 on F.Silkscreen
+    @(112.6000 mm, 83.6000 mm): Pad 1 [/Power/VBARREL] of TP8 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(116.6000 mm, 83.6000 mm): Circle of TP9 on F.Silkscreen
+    @(116.6000 mm, 83.6000 mm): Pad 1 [/Power/EN] of TP9 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(104.6000 mm, 83.6000 mm): Circle of TP6 on F.Silkscreen
+    @(104.6000 mm, 83.6000 mm): Pad 1 [/Power/VBST_IN] of TP6 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(108.6000 mm, 83.6000 mm): Circle of TP7 on F.Silkscreen
+    @(108.6000 mm, 83.6000 mm): Pad 1 [+12V] of TP7 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0500 mm)
+    Rule: Pad to Silkscreen; warning
+    @(73.0750 mm, 86.1650 mm): Segment of U201 on F.Silkscreen
+    @(71.0000 mm, 88.7400 mm): Pad 9 [GND] of U201 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0500 mm)
+    Rule: Pad to Silkscreen; warning
+    @(73.0750 mm, 70.9250 mm): Segment of U101 on F.Silkscreen
+    @(71.0000 mm, 73.5000 mm): Pad 9 [GND] of U101 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0500 mm)
+    Rule: Pad to Silkscreen; warning
+    @(73.0750 mm, 76.0750 mm): Segment of U101 on F.Silkscreen
+    @(71.0000 mm, 73.5000 mm): Pad 9 [GND] of U101 on F.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(70.5000 mm, 55.0000 mm): Rectangle of F1 on F.Silkscreen
+    @(72.7000 mm, 56.0000 mm): PTH pad 1 [/Power/JACK_TIP] of F1
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(70.5000 mm, 55.0000 mm): Rectangle of F1 on F.Silkscreen
+    @(77.7000 mm, 57.2000 mm): PTH pad 2 [/Power/VBARREL] of F1
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(69.2500 mm, 121.2500 mm): Polygon on B.Silkscreen
+    @(71.0000 mm, 119.2200 mm): Pad 9 [GND] of U401 on B.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(69.7500 mm, 117.6000 mm): Polygon on B.Silkscreen
+    @(71.0000 mm, 119.2200 mm): Pad 9 [GND] of U401 on B.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(69.7500 mm, 119.0500 mm): Polygon on B.Silkscreen
+    @(71.0000 mm, 119.2200 mm): Pad 9 [GND] of U401 on B.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(140.0000 mm, 131.0000 mm): Polygon on B.Silkscreen
+    @(70.3500 mm, 118.5700 mm): PTH pad 9 [GND] of U401
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(140.0000 mm, 131.0000 mm): Polygon on B.Silkscreen
+    @(70.3500 mm, 117.2700 mm): PTH pad 9 [GND] of U401
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(140.0000 mm, 131.0000 mm): Polygon on B.Silkscreen
+    @(71.0000 mm, 119.2200 mm): Pad 9 [GND] of U401 on B.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(140.0000 mm, 131.0000 mm): Polygon on B.Silkscreen
+    @(70.3500 mm, 121.1700 mm): PTH pad 9 [GND] of U401
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(140.0000 mm, 131.0000 mm): Polygon on B.Silkscreen
+    @(70.3500 mm, 119.8700 mm): PTH pad 9 [GND] of U401
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(140.0000 mm, 131.0000 mm): Polygon on B.Silkscreen
+    @(71.0000 mm, 103.9800 mm): Pad 9 [GND] of U301 on B.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(140.0000 mm, 131.0000 mm): Polygon on B.Silkscreen
+    @(70.3500 mm, 105.9300 mm): PTH pad 9 [GND] of U301
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(140.0000 mm, 131.0000 mm): Polygon on B.Silkscreen
+    @(70.3500 mm, 104.6300 mm): PTH pad 9 [GND] of U301
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(140.0000 mm, 131.0000 mm): Polygon on B.Silkscreen
+    @(70.3500 mm, 103.3300 mm): PTH pad 9 [GND] of U301
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(140.0000 mm, 131.0000 mm): Polygon on B.Silkscreen
+    @(70.3500 mm, 102.0300 mm): PTH pad 9 [GND] of U301
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(78.5000 mm, 74.8500 mm): Polygon on B.Silkscreen
+    @(71.0000 mm, 73.5000 mm): Pad 9 [GND] of U101 on B.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(69.2500 mm, 103.8500 mm): Polygon on B.Silkscreen
+    @(71.0000 mm, 103.9800 mm): Pad 9 [GND] of U301 on B.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(71.7000 mm, 106.5000 mm): Polygon on B.Silkscreen
+    @(71.6500 mm, 105.9300 mm): PTH pad 9 [GND] of U301
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(71.7000 mm, 106.5000 mm): Polygon on B.Silkscreen
+    @(71.0000 mm, 103.9800 mm): Pad 9 [GND] of U301 on B.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(69.9440 mm, 91.1350 mm): Polygon on B.Silkscreen
+    @(71.0000 mm, 88.7400 mm): Pad 9 [GND] of U201 on B.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(72.1500 mm, 103.5000 mm): Polygon on B.Silkscreen
+    @(71.6500 mm, 103.3300 mm): PTH pad 9 [GND] of U301
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(72.1500 mm, 103.5000 mm): Polygon on B.Silkscreen
+    @(71.0000 mm, 103.9800 mm): Pad 9 [GND] of U301 on B.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(72.1500 mm, 102.0000 mm): Polygon on B.Silkscreen
+    @(71.6500 mm, 102.0300 mm): PTH pad 9 [GND] of U301
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(72.1500 mm, 102.0000 mm): Polygon on B.Silkscreen
+    @(71.0000 mm, 103.9800 mm): Pad 9 [GND] of U301 on B.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0250 mm)
+    Rule: Pad to Silkscreen; warning
+    @(69.0650 mm, 71.3750 mm): Polygon on B.Silkscreen
+    @(71.6500 mm, 72.8500 mm): PTH pad 9 [GND] of U101
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(69.0650 mm, 71.3750 mm): Polygon on B.Silkscreen
+    @(71.6500 mm, 71.5500 mm): PTH pad 9 [GND] of U101
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(69.0650 mm, 71.3750 mm): Polygon on B.Silkscreen
+    @(71.0000 mm, 73.5000 mm): Pad 9 [GND] of U101 on B.Cu
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(69.0650 mm, 71.3750 mm): Polygon on B.Silkscreen
+    @(70.3500 mm, 71.5500 mm): PTH pad 9 [GND] of U101
+[silk_overlap]: Silkscreen clearance (rule 'Pad to Silkscreen' clearance 0.1500 mm; actual 0.0250 mm)
+    Rule: Pad to Silkscreen; warning
+    @(69.0650 mm, 71.3750 mm): Polygon on B.Silkscreen
+    @(70.3500 mm, 72.8500 mm): PTH pad 9 [GND] of U101
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
