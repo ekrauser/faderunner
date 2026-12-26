@@ -67,7 +67,7 @@ the app's onto the board at one click.
 
 ## Where it stands
 
-2026-12-24. The first of two boards runs the loader and firmware 0.4.2, in the
+2026-12-26. The first of two boards runs the loader and firmware 0.4.3, in the
 closed case with five faders, five displays and five mute buttons. The app and that
 firmware speak protocol 3. A board on firmware older than 0.4.0 is left alone
 until newer firmware is loaded: `make -C firmware/stm32 flash`, or "Update

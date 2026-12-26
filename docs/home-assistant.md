@@ -9,7 +9,7 @@ status: draft
 **Status, 2026-12-22: steps 1 to 3 of five are built** ([Order of work](#order-of-work)).
 The app's side and the board's work on pretend lights, in `--demo`, and the
 app's connection works against a throwaway broker on the PC. On the board
-itself a light has not been seen; it runs firmware 0.4.2,
+itself a light has not been seen; it runs firmware 0.4.3,
 and a light needs 0.4.0 or later. The app has never connected to a real
 house's broker, and the Home Assistant side below has not been set up. What is
 still to decide is at the [end](#to-decide).

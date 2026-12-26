@@ -797,4 +797,44 @@ public class MixerEngineTests
         Assert.Equal(new Slot(3, false, 0, false, ""), rig.Link.Sent[3]);
         Assert.Equal(new Led(3, LedMode.On, 100), rig.Link.Sent[4]);
     }
+
+    [Fact]
+    public void A_fader_dragged_in_the_window_sets_the_volume_and_moves_the_motor()
+    {
+        Rig rig = Rig.Connected();
+        Assert.True(rig.Engine.Move(1, 300, T0));
+        rig.ExpectCalls("firefox.exe volume 0.300");
+        rig.ExpectSent(new Level(1, 300));
+        Assert.Equal(300, rig.Engine.Snapshot().Faders[1].Level);
+    }
+
+    [Fact]
+    public void What_Windows_says_of_the_places_it_was_dragged_through_does_not_pull_it_back()
+    {
+        Rig rig = Rig.Connected();
+        rig.Engine.Move(1, 300, T0);
+        rig.Engine.Move(1, 500, T0.AddMilliseconds(30));
+        rig.Link.Sent.Clear();
+        rig.Engine.OnAudio(new AppChanged("firefox.exe", "Firefox", 0.3, false, true), T0.AddMilliseconds(40));
+        rig.ExpectSent();
+        rig.Engine.OnAudio(new AppChanged("firefox.exe", "Firefox", 0.5, false, true), T0.AddMilliseconds(50));
+        rig.Engine.Tick(T0.AddSeconds(1));
+        Assert.DoesNotContain(rig.Link.Sent, m => m is Level);
+        Assert.Equal(500, rig.Engine.Snapshot().Faders[1].Level);
+
+        // Later it follows Windows again.
+        rig.Engine.OnAudio(new AppChanged("firefox.exe", "Firefox", 0.2, false, true), T0.AddSeconds(1));
+        Assert.Contains(new Level(1, 200), rig.Link.Sent);
+    }
+
+    [Fact]
+    public void A_hand_on_the_fader_is_not_overruled_and_an_empty_fader_does_nothing()
+    {
+        Rig rig = Rig.Connected();
+        Assert.False(rig.Engine.Move(3, 300, T0));
+        rig.Engine.OnDevice(new Touch(1, true), T0);
+        Assert.False(rig.Engine.Move(1, 300, T0));
+        rig.ExpectCalls();
+        Assert.DoesNotContain(rig.Link.Sent, m => m is Level);
+    }
 }

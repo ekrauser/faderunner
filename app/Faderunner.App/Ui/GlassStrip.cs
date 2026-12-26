@@ -13,7 +13,7 @@ using System.Windows.Media.Effects;
 /// <summary>
 /// One fader of the instrument as a column of light on the tube: a bright edge where the fader
 /// is, its light falling away under it, the sound as two bars of steps in front, and under it
-/// the number and the name. It shows and does not take input.
+/// the number and the name. The page has the mouse, and tells it when it is dragged.
 ///
 /// The picture moves in every frame, so nothing here is drawn or blurred again for a frame's
 /// sake. What stands still is a picture that is kept, and what moves smoothly is a kept
@@ -37,6 +37,9 @@ internal sealed class GlassStrip : FrameworkElement
     private const double LineHoldSeconds = 2.0;
     private const double LinePixelsPerSecond = 25;
     private const double LineGap = 24;
+
+    private const double Reach = 16;         // this near to its edge a press takes hold of it and does not move it
+    private const double AfterDrag = 0.25;   // seconds until the mixer's own word on the level is in
 
     // The tube's own colours: they are the picture's, not the controls'.
     private static readonly Brush Behind = Paint.Down("#59020e0f", "#b8020e0f");
@@ -112,6 +115,12 @@ internal sealed class GlassStrip : FrameworkElement
     private long clock;
     private bool placed;
 
+    // The window's hand on it.
+    private double? dragged;
+    private string draggedWhat = string.Empty;
+    private double grip;
+    private double letGo;
+
     public GlassStrip(int channel)
     {
         this.channel = channel;
@@ -168,6 +177,39 @@ internal sealed class GlassStrip : FrameworkElement
         view = now;
     }
 
+    public int Channel => channel;
+
+    /// <summary>A hand is on it, the real one or the mouse.</summary>
+    private bool InHand { get; set; }
+
+    /// <summary>True where a press takes hold of the fader.</summary>
+    public bool Takes(Point at) => view.Assigned && !view.Touched && at.X >= column.Left - 4 && at.X <= column.Right + 4 && at.Y >= column.Top - Reach && at.Y <= Foot + 14;
+
+    /// <summary>Takes hold: of the edge if it is near, or brings the edge to the press.</summary>
+    public int Take(Point at)
+    {
+        double edgeAt = Foot - column.Height * level / ProtocolConstants.MaxLevel;
+        grip = Math.Abs(at.Y - edgeAt) <= Reach ? at.Y - edgeAt : 0;
+        draggedWhat = view.Name;
+        letGo = 0;
+        return Drag(at) ?? 0;
+    }
+
+    /// <summary>The level it is dragged to, or null if it is no longer what was taken hold of, or a hand has it.</summary>
+    public int? Drag(Point at)
+    {
+        if (!view.Assigned || view.Touched || view.Name != draggedWhat)
+        {
+            dragged = null;
+            return null;
+        }
+        int to = (int)Math.Round(Math.Clamp((Foot - (at.Y - grip)) / column.Height, 0, 1) * ProtocolConstants.MaxLevel);
+        dragged = to;
+        return to;
+    }
+
+    public void LetGo() => letGo = AfterDrag;
+
     /// <summary>Moves everything on by one frame.</summary>
     public void Step(double seconds, long milliseconds)
     {
@@ -178,11 +220,16 @@ internal sealed class GlassStrip : FrameworkElement
         }
 
         // The edge follows a finger at once and glides to anything else, as the motor would.
-        double wanted = view.Assigned ? view.Level : 0;
+        if (letGo > 0 && (letGo -= seconds) <= 0 || view.Touched || !view.Assigned)
+        {
+            dragged = null;
+        }
+        InHand = view.Touched || dragged is not null;
+        double wanted = view.Assigned ? dragged ?? view.Level : 0;
         double gap = wanted - level;
-        level = view.Touched || !placed || Math.Abs(gap) < 1 ? wanted : level + gap * Math.Min(1, seconds * 14);
+        level = InHand || !placed || Math.Abs(gap) < 1 ? wanted : level + gap * Math.Min(1, seconds * 14);
         placed = true;
-        touch = Approach(touch, view.Touched ? 1 : 0, seconds * 9);
+        touch = Approach(touch, InHand ? 1 : 0, seconds * 9);
         bool marked = view.Assigned && LedLook.Marks(view.Kind, view.Muted);
         double wantedGlow = LedLook.BrightnessAt(view.Led, view.LedBrightness, marked, milliseconds) / 100.0;
         glow = Approach(glow, wantedGlow, seconds * 22);
@@ -291,7 +338,7 @@ internal sealed class GlassStrip : FrameworkElement
     private void DrawChanged(bool all)
     {
         lift.Y = Math.Round(Foot - column.Height * Math.Round(level) / ProtocolConstants.MaxLevel);
-        var edgeNow = (view.Assigned, view.Muted, view.Touched, view.Kind);
+        var edgeNow = (view.Assigned, view.Muted, InHand, view.Kind);
         if (all || edgeNow != edgeDrawn)
         {
             edgeDrawn = edgeNow;
@@ -299,7 +346,7 @@ internal sealed class GlassStrip : FrameworkElement
             {
                 if (view.Assigned)
                 {
-                    drawing.DrawRectangle(view.Muted ? Grey : view.Touched ? Amber : view.Kind == SlotKind.Light ? Ember : Pale, null,
+                    drawing.DrawRectangle(view.Muted ? Grey : InHand ? Amber : view.Kind == SlotKind.Light ? Ember : Pale, null,
                         new Rect(column.Left + 3, 0, column.Width - 6, column.Height));
                 }
             }
@@ -316,7 +363,7 @@ internal sealed class GlassStrip : FrameworkElement
             reach[0].ScaleY = barsNow.Item1 / (double)rungs;
             reach[1].ScaleY = barsNow.Item2 / (double)rungs;
         }
-        var wordsNow = (view.Name, (int)Math.Round(level / 10), view.Muted, view.Assigned, view.Touched, view.Kind);
+        var wordsNow = (view.Name, (int)Math.Round(level / 10), view.Muted, view.Assigned, InHand, view.Kind);
         bool said = all || wordsNow != wordsDrawn;
         if (said)
         {
@@ -394,7 +441,7 @@ internal sealed class GlassStrip : FrameworkElement
         {
             return;
         }
-        Brush colour = view.Muted ? EdgeGrey : view.Touched ? EdgeAmber : view.Kind == SlotKind.Light ? EdgeEmber : EdgePale;
+        Brush colour = view.Muted ? EdgeGrey : InHand ? EdgeAmber : view.Kind == SlotKind.Light ? EdgeEmber : EdgePale;
         drawing.DrawRectangle(colour, null, new Rect(column.Left - 3, -2, column.Width + 6, 4));
         double middle = column.Left + column.Width / 2;
         var shape = new StreamGeometry();
@@ -418,7 +465,7 @@ internal sealed class GlassStrip : FrameworkElement
         }
         // The level is the large thing. Muted, it is still there, and dimmer.
         FormattedText percent = Letters(
-            ((int)Math.Round(level / 10)).ToString(CultureInfo.InvariantCulture), Theme.Block, 52, view.Muted ? Dim : view.Touched ? Held : Bright, 0);
+            ((int)Math.Round(level / 10)).ToString(CultureInfo.InvariantCulture), Theme.Block, 52, view.Muted ? Dim : InHand ? Held : Bright, 0);
         drawing.DrawText(percent, new Point(left - 2, Foot + 34));
         drawing.DrawText(Letters("%", Theme.Read, 17, Faint, 0), new Point(left + percent.Width + 3, Foot + 75));
         // A long name is written smaller before it is cut.

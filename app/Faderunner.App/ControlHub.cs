@@ -157,6 +157,10 @@ internal sealed class ControlHub : IDisposable
     public void PutOnFader(string key, int fader) =>
         worker.Post(() => engine.PutOnFader(key, fader, DateTimeOffset.UtcNow));
 
+    /// <summary>A fader dragged in the window, 0 to 1000.</summary>
+    public void Move(int fader, int level) =>
+        worker.Post(() => engine.Move(fader, level, DateTimeOffset.UtcNow));
+
     /// <summary>Keeps a program on a fader for good, and puts it there now if it is running.</summary>
     public void Pin(string key, int fader)
     {

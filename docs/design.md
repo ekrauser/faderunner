@@ -292,8 +292,16 @@ held, red is what is wrong.
   right channel, its number and its name. A column gets corner marks while its
   fader is touched. The ground behind them is made of the sound: each fader
   raises a ridge on the horizon, which comes towards the viewer over 6 s. The
-  curve of the glass is on this page alone, because it moves what is seen and
-  not where a click lands.
+  curve of the glass is on this page alone.
+    - A column can be dragged, or pressed where it is to go: the volume is set
+      and the motor follows. A press near its edge takes hold without moving it.
+      A hand on the real fader wins, and the drag ends when something else comes
+      onto the fader.
+    - For 0.3 s after a drag the fader stays where the window put it, whatever
+      Windows says (`MoveSettle`): its answers to the places passed on the way
+      would pull it back.
+    - The curve moves what is seen and not where a click lands, so the page looks
+      up what is behind the glass at the mouse (`TubeCurve.Behind`).
 - **Faders** has everything that can be on a fader down the left, the five
   faders down the right, and a line between what is joined.
     - Either end of a line can be dragged to another fader. One that cannot take
@@ -647,13 +655,13 @@ are in [bench.md](bench.md#where-the-bench-stands); the case's own list is in
 - **Now playing on a display.** The app sends the line; it has been seen in
   `--demo` and `--probe` and on no display. A long title has to run through a
   real one ([bench.md](bench.md#one-channel-with-the-app)).
-- **A light on the board.** The first board runs 0.4.2, which has what a light needs. A light's screens and its button's light have been seen
+- **A light on the board.** The first board runs 0.4.3, which has what a light needs. A light's screens and its button's light have been seen
   only as the firmware's own drawings
   ([bench.md](bench.md#a-light-on-a-fader)).
 
 **To try on the PC**
 
-- **The control window by hand.** Dragging a line on the Faders page has been run
+- **The control window by hand.** Dragging a line on the Faders page, or a column on Live, has been run
   by the program that takes the pictures and not with a mouse. The window has not
   been looked at maximised.
 - **An update from GitHub.** The swap and the way back have been run between

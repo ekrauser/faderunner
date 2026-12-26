@@ -21,7 +21,7 @@ power-up ([pcb.md](pcb.md#connectors-and-cables)).
 
 ## Where the bench stands
 
-2026-12-24. Two boards are assembled. The first runs the loader and firmware 0.4.2, in the closed
+2026-12-26. Two boards are assembled. The first runs the loader and firmware 0.4.3, in the closed
 case with five faders, five displays and five mute buttons. The signal cables of
 faders 1 and M are on each other's headers, which `swap 1 m` makes up for
 ([firmware.md](firmware.md#swapped-signal-cables)). The second has never been
@@ -34,7 +34,7 @@ powered. The owner calls the hardware done (*stated*, 2026-12-24).
 | [Before power](#the-board-before-power), [first power-up](#first-power-up-usb-only-nothing-connected) | Passed, 2026-12-21 | |
 | [The loader](#the-loader) | Installed and loading on both ports, from a terminal and from the control window, 2026-12-22 | The LEDs while it runs, the cable pulled during a load (rows 5 and 14), a load with a fader moving (rows 8 and 13) |
 | [The app's link](#the-apps-link-nothing-connected) | Passed, 2026-12-21 | The LINK LED, RESET with the app connected, leaving from the tray menu |
-| [One fader](#one-fader-then-the-rest) | Fader 1 calibrated and tuned, touch felt at rest, displays lit, button and LED work | Motor current, the rail, position noise, touch timing, `touchtest` with a finger, `click`, how the screens look other than the no-app scene |
+| [One fader](#one-fader-then-the-rest) | Fader 1 calibrated and tuned, touch felt at rest, displays lit, the no-app scene and the empty channel's seen on them, button and LED work | Motor current, the rail, position noise, touch timing, `touchtest` with a finger, `click`, how the screens look other than those two |
 | [One channel with the app](#one-channel-with-the-app) | Seen in passing | The table |
 | [A light on a fader](#a-light-on-a-fader) | Not run: needs firmware 0.4.0 or later | All of it |
 | [All five channels](#all-five-channels) | Each fader, button and display works, without the app, 2026-12-24 | The table, which needs the app |

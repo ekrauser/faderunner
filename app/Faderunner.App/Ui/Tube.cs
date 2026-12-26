@@ -6,8 +6,8 @@ using System.Windows.Media.Effects;
 
 /// <summary>
 /// The curve of the tube over a whole picture, in one pass on the graphics card
-/// (Shaders/Tube.hlsl). It moves what is seen and not where the mouse is, so it is only for a
-/// picture that takes no clicks.
+/// (Shaders/Tube.hlsl). It moves what is seen and not where the mouse is: <see cref="Behind"/> says
+/// what is under a point of the glass.
 /// </summary>
 internal sealed class TubeCurve : ShaderEffect
 {
@@ -40,6 +40,15 @@ internal sealed class TubeCurve : ShaderEffect
     {
         get => (double)GetValue(BulgeProperty);
         set => SetValue(BulgeProperty, value);
+    }
+
+    /// <summary>The point of the flat picture that is seen at a point of the glass, as Tube.hlsl works it out.</summary>
+    public Point Behind(Point seen, Size size)
+    {
+        double x = seen.X / size.Width * 2 - 1;
+        double y = seen.Y / size.Height * 2 - 1;
+        double bent = 1 + Bulge * (0.6 * (x * x + y * y) - 0.45);
+        return new Point((x * bent + 1) / 2 * size.Width, (y * bent + 1) / 2 * size.Height);
     }
 
     /// <summary>How far red and blue part at the corners.</summary>

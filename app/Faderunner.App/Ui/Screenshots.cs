@@ -104,6 +104,7 @@ internal static class Screenshots
             }
             board.TouchUp(2);
             (window.Width, window.Height) = (1200, 800);
+            await Dragged(window, folder);
             await Firmware(window, board, pretend, folder);
         }
         catch (Exception ex)
@@ -115,6 +116,30 @@ internal static class Screenshots
         {
             done();
         }
+    }
+
+    /// <summary>
+    /// The live page with its first fader dragged down, taken hold of where its edge is seen,
+    /// and a moment after it was let go: the edge is to be where the mouse is.
+    /// </summary>
+    private static async Task Dragged(ControlWindow window, string folder)
+    {
+        window.GoTo(0);
+        await Task.Delay(700);
+        var live = (LivePage)window.PageAt(0);
+        var glass = (UIElement)live.Content;
+        live.Take(window.TranslatePoint(new Point(197, 219), glass));
+        for (int y = 219; y <= 400; y += 10)
+        {
+            live.Drag(window.TranslatePoint(new Point(197, y), glass));
+            await Task.Delay(33);
+        }
+        live.Drag(window.TranslatePoint(new Point(197, 400), glass));
+        await Task.Delay(200);
+        Save(window, Path.Combine(folder, "dark-1-live-dragged.png"), 1);
+        live.LetGo();
+        await Task.Delay(900);
+        Save(window, Path.Combine(folder, "dark-1-live-let-go.png"), 1);
     }
 
     /// <summary>
