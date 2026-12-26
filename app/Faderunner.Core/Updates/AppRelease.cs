@@ -37,7 +37,7 @@ public sealed record AppRelease(Version Version, string Notes, Uri Download, lon
                     why = $"Release {tag} has no checksum, so its download could not be checked.";
                     return null;
                 }
-                // The token goes to this address: GitHub's API over TLS and nowhere else.
+                // The download comes from GitHub's API over TLS and nowhere else.
                 var address = new Uri(asset.GetProperty("url").GetString() ?? string.Empty);
                 if (address.Scheme != Uri.UriSchemeHttps || address.Host != "api.github.com")
                 {

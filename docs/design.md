@@ -454,7 +454,6 @@ so its project names the same Windows version.
 | `%APPDATA%\Faderunner\config.json` | The settings. Optional: every key may be left out |
 | `%LOCALAPPDATA%\Faderunner\faderunner.log` | The log |
 | `%LOCALAPPDATA%\Faderunner\broker-password.bin` | The MQTT broker's password, encrypted by Windows for the signed-in user. Written by the Home Assistant page and by nothing else |
-| `%LOCALAPPDATA%\Faderunner\github-token.bin` | The token that reads the app's releases, encrypted the same way. Written by the App page |
 | `%LOCALAPPDATA%\Faderunner\updates` | The last update's download and a copy of the version before it ([releases.md](releases.md#how-the-files-are-swapped)) |
 
 The tray menu opens both, and the control window writes the first. It can be
@@ -658,13 +657,12 @@ are in [bench.md](bench.md#where-the-bench-stands); the case's own list is in
   by the program that takes the pictures and not with a mouse. The window has not
   been looked at maximised.
 - **An update from GitHub.** The swap and the way back have been run between
-  local copies. A release has not been fetched with a real token
+  local copies. The whole way from a release on GitHub has not
+  been tried
   ([releases.md](releases.md#what-has-been-tried)).
 
 **To write**
 
-- **Updates without a token.** The releases are public, and the app still asks
-  for a GitHub token before it looks for one ([releases.md](releases.md)).
 - **MIDI mode** ([Sources and modes](#sources-and-modes)).
 - **Home Assistant lights, the house's side:** the label, the broker's login
   and the two automations, then one light on one fader with its measurements

@@ -132,30 +132,25 @@ internal sealed class AppParts
     private static MqttHome RealHome(Worker worker, HomeAssistantLights lights, AppLog log) => new(
         worker, lights, log.Write, new PasswordStore(Path.Combine(Path.GetDirectoryName(log.FilePath)!, "broker-password.bin")));
 
-    /// <summary>GitHub's releases, with the token and the download beside the log.</summary>
+    /// <summary>GitHub's releases, with the download beside the log.</summary>
     private static AppUpdater RealUpdates(AppLog log)
     {
         string folder = Path.GetDirectoryName(log.FilePath)!;
         return new AppUpdater(
-            new GitHubReleases(), new PasswordStore(Path.Combine(folder, "github-token.bin"), "token", "Faderunner: the GitHub token for updates"),
-            Installation.OfThisCopy(Path.Combine(folder, "updates")), AppUpdater.StartCopy, log.Write);
+            new GitHubReleases(), Installation.OfThisCopy(Path.Combine(folder, "updates")), AppUpdater.StartCopy, log.Write);
     }
 
     /// <summary>A made-up release to be offered, and none to download.</summary>
-    private static AppUpdater DemoUpdates(string folder, AppLog log)
-    {
-        var token = new PasswordStore(Path.Combine(folder, "github-token.bin"), "token", "Faderunner: the GitHub token for updates");
-        token.Write("made up");
-        return new AppUpdater(new DemoReleases(), token, new Installation(new Version(1, 0, 41), folder, Path.Combine(folder, "updates"), null), _ => { }, log.Write);
-    }
+    private static AppUpdater DemoUpdates(string folder, AppLog log) => new(
+        new DemoReleases(), new Installation(new Version(1, 0, 41), folder, Path.Combine(folder, "updates"), null), _ => { }, log.Write);
 
     private sealed class DemoReleases : IReleases
     {
-        public Task<AppRelease> Latest(string token, CancellationToken stop) => Task.FromResult(new AppRelease(
+        public Task<AppRelease> Latest(CancellationToken stop) => Task.FromResult(new AppRelease(
             new Version(1, 0, 42), "- A light's fader shows its brightness\n- Firmware 0.4.0: a bulb on the displays",
             new Uri("https://api.github.com/"), 1, string.Empty));
 
-        public Task Download(AppRelease release, string token, string file, Action<long> got, CancellationToken stop) =>
+        public Task Download(AppRelease release, string file, Action<long> got, CancellationToken stop) =>
             throw new ReleaseException("This is the demo, and its new version is made up.");
     }
 

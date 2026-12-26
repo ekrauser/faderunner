@@ -1,6 +1,5 @@
 using System.Net;
 using System.Net.Http;
-using System.Net.Http.Headers;
 using Faderunner.Core.Updates;
 
 namespace Faderunner.App;
@@ -11,15 +10,15 @@ internal sealed class ReleaseException(string message) : Exception(message);
 /// <summary>Where new versions of the app come from.</summary>
 internal interface IReleases
 {
-    Task<AppRelease> Latest(string token, CancellationToken stop);
+    Task<AppRelease> Latest(CancellationToken stop);
 
-    Task Download(AppRelease release, string token, string file, Action<long> got, CancellationToken stop);
+    Task Download(AppRelease release, string file, Action<long> got, CancellationToken stop);
 }
 
 /// <summary>
-/// The releases of the app's own repository, which is private: every request carries the
-/// owner's token, which can read that one repository. A download is handed on by GitHub to
-/// another host; HttpClient leaves the token out of a request it was redirected to.
+/// The releases of the app's own repository, which is public: nothing is sent that says who
+/// asks. GitHub answers 60 such requests an hour from one address, and the app asks once in
+/// three hours.
 /// </summary>
 internal sealed class GitHubReleases : IReleases, IDisposable
 {
@@ -35,16 +34,16 @@ internal sealed class GitHubReleases : IReleases, IDisposable
         http.DefaultRequestHeaders.Add("X-GitHub-Api-Version", "2022-11-28");
     }
 
-    public async Task<AppRelease> Latest(string token, CancellationToken stop)
+    public async Task<AppRelease> Latest(CancellationToken stop)
     {
         using HttpResponseMessage answer = await Ask(
-            new Uri($"https://api.github.com/repos/{Repository}/releases/latest"), "application/vnd.github+json", token, stop);
+            new Uri($"https://api.github.com/repos/{Repository}/releases/latest"), "application/vnd.github+json", stop);
         return AppRelease.Parse(await answer.Content.ReadAsStringAsync(stop), out string? why) ?? throw new ReleaseException(why!);
     }
 
-    public async Task Download(AppRelease release, string token, string file, Action<long> got, CancellationToken stop)
+    public async Task Download(AppRelease release, string file, Action<long> got, CancellationToken stop)
     {
-        using HttpResponseMessage answer = await Ask(release.Download, "application/octet-stream", token, stop);
+        using HttpResponseMessage answer = await Ask(release.Download, "application/octet-stream", stop);
         await using Stream from = await answer.Content.ReadAsStreamAsync(stop);
         await using FileStream to = File.Create(file);
         byte[] some = new byte[81920];
@@ -63,11 +62,10 @@ internal sealed class GitHubReleases : IReleases, IDisposable
 
     public void Dispose() => http.Dispose();
 
-    private async Task<HttpResponseMessage> Ask(Uri address, string kind, string token, CancellationToken stop)
+    private async Task<HttpResponseMessage> Ask(Uri address, string kind, CancellationToken stop)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, address);
         request.Headers.Accept.ParseAdd(kind);
-        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
         HttpResponseMessage answer = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, stop);
         if (answer.IsSuccessStatusCode)
         {
@@ -77,8 +75,8 @@ internal sealed class GitHubReleases : IReleases, IDisposable
         answer.Dispose();
         throw new ReleaseException(code switch
         {
-            HttpStatusCode.Unauthorized => "GitHub did not take the token. It may have run out: make a new one.",
-            HttpStatusCode.NotFound => "GitHub shows no release to this token. The token has to be able to read the contents of " + Repository + ".",
+            HttpStatusCode.Forbidden or HttpStatusCode.TooManyRequests => "GitHub has had too many questions from this network. It answers again within the hour.",
+            HttpStatusCode.NotFound => "GitHub has no release of " + Repository + ".",
             _ => $"GitHub answered {(int)code}.",
         });
     }

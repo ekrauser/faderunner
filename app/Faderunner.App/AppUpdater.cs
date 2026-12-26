@@ -14,7 +14,7 @@ namespace Faderunner.App;
 /// <param name="Problem">Why the last check or update came to nothing, or null.</param>
 /// <param name="Checked">When GitHub last gave an answer.</param>
 internal sealed record AppUpdateState(
-    string Version, string? WhyNot, bool HasToken, AppRelease? Offered, string? Working, string? Problem, DateTimeOffset? Checked);
+    string Version, string? WhyNot, AppRelease? Offered, string? Working, string? Problem, DateTimeOffset? Checked);
 
 /// <summary>Where this copy is, and what it calls itself.</summary>
 /// <param name="Folder">The folder it is installed in.</param>
@@ -57,7 +57,6 @@ internal sealed class AppUpdater : IDisposable
     private static readonly TimeSpan RemindEvery = TimeSpan.FromHours(24);
 
     private readonly IReleases releases;
-    private readonly PasswordStore token;
     private readonly Installation here;
     private readonly Action<Installation> handOver;
     private readonly Action<string> log;
@@ -68,16 +67,15 @@ internal sealed class AppUpdater : IDisposable
     private DateTimeOffset remindedAt;
 
     /// <param name="handOver">Starts the copy that finishes the update.</param>
-    public AppUpdater(IReleases releases, PasswordStore token, Installation here, Action<Installation> handOver, Action<string> log)
+    public AppUpdater(IReleases releases, Installation here, Action<Installation> handOver, Action<string> log)
     {
         this.releases = releases;
-        this.token = token;
         this.here = here;
         this.handOver = handOver;
         this.log = log;
         string name = here.Version == new Version(0, 0, 0) ? "a build of this PC's own" : here.Version.ToString(3);
         string? failed = Failed();
-        state = new AppUpdateState(name, here.WhyNot, token.Has, null, null,
+        state = new AppUpdateState(name, here.WhyNot, null, null,
             failed is null ? null : $"Version {failed} did not start, so {name} was put back.", null);
     }
 
@@ -125,39 +123,20 @@ internal sealed class AppUpdater : IDisposable
         }
     }
 
-    public void SetToken(string? typed)
-    {
-        if (typed is null)
-        {
-            token.Forget();
-        }
-        else
-        {
-            token.Write(typed.Trim());
-        }
-        state = state with { HasToken = token.Has, Offered = token.Has ? state.Offered : null, Problem = token.Problem };
-        CheckNow();
-    }
-
     public void CheckNow() => _ = Task.Run(Check);
 
     public void UpdateNow() => _ = Task.Run(Update);
 
     public async Task Check()
     {
-        if (here.WhyNot is not null || !token.Has || !await one.WaitAsync(0))
+        if (here.WhyNot is not null || !await one.WaitAsync(0))
         {
             return;
         }
         try
         {
             state = state with { Working = "Looking for a new version…" };
-            if (token.Read() is not string key)
-            {
-                state = state with { Problem = token.Problem };
-                return;
-            }
-            AppRelease latest = await releases.Latest(key, stop.Token);
+            AppRelease latest = await releases.Latest(stop.Token);
             AppRelease? newer = latest.Version > here.Version ? latest : null;
             // One that did not start is offered on the page and not pressed on anyone.
             string? failed = Failed();
@@ -208,14 +187,9 @@ internal sealed class AppUpdater : IDisposable
         try
         {
             state = state with { Working = $"Downloading version {version}…", Problem = null };
-            if (token.Read() is not string key)
-            {
-                state = state with { Problem = token.Problem ?? "There is no token." };
-                return;
-            }
             Directory.CreateDirectory(here.Work);
             string zip = Path.Combine(here.Work, AppRelease.ZipName);
-            await releases.Download(release, key, zip,
+            await releases.Download(release, zip,
                 got => state = state with { Working = $"Downloading version {version}: {100 * got / Math.Max(release.Size, 1)} %" }, stop.Token);
 
             state = state with { Working = "Checking the download…" };

@@ -4,20 +4,18 @@ using System.Text;
 namespace Faderunner.App;
 
 /// <summary>
-/// A secret the app keeps, the broker's password or the token for updates, in a file of its own under %LOCALAPPDATA%\Faderunner. Windows
+/// The broker's password, in a file of its own under %LOCALAPPDATA%\Faderunner. Windows
 /// encrypts it for the signed-in user (the data protection API, through ProtectedData with
 /// DataProtectionScope.CurrentUser): only that user can read it back, and as a rule only on
 /// this PC. It is never in config.json, in the log or in git, and the app never shows it.
 /// </summary>
-/// <param name="word">What it is called in what the app says about it.</param>
-/// <param name="purpose">What it is for: a secret kept for one thing cannot be read as another.</param>
-internal sealed class PasswordStore(string path, string word = "password", string purpose = "Faderunner: the MQTT broker's password")
+internal sealed class PasswordStore(string path)
 {
     /// <summary>
     /// Goes into the encryption with the password, so that what comes out is this app's and
     /// for this purpose. It is not a secret.
     /// </summary>
-    private readonly byte[] entropy = Encoding.UTF8.GetBytes(purpose);
+    private readonly byte[] entropy = Encoding.UTF8.GetBytes("Faderunner: the MQTT broker's password");
 
     public string FilePath { get; } = path;
 
@@ -45,12 +43,12 @@ internal sealed class PasswordStore(string path, string word = "password", strin
         catch (CryptographicException)
         {
             // Made by another user, on another PC, or not by this app at all.
-            Problem = $"The kept {word} cannot be read by this user on this PC. Type it again.";
+            Problem = $"The kept password cannot be read by this user on this PC. Type it again.";
             return null;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Problem = $"The kept {word} could not be opened: " + ex.Message;
+            Problem = $"The kept password could not be opened: " + ex.Message;
             return null;
         }
         finally
@@ -79,7 +77,7 @@ internal sealed class PasswordStore(string path, string word = "password", strin
         }
         catch (Exception ex) when (ex is CryptographicException or IOException or UnauthorizedAccessException)
         {
-            Problem = $"The {word} could not be kept: " + ex.Message;
+            Problem = $"The password could not be kept: " + ex.Message;
             return false;
         }
         finally
@@ -97,7 +95,7 @@ internal sealed class PasswordStore(string path, string word = "password", strin
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            Problem = $"The kept {word} could not be removed: " + ex.Message;
+            Problem = $"The kept password could not be removed: " + ex.Message;
         }
     }
 }

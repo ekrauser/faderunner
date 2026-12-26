@@ -12,14 +12,11 @@ public sealed class AppUpdaterTests : IDisposable
     private readonly string folder = Directory.CreateTempSubdirectory("faderunner-test").FullName;
     private readonly List<string> log = [];
     private readonly FakeReleases releases = new();
-    private readonly PasswordStore token;
     private readonly Installation here;
     private int handedOver;
 
     public AppUpdaterTests()
     {
-        token = new PasswordStore(Path.Combine(folder, "token.bin"), "token", "a test");
-        token.Write("secret-token");
         here = new Installation(new Version(1, 0, 5), Path.Combine(folder, "app"), Path.Combine(folder, "updates"), null);
         Directory.CreateDirectory(here.Folder);
         File.WriteAllText(Path.Combine(here.Folder, FinishUpdate.Program), "old");
@@ -28,7 +25,7 @@ public sealed class AppUpdaterTests : IDisposable
 
     public void Dispose() => Directory.Delete(folder, recursive: true);
 
-    private AppUpdater Updater(Installation? at = null) => new(releases, token, at ?? here, _ => handedOver++, log.Add);
+    private AppUpdater Updater(Installation? at = null) => new(releases, at ?? here, _ => handedOver++, log.Add);
 
     private sealed class FakeReleases : IReleases
     {
@@ -38,16 +35,15 @@ public sealed class AppUpdaterTests : IDisposable
         public string? Refuses;
         public int Asked;
 
-        public Task<AppRelease> Latest(string token, CancellationToken stop)
+        public Task<AppRelease> Latest(CancellationToken stop)
         {
             Asked++;
-            Assert.Equal("secret-token", token);
             return Refuses is null
                 ? Task.FromResult(new AppRelease(Version, "- New", new Uri("https://api.github.com/x"), Zip.Length, Hash ?? Convert.ToHexString(SHA256.HashData(Zip))))
                 : throw new ReleaseException(Refuses);
         }
 
-        public Task Download(AppRelease release, string token, string file, Action<long> got, CancellationToken stop)
+        public Task Download(AppRelease release, string file, Action<long> got, CancellationToken stop)
         {
             File.WriteAllBytes(file, Zip);
             got(Zip.Length);
@@ -96,26 +92,21 @@ public sealed class AppUpdaterTests : IDisposable
     }
 
     [Fact]
-    public async Task A_build_of_the_PCs_own_and_one_without_a_token_ask_nobody()
+    public async Task A_build_of_the_PCs_own_asks_nobody()
     {
-        using (AppUpdater own = Updater(here with { WhyNot = "own" }))
-        {
-            await own.Check();
-        }
-        token.Forget();
-        using AppUpdater without = Updater();
-        await without.Check();
+        using AppUpdater own = Updater(here with { WhyNot = "own" });
+        await own.Check();
         Assert.Equal(0, releases.Asked);
     }
 
     [Fact]
-    public async Task A_refusal_is_shown_and_the_token_is_in_no_text()
+    public async Task A_refusal_is_shown_and_logged()
     {
-        releases.Refuses = "GitHub did not take the token.";
+        releases.Refuses = "GitHub answered 502.";
         using AppUpdater updater = Updater();
         await updater.Check();
-        Assert.Contains("did not take the token", updater.State.Problem);
-        Assert.DoesNotContain(log, line => line.Contains("secret-token"));
+        Assert.Contains("answered 502", updater.State.Problem);
+        Assert.Contains(log, line => line.Contains("answered 502"));
     }
 
     [Fact]
@@ -249,20 +240,20 @@ public sealed class AppUpdaterTests : IDisposable
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken stop)
         {
             Asked = request;
-            Assert.Equal("Bearer t", request.Headers.Authorization!.ToString());
+            Assert.Null(request.Headers.Authorization);
             return Task.FromResult(new HttpResponseMessage(code) { Content = new StringContent(body) });
         }
     }
 
     [Theory]
-    [InlineData(HttpStatusCode.Unauthorized, "did not take the token")]
-    [InlineData(HttpStatusCode.NotFound, "no release to this token")]
+    [InlineData(HttpStatusCode.Forbidden, "too many questions")]
+    [InlineData(HttpStatusCode.NotFound, "no release of ekrauser/faderunner")]
     [InlineData(HttpStatusCode.BadGateway, "answered 502")]
     public async Task What_GitHub_refuses_is_said_in_words(HttpStatusCode code, string words)
     {
         var handler = new Handler(code, "");
         using var github = new GitHubReleases(handler);
-        var ex = await Assert.ThrowsAsync<ReleaseException>(() => github.Latest("t", default));
+        var ex = await Assert.ThrowsAsync<ReleaseException>(() => github.Latest(default));
         Assert.Contains(words, ex.Message);
         Assert.Equal("https://api.github.com/repos/ekrauser/faderunner/releases/latest", handler.Asked!.RequestUri!.ToString());
     }
@@ -272,6 +263,6 @@ public sealed class AppUpdaterTests : IDisposable
     {
         using var github = new GitHubReleases(new Handler(HttpStatusCode.OK, "far too much"));
         var release = new AppRelease(new Version(1, 0, 6), "", new Uri("https://api.github.com/x"), 3, "");
-        await Assert.ThrowsAsync<ReleaseException>(() => github.Download(release, "t", Path.Combine(folder, "z"), _ => { }, default));
+        await Assert.ThrowsAsync<ReleaseException>(() => github.Download(release, Path.Combine(folder, "z"), _ => { }, default));
     }
 }
