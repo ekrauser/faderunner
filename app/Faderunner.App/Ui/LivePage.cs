@@ -6,6 +6,7 @@ namespace Faderunner.App.Ui;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 
 /// <summary>
@@ -20,7 +21,11 @@ internal sealed class LivePage : Page
     private readonly TextBlock input = Parts.Read(size: 14, colour: "Bright");
     private readonly TextBlock time = Parts.Read(size: 18, colour: "Bright");
     private readonly GlassStrip[] strips = [new(1), new(2), new(3), new(4), new(ProtocolConstants.MasterChannel)];
+    private readonly TubeCurve curve = new();
+    private readonly Grid all;
     private MixerSnapshot? named;
+    private GlassStrip? held;
+    private int? wanted;
 
     public LivePage(ControlHub hub)
         : base("Live")
@@ -45,17 +50,90 @@ internal sealed class LivePage : Page
         where.Children.Add(to.At(1));
         where.Children.Add(time.At(3));
 
-        // The curve goes over the picture as a whole. Nothing on it takes a click.
-        var all = new Grid { Effect = new TubeCurve(), IsHitTestVisible = false };
+        // The curve goes over the picture as a whole, and moves what is seen: the mouse is taken
+        // by a sheet in front of it, which looks up what is behind the glass there.
+        all = new Grid { Effect = curve, IsHitTestVisible = false };
         all.Children.Add(ground);
         all.Children.Add(new Scales());
         all.Children.Add(row);
         all.Children.Add(where);
-        Content = all;
+        var sheet = new Border { Background = Brushes.Transparent };
+        sheet.MouseLeftButtonDown += (_, e) => e.Handled = Press(e.GetPosition(all)) || Take(e.GetPosition(all)) && sheet.CaptureMouse();
+        sheet.MouseMove += (_, e) =>
+        {
+            Point at = e.GetPosition(all);
+            Drag(at);
+            sheet.Cursor = held is not null || Under(at) is not null || ButtonAt(at) is not null ? Cursors.Hand : null;
+        };
+        sheet.MouseLeftButtonUp += (_, _) => sheet.ReleaseMouseCapture();
+        sheet.LostMouseCapture += (_, _) => LetGo();
+        var both = new Grid();
+        both.Children.Add(all);
+        both.Children.Add(sheet);
+        Content = both;
+    }
+
+    /// <summary>For --demo --shots: whether a press at a point of the glass is on a mute square.</summary>
+    public bool IsButton(Point seen) => ButtonAt(seen) is not null;
+
+    /// <summary>Presses the mute square seen at a point of the glass, if there is one.</summary>
+    public bool Press(Point seen)
+    {
+        if (ButtonAt(seen) is not GlassStrip strip)
+        {
+            return false;
+        }
+        hub.ToggleMute(strip.Channel);
+        return true;
+    }
+
+    /// <summary>Takes hold of the fader seen at a point of the glass, if there is one.</summary>
+    public bool Take(Point seen)
+    {
+        held = Under(seen);
+        wanted = held?.Take(On(held, seen));
+        return held is not null;
+    }
+
+    public void Drag(Point seen)
+    {
+        if (held is null)
+        {
+            return;
+        }
+        wanted = held.Drag(On(held, seen));
+        if (wanted is null)
+        {
+            held = null; // something else is on the fader now, or a hand
+        }
+    }
+
+    public void LetGo()
+    {
+        Send();
+        held?.LetGo();
+        held = null;
+    }
+
+    private GlassStrip? Under(Point seen) => Array.Find(strips, strip => strip.Takes(On(strip, seen)));
+
+    private GlassStrip? ButtonAt(Point seen) => Array.Find(strips, strip => strip.Presses(On(strip, seen)));
+
+    private Point On(GlassStrip strip, Point seen) => all.TranslatePoint(curve.Behind(seen, all.RenderSize), strip);
+
+    /// <summary>The place it was last dragged to, once a frame at the most.</summary>
+    private void Send()
+    {
+        if (held is not null && wanted is int level)
+        {
+            hub.Move(held.Channel, level);
+        }
+        wanted = null;
     }
 
     public override void Frame(double seconds, long milliseconds)
     {
+        Send();
         MixerSnapshot now = hub.Mixer;
         for (int i = 0; i < strips.Length; i++)
         {

@@ -104,6 +104,7 @@ internal static class Screenshots
             }
             board.TouchUp(2);
             (window.Width, window.Height) = (1200, 800);
+            await Dragged(window, folder);
             await Firmware(window, board, pretend, folder);
         }
         catch (Exception ex)
@@ -115,6 +116,79 @@ internal static class Screenshots
         {
             done();
         }
+    }
+
+    /// <summary>
+    /// The live page with its first fader dragged down, taken hold of where its edge is seen,
+    /// and a moment after it was let go: the edge is to be where the mouse is.
+    /// </summary>
+    private static async Task Dragged(ControlWindow window, string folder)
+    {
+        window.GoTo(0);
+        await Task.Delay(700);
+        var live = (LivePage)window.PageAt(0);
+        var glass = (UIElement)live.Content;
+        live.Take(window.TranslatePoint(new Point(197, 219), glass));
+        for (int y = 219; y <= 400; y += 10)
+        {
+            live.Drag(window.TranslatePoint(new Point(197, y), glass));
+            await Task.Delay(33);
+        }
+        live.Drag(window.TranslatePoint(new Point(197, 400), glass));
+        await Task.Delay(200);
+        Save(window, Path.Combine(folder, "dark-1-live-dragged.png"), 1);
+        live.LetGo();
+        await Task.Delay(900);
+        Save(window, Path.Combine(folder, "dark-1-live-let-go.png"), 1);
+
+        // The mute square of the first fader, found by pressing about where it is seen.
+        Rect seen = Rect.Empty;
+        for (double y = 560; y < 700; y += 2)
+        {
+            for (double x = 120; x < 330; x += 2)
+            {
+                if (live.IsButton(window.TranslatePoint(new Point(x, y), glass)))
+                {
+                    seen.Union(new Point(x, y));
+                }
+            }
+        }
+        File.WriteAllText(Path.Combine(folder, "mute-square.txt"), seen.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        var middle = window.TranslatePoint(new Point(seen.X + seen.Width / 2, seen.Y + seen.Height / 2), glass);
+        live.Press(middle);
+        await Task.Delay(700);
+        Save(window, Path.Combine(folder, "dark-1-live-muted.png"), 1);
+        live.Press(middle);
+        await Task.Delay(700);
+        Save(window, Path.Combine(folder, "dark-1-live-unmuted.png"), 1);
+
+        // A line taken by its middle, and the rows of two lights: one dragged, one clicked.
+        window.GoTo(1);
+        await Task.Delay(700);
+        var faders = (FadersPage)window.PageAt(1);
+        if (!faders.HoldMiddle(1, 2))
+        {
+            throw new InvalidOperationException("The line of fader 1 was not found at its middle.");
+        }
+        faders.LetGo();
+        await Task.Delay(700);
+        Save(window, Path.Combine(folder, "dark-2-faders-by-the-middle.png"), 1);
+        window.GoTo(4);
+        await Task.Delay(700);
+        var home = (HomePage)window.PageAt(4);
+        LightBar couch = home.BarOf("light.loft_couch")!;
+        couch.Press(couch.ActualWidth * 0.5);
+        for (double share = 0.5; share > 0.3; share -= 0.02)
+        {
+            couch.Drag(couch.ActualWidth * share);
+            await Task.Delay(33);
+        }
+        couch.Release();
+        LightBar bed = home.BarOf("light.loft_bed")!;
+        bed.Press(100);
+        bed.Release();
+        await Task.Delay(1800);
+        Save(window, Path.Combine(folder, "dark-5-home-assistant-used.png"), 1);
     }
 
     /// <summary>

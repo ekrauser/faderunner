@@ -33,6 +33,9 @@ public sealed partial class MixerEngine
     /// <summary>What the device does with a channel's LED after a SLOT, until it is told otherwise.</summary>
     private static readonly LedState DeviceLed = new(LedMode.FollowMute, ProtocolConstants.MaxBrightness);
 
+    /// <summary>For how long after the last <see cref="Move"/> a fader stays where the window put it.</summary>
+    public static readonly TimeSpan MoveSettle = TimeSpan.FromMilliseconds(300);
+
     /// <summary>The id of the ordinary mode, in which each fader has a source of its own.</summary>
     public const string MixerMode = "mixer";
 
@@ -587,6 +590,7 @@ public sealed partial class MixerEngine
     public void Tick(DateTimeOffset now)
     {
         clock = now;
+        Settle(now); // the window can move a fader with no board there
         if (!linkOpen)
         {
             return;
@@ -625,13 +629,6 @@ public sealed partial class MixerEngine
                 EndPick(channel);
                 changed = true;
             }
-            if (settling[channel] is DateTimeOffset settled && now >= settled)
-            {
-                settling[channel] = null;
-                Rebuild(channel);
-                Sync(channel);
-                changed = true;
-            }
             if (ledUntil[channel] is DateTimeOffset until && now >= until)
             {
                 ledMode[channel] = null;
@@ -649,6 +646,100 @@ public sealed partial class MixerEngine
             lastPing = now;
             link.Send(new Ping());
         }
+    }
+
+    /// <summary>A fader that was moved follows its source again, once the answers to the hand are in.</summary>
+    private void Settle(DateTimeOffset now)
+    {
+        bool changed = false;
+        for (int channel = 0; channel < ProtocolConstants.Channels; channel++)
+        {
+            if (settling[channel] is DateTimeOffset settled && now >= settled)
+            {
+                settling[channel] = null;
+                Rebuild(channel);
+                Sync(channel);
+                changed = true;
+            }
+        }
+        if (changed)
+        {
+            Changed?.Invoke();
+        }
+    }
+
+    // ---- The window's own hand on a fader -------------------------------------------
+
+    /// <summary>
+    /// Puts a fader where it was dragged to in the window: its source is set and the motor
+    /// follows. False, and nothing changes, for an empty fader, one whose button is choosing,
+    /// and one with a hand on it, which knows better.
+    /// </summary>
+    public bool Move(int channel, int level, DateTimeOffset now)
+    {
+        clock = now;
+        if (!desired[channel].Assigned || touched[channel] || picks[channel] is not null || bound[channel] is not IFaderSource source)
+        {
+            return false;
+        }
+        level = Math.Clamp(level, 0, ProtocolConstants.MaxLevel);
+        desired[channel] = desired[channel] with { Level = level };
+        // Answers to the places it was dragged through are still on their way, and would pull it back.
+        settling[channel] = now + (source.Settle > MoveSettle ? source.Settle : MoveSettle);
+        source.SetVolume(ProtocolConstants.ToVolume(level));
+        Sync(channel);
+        Changed?.Invoke();
+        return true;
+    }
+
+    /// <summary>
+    /// The window's press of a fader's button: mutes what is on it, or turns a light off, and
+    /// back. False, and nothing changes, for an empty fader and one whose button is choosing.
+    /// </summary>
+    public bool ToggleMute(int channel, DateTimeOffset now)
+    {
+        clock = now;
+        if (!desired[channel].Assigned || picks[channel] is not null || bound[channel] is not IFaderSource source)
+        {
+            return false;
+        }
+        // The source is told; the display and LED follow when it reports the change.
+        source.SetMuted(!desired[channel].Muted);
+        Changed?.Invoke();
+        return true;
+    }
+
+    /// <summary>
+    /// Sets a source by its id, on a fader or not. One that is on a fader is moved there, so
+    /// that the motor follows, and a hand on that fader wins. False if nothing changed.
+    /// </summary>
+    public bool MoveSource(string id, int level, DateTimeOffset now)
+    {
+        clock = now;
+        int[] on = Enumerable.Range(0, ProtocolConstants.Channels)
+            .Where(channel => string.Equals(bound[channel]?.Id, id, StringComparison.OrdinalIgnoreCase)).ToArray();
+        if (on.Length > 0)
+        {
+            return !on.Any(channel => touched[channel]) && on.Count(channel => Move(channel, level, now)) > 0;
+        }
+        if (!sources.TryGetValue(id, out IFaderSource? source) || source.State is null)
+        {
+            return false;
+        }
+        source.SetVolume(ProtocolConstants.ToVolume(Math.Clamp(level, 0, ProtocolConstants.MaxLevel)));
+        return true;
+    }
+
+    /// <summary>Mutes a source by its id, or turns a light off, and back. False if it is not there.</summary>
+    public bool ToggleSource(string id, DateTimeOffset now)
+    {
+        clock = now;
+        if (!sources.TryGetValue(id, out IFaderSource? source) || source.State is not SourceState state)
+        {
+            return false;
+        }
+        source.SetMuted(!state.Muted);
+        return true;
     }
 
     // ---- The master fader's two layers ----------------------------------------------
@@ -733,12 +824,7 @@ public sealed partial class MixerEngine
             NextPick(channel, now);
             return;
         }
-        if (!desired[channel].Assigned)
-        {
-            return;
-        }
-        // The source is told; the display and LED follow when it reports the change.
-        bound[channel]?.SetMuted(!desired[channel].Muted);
+        ToggleMute(channel, now);
     }
 
     private void LongPressed(int channel, DateTimeOffset now)

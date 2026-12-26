@@ -13,8 +13,8 @@ using System.Windows.Media;
 
 /// <summary>
 /// What each fader controls: everything that can be on one down the left, the five faders down
-/// the right, and a line between what is joined. A line is moved by dragging either end of it
-/// to another fader. The strip along the foot does the same, and sets a program's rule, with
+/// the right, and a line between what is joined. A line is moved by dragging it, by any part
+/// of it, to another fader. The strip along the foot does the same, and sets a program's rule, with
 /// buttons for what is chosen on the left: nothing here needs a mouse.
 /// </summary>
 internal sealed class FadersPage : Page
@@ -435,6 +435,26 @@ internal sealed class FadersPage : Page
         Over();
     }
 
+    /// <summary>For --demo --shots: the same, with the line taken hold of by its middle. False if there is none there.</summary>
+    public bool HoldMiddle(int from, int to)
+    {
+        if (!joined.Any(wire => wire.Fader == from) || rows.Find(row => joined.Any(wire => wire.Fader == from && Joins(wire, row.Source))) is not Row row)
+        {
+            return false;
+        }
+        Point start = PortOf(row).At;
+        Point end = PortOf(from);
+        TakeLine(new Point((start.X + end.X) / 2, (start.Y + end.Y) / 2 + 2));
+        if (held?.Item != row.Item || heldFrom != from)
+        {
+            return false;
+        }
+        dragging = true;
+        pointer = PortOf(to) - new Vector(10, 0);
+        Over();
+        return true;
+    }
+
     /// <summary>For --demo --shots: lets go of the line where it is.</summary>
     public void LetGo() => LetGo(Aimed());
 
@@ -519,18 +539,28 @@ internal sealed class FadersPage : Page
             heldFrom = held is null ? -1 : joined.FirstOrDefault(wire => Joins(wire, held.Source))?.Fader ?? -1;
             return;
         }
-        // From the other end: what is on that fader.
-        for (int channel = 0; channel < ProtocolConstants.Channels; channel++)
+        TakeLine(at);
+    }
+
+    /// <summary>Takes hold of the line at a point, by any part of it. A click on it chooses what it comes from.</summary>
+    private void TakeLine(Point at)
+    {
+        if (LineAt(at) is MapWire line)
         {
-            Point port = PortOf(channel);
-            if (Math.Abs(at.X - port.X) <= 16 && Math.Abs(at.Y - port.Y) <= 16
-                && joined.FirstOrDefault(wire => wire.Fader == channel && wire.Kind != WireKind.Waiting) is MapWire end)
+            held = rows.Find(row => Joins(line, row.Source));
+            heldFrom = line.Fader;
+            if (held is not null)
             {
-                held = rows.Find(row => Joins(end, row.Source));
-                heldFrom = channel;
-                return;
+                held.Item.IsSelected = true;
             }
         }
+    }
+
+    /// <summary>The line at a point between the two lists. One that waits for something that is not there cannot be taken.</summary>
+    private MapWire? LineAt(Point at)
+    {
+        int line = at.X > list.ActualWidth && at.X < PortOf(1).X + Port && at.Y >= 0 && at.Y <= table.ActualHeight ? wires.At(at) : -1;
+        return line >= 0 && line < joined.Count && joined[line].Kind != WireKind.Waiting ? joined[line] : null;
     }
 
     protected override void OnPreviewMouseMove(MouseEventArgs e)
@@ -538,6 +568,7 @@ internal sealed class FadersPage : Page
         base.OnPreviewMouseMove(e);
         if (held is null || e.LeftButton != MouseButtonState.Pressed)
         {
+            table.Cursor = LineAt(e.GetPosition(table)) is null ? null : Cursors.Hand;
             return;
         }
         pointer = e.GetPosition(table);

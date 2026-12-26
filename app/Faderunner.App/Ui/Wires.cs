@@ -86,6 +86,21 @@ internal sealed class Wires : FrameworkElement
         }
     }
 
+    /// <summary>The line at a point, or the nearest one to it that is within reach; -1 for none.</summary>
+    public int At(Point at)
+    {
+        foreach (double reach in new[] { 3.0, 8.0, 14.0 })
+        {
+            var pen = new Pen(Brushes.Black, reach * 2);
+            int found = wires.FindIndex(one => one.Look is WireLook look && look.From != look.To && Curve(look, 0).StrokeContains(pen, at));
+            if (found >= 0)
+            {
+                return found;
+            }
+        }
+        return -1;
+    }
+
     /// <summary>How loud what is on a line is, 0 to 1.</summary>
     public void Sound(int wire, double loud)
     {
