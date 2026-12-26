@@ -837,4 +837,30 @@ public class MixerEngineTests
         rig.ExpectCalls();
         Assert.DoesNotContain(rig.Link.Sent, m => m is Level);
     }
+
+    [Fact]
+    public void With_no_board_a_fader_dragged_in_the_window_follows_Windows_again()
+    {
+        Rig rig = Rig.Connected();
+        rig.Engine.OnLinkClosed();
+        Assert.True(rig.Engine.Move(1, 300, T0));
+        rig.Engine.Tick(T0.AddSeconds(1));
+        rig.Engine.OnAudio(new AppChanged("firefox.exe", "Firefox", 0.7, false, true), T0.AddSeconds(2));
+        Assert.Equal(700, rig.Engine.Snapshot().Faders[1].Level);
+    }
+
+    [Fact]
+    public void The_mute_square_mutes_and_unmutes_and_does_nothing_on_an_empty_fader()
+    {
+        Rig rig = Rig.Connected();
+        Assert.False(rig.Engine.ToggleMute(3, T0));
+        rig.ExpectCalls();
+        Assert.True(rig.Engine.ToggleMute(1, T0));
+        rig.ExpectCalls("firefox.exe mute on");
+        rig.Engine.OnAudio(new AppChanged("firefox.exe", "Firefox", 0.8, true, true), T0);
+        Assert.True(rig.Engine.Snapshot().Faders[1].Muted);
+        Assert.Contains(new Mute(1, true), rig.Link.Sent);
+        Assert.True(rig.Engine.ToggleMute(1, T0));
+        rig.ExpectCalls("firefox.exe mute off");
+    }
 }

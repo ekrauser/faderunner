@@ -185,6 +185,10 @@ internal sealed class GlassStrip : FrameworkElement
     /// <summary>True where a press takes hold of the fader.</summary>
     public bool Takes(Point at) => view.Assigned && !view.Touched && at.X >= column.Left - 4 && at.X <= column.Right + 4 && at.Y >= column.Top - Reach && at.Y <= Foot + 14;
 
+    /// <summary>True on the square under the column and close round it, and on the plate that says it is muted.</summary>
+    public bool Presses(Point at) => view.Assigned
+        && (Rect.Inflate(Button(), 12, 10).Contains(at) || view.Muted && new Rect(column.Right - 56, Foot + 46, 60, 28).Contains(at));
+
     /// <summary>Takes hold: of the edge if it is near, or brings the edge to the press.</summary>
     public int Take(Point at)
     {

@@ -45,6 +45,7 @@ internal sealed class ControlWindow : Window
     private readonly TextBlock link = Parts.Read(size: 13);
     private readonly TextBlock linkDetail = Parts.Read(size: 13, colour: "Soft");
     private readonly Border linkLamp = new() { Width = 20, Height = 9, CornerRadius = new CornerRadius(1.5), VerticalAlignment = VerticalAlignment.Center };
+    private readonly StackPanel board;
     private readonly TextBlock title = Parts.Block(size: 26, colour: "Bright");
     private readonly Path zoom = Glyph(string.Empty);
     private double last;
@@ -92,6 +93,11 @@ internal sealed class ControlWindow : Window
         Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("/Faderunner;component/Ui/Theme.xaml", UriKind.Relative) });
         dark = Theme.IsDark;
         Resources.MergedDictionaries[0] = Theme.Build(dark);
+
+        // It says to see the App page, so a click on it goes there.
+        board = Parts.Across(0, linkLamp, link, linkDetail);
+        board.Background = Brushes.Transparent;
+        board.MouseLeftButtonDown += (_, _) => GoTo(Array.FindIndex(pages, page => page is AppPage));
 
         rail = new NavRail(pages.Select(page => page.Title), Bring);
         WindowChrome.SetIsHitTestVisibleInChrome(rail, true);
@@ -214,7 +220,6 @@ internal sealed class ControlWindow : Window
         header.Children.Add(name.At(0));
         header.Children.Add(new Louvres { Leaning = true, Width = 200, Height = 14, Margin = new Thickness(16, 0, 24, 4) }.At(1));
 
-        StackPanel board = Parts.Across(0, linkLamp, link, linkDetail);
         link.Margin = new Thickness(11, 0, 0, 0);
         linkDetail.Margin = new Thickness(12, 0, 0, 0);
         linkDetail.MaxWidth = 420;
@@ -338,6 +343,12 @@ internal sealed class ControlWindow : Window
             : inLoader ? "No firmware is running: see the App page"
             : problem ?? "Waiting for one on USB");
         linkDetail.ToolTip = problem is null ? null : linkDetail.Text; // a long one is cut
+        bool leads = loading || inLoader;
+        if (WindowChrome.GetIsHitTestVisibleInChrome(board) != leads)
+        {
+            WindowChrome.SetIsHitTestVisibleInChrome(board, leads); // otherwise the window is dragged by it
+            board.Cursor = leads ? Cursors.Hand : null;
+        }
         string lamp = loading || mixer.Connected ? "Accent" : inLoader || problem is not null ? "Alert" : "Faint";
         if (!Equals(linkLamp.Tag, lamp))
         {

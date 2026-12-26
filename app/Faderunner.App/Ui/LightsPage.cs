@@ -6,6 +6,7 @@ namespace Faderunner.App.Ui;
 
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 /// <summary>The button lights, and what the displays show.</summary>
 internal sealed class LightsPage : Page
@@ -102,9 +103,10 @@ internal sealed class LightsPage : Page
 
     private Light Build(string name, Action<LedMode> picked, out FrameworkElement panel, string title)
     {
-        var lamp = new Lamp();
+        var lamp = new Lamp { Cursor = Cursors.Hand, ToolTip = Parts.Text("Click for the next pattern") }.Named("Next pattern " + name);
         var trace = new Scope { Margin = new Thickness(12, 0, 0, 0) };
         ListBox pattern = Parts.Segments("Light " + name, PatternWords, i => picked(Patterns[i]));
+        lamp.MouseLeftButtonDown += (_, _) => pattern.SelectedIndex = (pattern.SelectedIndex + 1) % Patterns.Length;
         var slider = new Slider { Minimum = 0, Maximum = 100, SmallChange = 1, LargeChange = 10 }.Named("Brightness " + name);
         TextBlock percent = Parts.Read("", 16, "Bright");
         percent.TextAlignment = TextAlignment.Right;
@@ -114,6 +116,10 @@ internal sealed class LightsPage : Page
             if (!Parts.IsBeingSet(slider))
             {
                 unsaved = 0;
+                if (slider.Value > 0 && pattern.SelectedIndex == 0)
+                {
+                    pattern.SelectedIndex = 1; // turned up, a light that is off comes on
+                }
             }
         };
         Grid brightness = Parts.Columns("*", "58");
@@ -136,7 +142,6 @@ internal sealed class LightsPage : Page
     {
         light.Pattern.Set(Array.IndexOf(Patterns, mode));
         light.Brightness.Set(brightness);
-        light.Brightness.IsEnabled = mode != LedMode.Off;
     }
 
     private static void Animate(Light light, long milliseconds)

@@ -597,4 +597,34 @@ public class HomeAssistantLightsTests
         rig.List(Off());
         rig.Board(new Mute(4, true), new Led(4, LedMode.On, 15));
     }
+
+    // ---- From the window ------------------------------------------------------------
+
+    [Fact]
+    public void A_light_on_no_fader_is_set_and_switched_from_the_window()
+    {
+        var rig = new Rig();
+        rig.List(Light("light.bed", "Bed"));
+        Assert.True(rig.Engine.MoveSource("light.bed", 1000, rig.Now));
+        rig.Commands("""{"id":"light.bed","on":true,"brightness":255}""");
+        rig.After(TimeSpan.FromSeconds(2));
+        Assert.True(rig.Engine.ToggleSource("light.bed", rig.Now));
+        rig.Commands("""{"id":"light.bed","on":false}""");
+        Assert.False(rig.Engine.MoveSource("light.none", 500, rig.Now));
+        Assert.False(rig.Engine.ToggleSource("light.none", rig.Now));
+    }
+
+    [Fact]
+    public void A_light_on_a_fader_takes_its_motor_along_and_a_hand_there_wins()
+    {
+        var rig = new Rig();
+        rig.List(Light());
+        rig.Link.Sent.Clear();
+        Assert.True(rig.Engine.MoveSource(Desk, 1000, rig.Now));
+        rig.Commands(On(255));
+        rig.Board(new Level(4, 1000));
+        rig.Touch();
+        Assert.False(rig.Engine.MoveSource(Desk, 100, rig.Now));
+        rig.Commands();
+    }
 }

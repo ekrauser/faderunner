@@ -58,12 +58,12 @@ internal sealed class LivePage : Page
         all.Children.Add(row);
         all.Children.Add(where);
         var sheet = new Border { Background = Brushes.Transparent };
-        sheet.MouseLeftButtonDown += (_, e) => e.Handled = Take(e.GetPosition(all)) && sheet.CaptureMouse();
+        sheet.MouseLeftButtonDown += (_, e) => e.Handled = Press(e.GetPosition(all)) || Take(e.GetPosition(all)) && sheet.CaptureMouse();
         sheet.MouseMove += (_, e) =>
         {
             Point at = e.GetPosition(all);
             Drag(at);
-            sheet.Cursor = held is not null || Under(at) is not null ? Cursors.Hand : null;
+            sheet.Cursor = held is not null || Under(at) is not null || ButtonAt(at) is not null ? Cursors.Hand : null;
         };
         sheet.MouseLeftButtonUp += (_, _) => sheet.ReleaseMouseCapture();
         sheet.LostMouseCapture += (_, _) => LetGo();
@@ -71,6 +71,20 @@ internal sealed class LivePage : Page
         both.Children.Add(all);
         both.Children.Add(sheet);
         Content = both;
+    }
+
+    /// <summary>For --demo --shots: whether a press at a point of the glass is on a mute square.</summary>
+    public bool IsButton(Point seen) => ButtonAt(seen) is not null;
+
+    /// <summary>Presses the mute square seen at a point of the glass, if there is one.</summary>
+    public bool Press(Point seen)
+    {
+        if (ButtonAt(seen) is not GlassStrip strip)
+        {
+            return false;
+        }
+        hub.ToggleMute(strip.Channel);
+        return true;
     }
 
     /// <summary>Takes hold of the fader seen at a point of the glass, if there is one.</summary>
@@ -102,6 +116,8 @@ internal sealed class LivePage : Page
     }
 
     private GlassStrip? Under(Point seen) => Array.Find(strips, strip => strip.Takes(On(strip, seen)));
+
+    private GlassStrip? ButtonAt(Point seen) => Array.Find(strips, strip => strip.Presses(On(strip, seen)));
 
     private Point On(GlassStrip strip, Point seen) => all.TranslatePoint(curve.Behind(seen, all.RenderSize), strip);
 

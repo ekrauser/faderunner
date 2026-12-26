@@ -300,11 +300,14 @@ held, red is what is wrong.
     - For 0.3 s after a drag the fader stays where the window put it, whatever
       Windows says (`MoveSettle`): its answers to the places passed on the way
       would pull it back.
+    - The square under a column is the fader's button: a click mutes and unmutes,
+      and switches a light. It is red as the button's own light is.
     - The curve moves what is seen and not where a click lands, so the page looks
       up what is behind the glass at the mouse (`TubeCurve.Behind`).
 - **Faders** has everything that can be on a fader down the left, the five
   faders down the right, and a line between what is joined.
-    - Either end of a line can be dragged to another fader. One that cannot take
+    - A line can be taken hold of anywhere and dragged to another fader, and a
+      click on it chooses what it comes from. A fader that cannot take
       it goes dim, and Escape lets go. A program goes only where the mixer lets
       it ([Who owns what](#who-owns-what)).
     - A program that is kept on a fader takes its rule along. Any other stays
@@ -315,12 +318,14 @@ held, red is what is wrong.
     - The strip along the foot does all of this with buttons, and sets a
       program's rule.
 - **Lights and displays** draws each light's pattern as a trace beside its lamp,
-  the last 4 s.
+  the last 4 s. A click on the lamp is the next pattern. Turning up the
+  brightness of a light whose pattern is Off sets it to On.
 - **Calibrate and tune** draws each fader's travel on the scale its position is
   read on, 0 to 4095, with the two ends the board has learned and the lever.
 - **Home Assistant** shows the app, the broker and Home Assistant as a chain that
   is broken where the connection is. A light's row is lit as far across as the
-  light is bright.
+  light is bright. A click on it switches the light, and dragging across it dims
+  it. If the light is on a fader the motor follows, and a hand on that fader wins.
 - **App** joins the firmware in the app and the firmware on the board with a
   cable that fills while a load runs.
 - It is dark whatever Windows' light or dark setting is.
@@ -661,8 +666,9 @@ are in [bench.md](bench.md#where-the-bench-stands); the case's own list is in
 
 **To try on the PC**
 
-- **The control window by hand.** Dragging a line on the Faders page, or a column on Live, has been run
-  by the program that takes the pictures and not with a mouse. The window has not
+- **The control window by hand.** Dragging a line on the Faders page, a column on Live or a
+  light's row on the Home Assistant page, and clicking a mute square, have been
+  run by the program that takes the pictures and not with a mouse. The window has not
   been looked at maximised.
 - **An update from GitHub.** The swap and the way back have been run between
   local copies. The whole way from a release on GitHub has not

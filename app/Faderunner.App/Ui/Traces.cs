@@ -228,10 +228,9 @@ internal sealed class Travel : FrameworkElement
     private static readonly Pen Edge = Paint.Line("#4450e1d4", 1);
     private static readonly Pen Tick = Paint.Line("#5a8fd8d0", 1);
     private static readonly Pen EndLine = Paint.Line("#f4feff", 2);
-    private static readonly Pen Lever = Paint.Line("#ffb548", 2.4);
+    private static readonly Pen Lever = Paint.Line("#ffb548", 3);
     private static readonly Brush Between = Theme.Solid("#50e1d4", 0.2);
     private static readonly Brush Running = Theme.Solid("#ff4d38", 0.3);
-    private static readonly Brush Ink = Theme.Solid("#061415");
     private static readonly Brush Words = Theme.Solid("#9cc4cd");
     private static readonly Pen Unknown = Dashed();
 
@@ -295,16 +294,8 @@ internal sealed class Travel : FrameworkElement
         if (at >= 0)
         {
             double lever = low + (high - low) * (its.Flipped ? 1 - at : at);
-            double middle = (top + foot) / 2 + 0.5;
+            // A line and no diamond: that is what a slider has, and this only shows.
             drawing.DrawLine(Lever, new Point(lever, top - 1), new Point(lever, foot + 2));
-            var mark = new StreamGeometry();
-            using (StreamGeometryContext draw = mark.Open())
-            {
-                draw.BeginFigure(new Point(lever, middle - 7), true, true);
-                draw.PolyLineTo([new(lever + 7, middle), new(lever, middle + 7), new(lever - 7, middle)], true, false);
-            }
-            mark.Freeze();
-            drawing.DrawGeometry(Ink, Lever, mark);
         }
     }
 

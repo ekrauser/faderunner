@@ -161,6 +161,17 @@ internal sealed class ControlHub : IDisposable
     public void Move(int fader, int level) =>
         worker.Post(() => engine.Move(fader, level, DateTimeOffset.UtcNow));
 
+    /// <summary>A fader's button pressed in the window.</summary>
+    public void ToggleMute(int fader) =>
+        worker.Post(() => engine.ToggleMute(fader, DateTimeOffset.UtcNow));
+
+    /// <summary>A light set in the window, 0 to 1000, on a fader or not.</summary>
+    public void MoveLight(string id, int level) =>
+        worker.Post(() => engine.MoveSource(id, level, DateTimeOffset.UtcNow));
+
+    public void ToggleLight(string id) =>
+        worker.Post(() => engine.ToggleSource(id, DateTimeOffset.UtcNow));
+
     /// <summary>Keeps a program on a fader for good, and puts it there now if it is running.</summary>
     public void Pin(string key, int fader)
     {

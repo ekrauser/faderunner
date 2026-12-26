@@ -16,7 +16,7 @@ using System.Windows.Input;
 /// </summary>
 internal sealed class HomePage : Page
 {
-    private sealed record Row(string Id, TextBlock Name, TextBlock Where, TextBlock State, TextBlock Fader, Grid Lit);
+    private sealed record Row(string Id, TextBlock Name, TextBlock Where, TextBlock State, TextBlock Fader, Grid Lit, LightBar Bar);
 
     private readonly ControlHub hub;
     private readonly TextBlock state = Parts.Block("", 20, "Bright");
@@ -112,7 +112,7 @@ internal sealed class HomePage : Page
             Indented(kept));
         StackPanel lights = Parts.Stack(
             Parts.Heading("Lights",
-                "The lights that carry the label \"faderunner\" in Home Assistant. The Faders page gives one to a fader."),
+                "The lights that carry the label \"faderunner\" in Home Assistant. Click one to turn it on or off, or drag across it to dim it. The Faders page gives one to a fader."),
             trouble,
             rows,
             none);
@@ -130,6 +130,16 @@ internal sealed class HomePage : Page
         MixerSnapshot mixer = hub.Mixer;
         toBroker.Step(seconds);
         toHome.Step(seconds);
+        bool asking = false;
+        foreach (Row row in shown)
+        {
+            row.Bar.Step(seconds);
+            asking |= row.Bar.Asking;
+        }
+        if (asking)
+        {
+            mixerShown = null; // looked at again when the light's answer is due
+        }
 
         if (!ReferenceEquals(settings, settingsShown))
         {
@@ -164,6 +174,9 @@ internal sealed class HomePage : Page
         mixerShown = mixer;
         ShowLights(status, lights, mixer, settings.Settings);
     }
+
+    /// <summary>For --demo --shots: a light's row, to press and drag.</summary>
+    public LightBar? BarOf(string id) => shown.Find(row => row.Id == id)?.Bar;
 
     private void Change(Func<HomeSettings, HomeSettings> change) => hub.Change(s => s with { Home = change(s.Home) });
 
@@ -212,7 +225,11 @@ internal sealed class HomePage : Page
             {
                 Grid lit = Parts.Columns("0*", "*");
                 lit.Children.Add(new Border().Coloured(Border.BackgroundProperty, "SlabLit").At(0));
-                var row = new Row(light.Id, Parts.Read("", 15, "Bright"), Parts.Read("", 13, "Soft"), Parts.Read("", 14), Parts.Block("", 20, "AccentText"), lit);
+                string id = light.Id;
+                var bar = new LightBar();
+                bar.Moved += level => hub.MoveLight(id, level);
+                bar.Switched += () => hub.ToggleLight(id);
+                var row = new Row(id, Parts.Read("", 15, "Bright"), Parts.Read("", 13, "Soft"), Parts.Read("", 14), Parts.Block("", 20, "AccentText"), lit, bar);
                 Grid line = Parts.Columns("*", "auto", "34");
                 line.Margin = new Thickness(12, 6, 12, 6);
                 row.State.Margin = new Thickness(10, 0, 0, 0);
@@ -223,6 +240,7 @@ internal sealed class HomePage : Page
                 var both = new Grid();
                 both.Children.Add(lit);
                 both.Children.Add(line);
+                both.Children.Add(bar);
                 Border slab = Parts.Slab(both, 0, 0);
                 slab.Margin = new Thickness(0, 0, 0, 5);
                 rows.Children.Add(slab);
@@ -235,12 +253,22 @@ internal sealed class HomePage : Page
             Row row = shown[i];
             row.Name.Set(light.Name);
             row.Where.Set((light.Area is null ? string.Empty : light.Area + ", ") + light.Id);
-            row.State.Set(
-                !light.On ? "Off"
-                : light.Brightness is int brightness ? "On, " + Math.Round(brightness / 2.55).ToString(CultureInfo.InvariantCulture) + " %"
-                : "On");
-            // The slab is lit as far across as the light is bright.
+            // The slab is lit as far across as the light is bright, or as it was just dragged to.
             double share = !light.On ? 0 : light.Brightness is int level ? Math.Clamp(level / 255.0, 0, 1) : 1;
+            if (row.Bar.Asking)
+            {
+                share = row.Bar.Value / row.Bar.Maximum;
+                share = light.Dimmable ? share : share >= 0.5 ? 1 : 0;
+            }
+            else
+            {
+                row.Bar.Set(Math.Round(share * row.Bar.Maximum));
+            }
+            row.State.Set(
+                share <= 0 ? "Off"
+                : light.Dimmable && (row.Bar.Asking || light.Brightness is not null) ? "On, " + Math.Round(share * 100).ToString(CultureInfo.InvariantCulture) + " %"
+                : "On");
+            row.Bar.Named(light.Name + ", " + row.State.Text);
             row.Lit.ColumnDefinitions[0].Width = new GridLength(share, GridUnitType.Star);
             row.Lit.ColumnDefinitions[1].Width = new GridLength(1 - share, GridUnitType.Star);
             int[] faders = mixer.Faders.Where(f => f.Channel != ProtocolConstants.MasterChannel && Same(f.SourceId, light.Id)).Select(f => f.Channel).ToArray();
