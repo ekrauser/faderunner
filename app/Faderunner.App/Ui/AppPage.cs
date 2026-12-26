@@ -36,10 +36,7 @@ internal sealed class AppPage : Page
     private readonly TextBlock whatsNew = Parts.Text("", 14, "Text", wrap: true);
     private readonly Button updateApp;
     private readonly Button look;
-    private readonly Button forgetToken;
     private readonly WrapPanel versionActions = new();
-    private readonly PasswordBox token = new() { MaxLength = 256, Width = 250 };
-    private readonly StackPanel tokenRow;
     private AppUpdateState? versionShown;
     private readonly CheckBox startup;
     private readonly TextBlock startupNote = Parts.Text("", 13, "Soft", wrap: true);
@@ -81,22 +78,12 @@ internal sealed class AppPage : Page
 
         updateApp = Parts.Button("Update now", () => hub.App?.UpdateNow(), primary: true);
         look = Parts.Button("Look for a new version", () => hub.App?.CheckNow());
-        forgetToken = Parts.Button("Forget the token", () => hub.App?.SetToken(null));
-        foreach (Button button in new[] { updateApp, look, forgetToken })
+        foreach (Button button in new[] { updateApp, look })
         {
             button.Margin = new Thickness(0, 0, 12, 8);
             versionActions.Children.Add(button);
         }
-        token.Named("The GitHub token for updates");
-        tokenRow = Parts.Across(10, token, Parts.Button("Keep it", () =>
-        {
-            if (token.Password.Length > 0)
-            {
-                hub.App?.SetToken(token.Password);
-                token.Clear();
-            }
-        }));
-        foreach (FrameworkElement part in new FrameworkElement[] { versionNote, whatsNew, versionProblem, versionActions, tokenRow })
+        foreach (FrameworkElement part in new FrameworkElement[] { versionNote, whatsNew, versionProblem, versionActions })
         {
             part.MaxWidth = 720;
             part.HorizontalAlignment = HorizontalAlignment.Left;
@@ -134,7 +121,7 @@ internal sealed class AppPage : Page
 
         StackPanel program = Parts.Stack(
             Parts.Heading("This app"),
-            Parts.Slab(Parts.Stack(version, versionNote, whatsNew, versionProblem, versionActions, tokenRow), 16, 14));
+            Parts.Slab(Parts.Stack(version, versionNote, whatsNew, versionProblem, versionActions), 16, 14));
         StackPanel here = Parts.Stack(
             Parts.Heading("On this PC"),
             Parts.Slab(Parts.Stack(startup, startupNote), 16, 14),
@@ -272,7 +259,7 @@ internal sealed class AppPage : Page
         return true;
     }
 
-    private static readonly AppUpdateState NoUpdates = new("run for a test", "It does not look for updates.", false, null, null, null, null);
+    private static readonly AppUpdateState NoUpdates = new("run for a test", "It does not look for updates.", null, null, null, null);
 
     private void ShowVersion(AppUpdateState now)
     {
@@ -281,8 +268,7 @@ internal sealed class AppPage : Page
         versionNote.Set(
             now.WhyNot
             ?? now.Working
-            ?? (!now.HasToken ? "To look for new versions it needs a GitHub token that can read the contents of " + GitHubReleases.Repository + ", and nothing else."
-                : now.Offered is not null ? $"Version {now.Offered.Version.ToString(3)} is there. The app closes, and starts again by itself. The faders stand still meanwhile."
+            ?? (now.Offered is not null ? $"Version {now.Offered.Version.ToString(3)} is there. The app closes, and starts again by itself. The faders stand still meanwhile."
                 : now.Checked is DateTimeOffset at ? $"This is the newest version. Looked at {at:t}."
                 : "It has not looked for a new version yet."));
         whatsNew.Set(now.Offered?.Notes ?? string.Empty);
@@ -291,12 +277,9 @@ internal sealed class AppPage : Page
         versionProblem.ShowIf(now.Problem is not null);
         updateApp.ShowIf(can && now.Offered is not null);
         updateApp.IsEnabled = now.Working is null;
-        look.ShowIf(can && now.HasToken);
+        look.ShowIf(can);
         look.IsEnabled = now.Working is null;
-        forgetToken.ShowIf(can && now.HasToken);
-        forgetToken.IsEnabled = now.Working is null;
-        versionActions.ShowIf(can && now.HasToken);
-        tokenRow.ShowIf(can && !now.HasToken);
+        versionActions.ShowIf(can);
     }
 
     private void ShowFirmware(UpdateState now)

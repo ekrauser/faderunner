@@ -24,29 +24,19 @@ started by hand from the repository's Actions page.
 
 The runners are GitHub's own, which cost nothing for a public repository.
 
-## The first install, and the token
+## The first install
 
 The copy that is installed has to be a release. Close the app from its tray
 menu, download `Faderunner.zip` from the newest release, and unpack it into
 `%LOCALAPPDATA%\Programs\Faderunner`, over what is there.
 
-The app looks for nothing without a GitHub token, although the releases are
-public. Removing that is the next change ([design.md](design.md#open-items)).
-Until then, on GitHub: Settings, Developer settings, Fine-grained tokens, Generate new token.
-
-- Repository access: only `ekrauser/faderunner`.
-- Permissions: Contents, read-only. Nothing else.
-
-Paste it under "This app" on the App page and press "Keep it". It is encrypted
-by Windows for the signed-in user, in
-`%LOCALAPPDATA%\Faderunner\github-token.bin`, and is never logged. When it runs
-out, the page says GitHub did not take it: press "Forget the token" and paste a
-new one.
+From then on the app finds new versions by itself. The releases are public, so
+it needs no account and no token.
 
 ## What the app does
 
 - It looks at the start and every 3 hours. Without the internet it says so on
-  the App page and in the log, works as usual, and looks again later.
+  the App page and in the log, works as usual, and looks again later. GitHub answers 60 questions an hour from one network.
 - A new version gives a Windows notification, at most once a day, and an entry
   at the top of the tray menu. A click on either opens the App page, which
   shows what changed and has "Update now". Leaving it alone is "later".
@@ -87,4 +77,6 @@ The code is `AppUpdater.cs`, `FinishUpdate.cs` and `GitHubReleases.cs` in
 copies in a temporary folder: a good version was swapped in and came up, and a
 version with a broken `Faderunner.Core.dll` was taken out again and the old one
 came back. The helper was started by hand in both, with the download already in
-place. Not tried: a real release fetched from GitHub with a real token.
+place. On 2026-12-26 the app's own code found release 1.1.1 and fetched it without a
+token, and the checksum fitted. Not tried: the whole way at once, from a release on GitHub to the
+new version running.

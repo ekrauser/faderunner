@@ -133,8 +133,8 @@ window's "Calibrate and tune" page.
 
 To install it, unpack `Faderunner.zip` from the newest release into
 `%LOCALAPPDATA%\Programs\Faderunner`, run `Faderunner.exe` from there and switch
-on starting with Windows under "App". It then offers new versions by itself,
-once it has a GitHub token ([docs/releases.md](docs/releases.md)).
+on starting with Windows under "App". It then offers new versions by itself
+([docs/releases.md](docs/releases.md)).
 
 To install a build of your own instead, which does not look for updates:
 
