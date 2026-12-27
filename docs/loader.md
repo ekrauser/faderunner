@@ -37,7 +37,7 @@ programs, the tests and the tools read them from there.
 | Address | Size | What |
 |---|---|---|
 | `0x08000000` | 16 KB, 8 pages | The loader. 14,776 bytes of it are used. A load never writes here |
-| `0x08004000` | 110 KB, 55 pages | The firmware. 68,344 bytes at version 0.4.3 |
+| `0x08004000` | 110 KB, 55 pages | The firmware. 71,312 bytes at version 0.5.0 |
 | `0x0801F800` | 2 KB, 1 page | The settings and calibrations. A load never writes here |
 | `0x20000000` | 192 bytes | RAM: the firmware's copy of its interrupt table (below) |
 | `0x20003FF0` | 16 bytes | RAM: two words that survive a reset, which both programs reach by their addresses. The first says what the next start is to do; the second counts the starts the firmware's watchdog ended |
@@ -316,7 +316,7 @@ must not be older than `fr_protocol.h` or `fr_version.h`.
 
 | The build finds | The app carries | The build says |
 |---|---|---|
-| An image that is not older than those two headers | The image, and the protocol it speaks | "Faderunner carries the firmware in ..., which speaks protocol 3" |
+| An image that is not older than those two headers | The image, and the protocol it speaks | "Faderunner carries the firmware in ..., which speaks protocol 4" |
 | An image older than one of them | None | "Faderunner carries NO firmware: ... is older than fr_protocol.h or fr_version.h" |
 | No image | None | "Faderunner carries NO firmware: there is none at ..." |
 

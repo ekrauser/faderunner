@@ -11,7 +11,7 @@ motors and feels touch.
 |---|---|
 | Understand what it does, and see what is left to do | [Design](design.md) |
 | Change what the app and the board say to each other | [Protocol](protocol.md) |
-| Read the plan for MIDI mode and for OBS on faders, not built | [MIDI mode](midi.md) |
+| Put a DAW or an amp simulator on the faders, or read the plan for OBS | [MIDI modes](midi.md) |
 | Build, test, load or tune the firmware | [Firmware](firmware.md) |
 | Change the loader, or how firmware gets onto the board | [Loader](loader.md) |
 | Install or update the app, or see how a release is made | [Releases](releases.md) |

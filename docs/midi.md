@@ -6,11 +6,13 @@ status: draft
 
 # MIDI mode
 
-**Status: draft, 2026-12-22. Nothing here is built.** A claim that did not come from the
-maker's own document or code is marked *unverified*. What is still to
+**Status, 2026-12-26: both modes, the `MIDI` line and the board's MIDI port are
+written and pass their tests on the PC.** Not tried yet: the port on a real board
+and in Windows, and any real program. OBS is a plan only. A claim that did not
+come from the maker's own document or code is marked *unverified*. What is still to
 decide is at the [end](#to-decide).
 
-The five faders leave the Windows mixer and work a music program: a DAW's
+In a MIDI mode the five faders leave the Windows mixer and work a music program: a DAW's
 tracks, an amp simulator's knobs, an audio interface's mixer panel.
 
 - **Two dedicated modes, switched from the PC.** "DAW" is a Mackie Control
@@ -21,8 +23,28 @@ tracks, an amp simulator's knobs, an audio interface's mixer panel.
   still owns every name, level and mute
   ([design.md](design.md#who-owns-what)).
 - **OBS does not go through MIDI.** OBS takes no MIDI without a plugin, and its
-  own websocket sets and reports volume, mute and meters. OBS inputs become
-  sources in the mixer mode, beside programs.
+  own websocket sets and reports volume, mute and meters. OBS inputs are to become
+  sources in the mixer mode, beside programs. None of that is written.
+
+![DAW mode in the control window, with a made-up program](img/app/daw.png)
+
+*DAW mode, with the made-up program of `--demo`: a hand is on fader 2, and track 3
+is muted.*
+
+## Setting it up
+
+The board needs firmware 0.5.0 or later. The control window's MIDI page shows
+whether the port is there and whether a program has been heard.
+
+- **DAW:** in the program, add a control surface of the kind Mackie Control, with
+  the board's port as its input and its output ([what each program calls
+  it](#daws-mackie-control)). Do not use the port for anything else there. Then turn
+  the switch in the control window to DAW.
+- **Controls:** choose the board's port as a MIDI input in the program. Turn the
+  switch to Controls, start the program's MIDI learn on a knob and move one lever.
+- **A program that was running before the app** may show no tracks until it writes
+  to the surface again: it does not know that nobody was listening. A step to other
+  tracks makes it write, or a restart of the program.
 
 ## How it works
 
@@ -69,11 +91,12 @@ and no loopback driver.
 
 ### What it takes from the chip
 
-| | Now | With the MIDI port | The chip has |
+| | Firmware 0.4.3 | 0.5.0, with the MIDI port | The chip has |
 |---|---|---|---|
 | Endpoint registers | 5 | 6 | 8 |
 | Packet memory | 464 bytes | 592 bytes | 1024 bytes, 768 if CAN were in use |
-| Flash | 63,680 bytes | a few KB more (estimate) | 110 KB for the firmware |
+| Flash | 68,344 bytes | 71,312 bytes | 112,640 bytes for the firmware |
+| RAM, with 2 KB for the stack | 11,544 bytes | 12,000 bytes | 16,384 bytes |
 
 - The chip's numbers are ST's (RM0091 Rev 10, p. 868). The firmware does not
   use CAN.
@@ -81,8 +104,8 @@ and no loopback driver.
   (`dcd_stm32_fsdev.c`): 64 bytes of buffer table, two 64-byte buffers for the
   control endpoint, and 8 + 64 + 64 for each serial port. A MIDI port is one
   more pair of 64-byte bulk endpoints.
-- TinyUSB has the MIDI class; the firmware builds it with `CFG_TUD_MIDI 0`
-  today.
+- `usb.c` checks both at compile time: a layout that does not fit does not build.
+- The MIDI class is TinyUSB's. The loader is built without it.
 
 ### What Windows needs
 
@@ -97,9 +120,11 @@ Nothing to install.
   system does not group audio class interfaces in a special way if an interface
   association descriptor (IAD) is present in device firmware." TinyUSB's
   `TUD_MIDI_DESCRIPTOR` has none, so `usb.c` puts one in front of it.
-- The MIDI interfaces go last. The app's port stays USB interface 0 and the
+  Its class, subclass and protocol are those of the first interface in it
+  (01, 01, 00), as Microsoft asks.
+- The MIDI interfaces are the last, 4 and 5. The app's port is USB interface 0 and the
   console interface 2, which is what the app finds them by
-  ([firmware.md](firmware.md#rules-that-keep-it-working)). `bcdDevice` goes up.
+  ([firmware.md](firmware.md#rules-that-keep-it-working)).
 - With the Windows MIDI Service in use, as on the workstation, several programs
   can open the port at once. In Windows' legacy MIDI mode only one can.
 - The loader is another USB device and does not change
@@ -147,7 +172,7 @@ same messages. All numbers are hexadecimal.
   challenge and a reply). REAPER does not ask. Cakewalk asks only if its
   "Disable handshake" box is cleared. Logic finds a surface by itself.
   Microsoft's own Mackie Control app does not answer and says "add it by
-  hand". The app answers nothing at first.
+  hand". The app answers nothing.
 - **Position is sent only under a hand,** which is the surface's own rule too:
   the manual has a setting for it. A lever at rest sends nothing.
 - **A program may send a move back while the hand is still on the lever.**
@@ -212,6 +237,8 @@ would take the Controls mode set to its numbers. No mixer panel has been tried.
 
 ## OBS
 
+Nothing in this section is written.
+
 **OBS inputs go on faders through OBS's websocket, not through MIDI.**
 
 OBS Studio has no MIDI of its own: its source at 33.0.3, the current release,
@@ -268,27 +295,42 @@ mixer goes on out of sight.
 |---|---|---|
 | Faders 1 to 4 | The program's strips 1 to 4 | Controllers 1 to 4 |
 | Master fader | The program's master fader | Controller 5 |
-| Name on the display | The 7 characters the program writes for the strip. "Master" on the master | The name given in the settings |
-| Second line | The 7 characters under the name: whatever the program writes there | None |
+| Name on the display | The 7 characters the program writes for the strip. "Master" on the master | The name given on the MIDI page |
+| Value | The 7 characters under the name, whatever the program writes there, in place of the percentage. None on the master | The percentage of the lever's travel |
 | Meter | The strip's bar. None on the master: the protocol has none | None |
-| Button, short press | Mute on that strip. The master's button: the next four tracks | On or off: sends the button's controller, `7F` or `00` |
+| Button, short press | Mute on that strip: the note's press and release. The master's button: the next four tracks | On or off: sends the button's controller, `7F` or `00` |
 | Button, long press | Nothing on a strip. The master's button: the four tracks before | Nothing |
-| Button light | Lit while the program says the strip is muted. Flashing shows as lit | Lit while on |
+| Button light | Lit while the program says the strip is muted, whoever muted it. Flashing shows as lit | Lit while on |
 | Touch | Sent to the program | Not sent |
+| With no board, or a board without a MIDI port | Cannot be chosen | Cannot be chosen |
 
 - **The Controls mode sends on MIDI channel 16:** controllers 20 to 24 for the
-  levers and 25 to 29 for the buttons, all changeable. A DAW that still has the
+  levers and 25 to 29 for the buttons, all changeable on the MIDI page, as is the channel. A DAW that still has the
   port open as a Mackie Control hears them too, and the manual's tables use
   no message on channel 16.
 - **An empty strip is an empty fader.** A strip the program has written no
-  name for shows the empty-channel scene and its lever parks.
+  name for shows the empty-channel scene and its lever parks. The master is there
+  once the program has sent anything a Mackie Control is sent.
+- **After a step to other tracks a hand that is on a lever has to touch it
+  again,** as whenever a fader changes hands
+  ([protocol.md](protocol.md#behaviour)).
+- **A fader dragged in the window** is touched and let go for the program too: from
+  the first move until 0.3 s after the last.
+- **A program that says "go offline" or resets the surface** leaves five empty
+  faders. "Faders to minimum" and "all lights off" do what they say.
 - **A level from the program is passed on at most 50 times a second for each
   fader,** and always the last one. The number is a guess until measured.
 
 ### Entering and leaving
 
-- From the mode switch in the control window and from the tray menu, as for any
+- From the rotary switch in the control window
+  ([design.md](design.md#control-window)) and from the tray menu, as for any
   mode. Nothing on the board changes the mode.
+- **A mode that would not work cannot be chosen,** and says why: no board, or a
+  board whose firmware has no MIDI port. If the board goes while a MIDI mode is
+  on, the mode stays, its faders are empty, and the window says so.
+- When the board goes, what the program had written is forgotten: its port went
+  with it. What the five controllers were last set to is kept.
 - **The port is there whenever the board is plugged in,** so a program can be
   set up once and left running. In every mode the app keeps up with what the
   program sends; entering the mode shows the names and levels as they then
@@ -308,57 +350,58 @@ mixer goes on out of sight.
 The board's level stays 0 to 1000. A Mackie Control fader uses 24 steps more
 than that, and the lever's noise has not been measured.
 
-### What changes in the code
+### Where it is in the code
 
-- **`Faderunner.Core`, no MIDI port in it, so all of it is tested on the PC:**
-  a reader that turns a byte stream into messages, the Mackie Control surface
-  (eight strips of names, levels, mutes and meters, of which five become
-  `IFaderSource`s), and the five controllers.
-- **Three small changes to the engine:**
-    - a source is told when its fader is touched and let go;
-    - a dedicated mode can take a button press itself, which the master's
-      bank button and the controllers' buttons need;
-    - a source can give a second line.
-- **`--demo`** gets a made-up DAW.
-- **`config.json`** gets the controllers' names and numbers.
-- **The firmware:** the MIDI class and its descriptor in `usb.c`, and the
-  `MIDI` line in `fr_core`.
+| Part | Where |
+|---|---|
+| A byte stream into messages, wherever it is cut | `Faderunner.Core/Midi/MidiReader.cs` |
+| The Mackie Control: eight strips and a master, five of them on faders | `MackieSurface.cs` |
+| The five controllers, and their settings | `ControlSurface.cs` |
+| Both joined to the engine | `MidiModes.cs` |
+| A made-up music program, for the tests and `--demo` | `PretendProgram.cs` |
+| What a mode can do with a button, that it needs the board, and that a source is told of a hand | `Mixing/Sources.cs` |
+| The MIDI page | `Faderunner.App/Ui/MidiPage.cs` |
+| The USB descriptor and the port | `firmware/stm32/src/usb.c` |
+| The bytes between the port and the `MIDI` lines | `firmware/stm32/src/main.c` |
+
+There is no MIDI port in `Faderunner.Core`, so all of it is tested on the PC, with
+the byte examples printed in the Logic Control manual among the tests
+(`MidiTests.cs`).
 
 Cockos's surface code is LGPL and Cakewalk's is MIT. Both were read for how
 the programs behave. Copying from either goes in the PR that does it, as for
 the GPL projects in `CLAUDE.md`.
 
-### What changes in the protocol
+### In the protocol
 
-One new message, in both directions. Everything else the modes need is there:
-`SLOT`, `LVL`, `MUTE`, `LED`, `METER`, `TEXT`, `TOUCH`, `POS`, `BTN`.
+Protocol 4 has the `MIDI` line, in both directions, and two kinds of `SLOT`: a
+track and a controller ([protocol.md](protocol.md)). A line carries up to 42
+bytes. The app's messages are all shorter; a program's longer ones run over
+several lines.
 
-| Message | Direction | Fields | Meaning |
-|---|---|---|---|
-| `MIDI` | PC to device | bytes, as hex | Whole MIDI messages for the program, at most 42 bytes. Sent as they are, or dropped whole if the port has no room |
-| `MIDI` | Device to PC | bytes, as hex | What the program sent, in order, at most 42 bytes a line. A message may run over several lines |
+### The settings
 
-Two more kinds are wanted on `SLOT`'s kind field. The field comes with
-protocol 3, which the Home Assistant work is building on its branch today,
-with kinds 0 to 3 for a program, the output, the microphone and a light:
+In `config.json`, every key optional:
 
-- **A DAW's track:** drawn as a program is, without the percentage. A DAW's
-  fader scale is its own, and the program writes the value on the second line.
-- **A controller:** no meter, and the button's state does not read "Muted".
+```json
+"midi": {
+  "channel": 16,
+  "controls": {
+    "1": { "name": "Drive", "lever": 20, "button": 25 },
+    "5": { "name": "Output", "lever": 24, "button": 29 }
+  }
+}
+```
 
-`MIDI` and the two kinds come after that, as protocol 4. Until the kinds are
-there, a strip looks like a program, and a controller's button shows its state
-on the LED only.
+Control 5 is on the master fader. The numbers are controller numbers, 0 to 119.
 
-## Order of work
+## What is left
 
 | Step | Needs | Done when |
 |---|---|---|
-| 1. The app's MIDI logic and both modes, on a pretend program | Nothing: no board, no MIDI on Windows | The unit tests pass, with the Logic Control manual's own examples among them. `--demo` shows both modes |
-| 2. The `MIDI` line and the board's MIDI port | The board. App and firmware go out together | `make test` and `make sim` pass. On the board, on the USB-C port: Windows lists the MIDI port with nothing installed; both serial ports open 20 times of 20; `make flash` still loads; bytes from MIDI-OX reach the app's log and bytes from the app reach MIDI-OX, a 120-byte SysEx among them |
-| 3. One DAW in the DAW mode | Step 2 and the owner's choice of DAW | The list below is filled in for it, here |
-| 4. One amp sim in the Controls mode | Step 2. AmpliTube 5 is the draft's choice | A knob is learned from a lever and follows it. What the program sends back, if anything, is written here |
-| 5. The two kinds, for a track and a controller | Protocol 3's kind field | The firmware tests and the emulator pass, and both are seen on the board |
+| 1. The MIDI port on the board | The board, with firmware 0.5.0 | The rows of [bench.md](bench.md#the-midi-port) pass |
+| 2. One DAW in the DAW mode | Step 1 and the owner's choice of DAW | The list below is filled in for it, here |
+| 3. One amp sim in the Controls mode | Step 1. AmpliTube 5 is the draft's choice | A knob is learned from a lever and follows it. What the program sends back, if anything, is written here |
 | OBS 1. OBS inputs as sources, on a pretend OBS | Nothing | The tests pass. `--demo` shows an OBS input on a fader |
 | OBS 2. The websocket and its settings page | OBS with its server switched on | A wrong password, OBS closed and OBS restarted each say what they are. The page lists the inputs |
 | OBS 3. One input on a fader | OBS 2 | The OBS rows below are filled in, here |
@@ -370,22 +413,16 @@ either can go first. MIDI-OX is a way to look at the port.
 
 On the board:
 
-- What a program's list calls the port on this Windows. The descriptor says
-  "faderunner".
-- The serial ports after the change, on the USB-C port: opens failed there
-  before the interrupt order was right
-  ([firmware.md](firmware.md#rules-that-keep-it-working)).
-- The control tick's time with MIDI flowing. It is 320 to 410 µs of each 1000
-  now.
+- What is in [bench.md](bench.md#the-midi-port).
 - The fullest burst a DAW sends, a change of bank: two rows of names, nine
-  faders and the mutes. No byte lost, by the app's log against MIDI-OX.
+  faders and the mutes. No byte lost: the MIDI page counts what came.
 
 With a DAW:
 
 - From moving a lever to the fader moving on screen, and from a fader moved on
   screen to the lever arriving.
 - Whether the lever twitches when it is let go. This sets the source's
-  `Settle`.
+  `Settle` (`StripSettle` in `MackieSurface.cs`), which is a guess of 0.25 s.
 - Five faders moved at once by automation or a change of bank. On USB power
   the levers move one at a time
   ([firmware.md](firmware.md)), so the last arrives late: how late.
@@ -411,6 +448,9 @@ With OBS:
 
 ## To decide
 
+What is built follows the draft's choice on each of these, and each is easy to
+change.
+
 1. **Which programs first.** The draft takes REAPER for the DAW mode,
    because its surface code is published and it asks for no handshake, and
    AmpliTube 5 for the Controls mode. A mixer panel
@@ -425,7 +465,7 @@ With OBS:
 4. **A fader given an OBS input, while OBS is closed:** empty, or back to
    programs? The draft leaves it empty, as the [Home Assistant plan](home-assistant.md)
    does for a light that is away.
-5. **The buttons in the DAW mode.** The draft: mute on a strip, and the
+5. **The buttons in the DAW mode** (`OnPressed` in `MackieSurface.cs`). The draft: mute on a strip, and the
    master's button steps four tracks on, or back on a long press. A strip's
    long press is free: solo and record-ready are the candidates.
 6. **Whether a mode may come on by itself,** when a chosen program comes to the
@@ -436,7 +476,8 @@ With OBS:
 
 ## Sources
 
-Read 2026-12-22.
+Read 2026-12-22, and Microsoft's on interface association descriptors again on
+2026-12-26.
 
 The chip and the firmware:
 
@@ -462,7 +503,11 @@ Windows:
   <https://blogs.windows.com/windowsexperience/2026/02/17/making-music-with-midi-just-got-a-real-boost-in-windows-11/>
 - Interface association descriptors and audio interfaces, and no INF for a
   device with several functions:
-  <https://learn.microsoft.com/windows-hardware/drivers/usbcon/support-for-interface-collections>
+  <https://learn.microsoft.com/windows-hardware/drivers/usbcon/support-for-interface-collections>,
+  and what goes in one:
+  <https://learn.microsoft.com/windows-hardware/drivers/usbcon/usb-interface-association-descriptor>
+- The audio driver that serves MIDI ports:
+  <https://learn.microsoft.com/windows-hardware/drivers/audio/usb-audio-class-system-driver--usbaudio-sys->
 - Microsoft's Mackie Control app, over a loopback pair:
   <https://microsoft.github.io/MIDI/kb/midi-glass-mackie-control/>
 - The open bug with loopMIDI's ports: <https://github.com/microsoft/MIDI/issues/1275>

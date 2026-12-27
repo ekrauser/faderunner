@@ -147,11 +147,11 @@ dotnet.exe Faderunner.dll                               # the tray app, connecte
   with what is built of it, and what the owner has to decide.
 - `docs/protocol.md` — read before changing anything the app and the device say
   to each other. The app's codec and the firmware must change together.
-- `docs/midi.md` — draft, nothing built: read before working on MIDI mode or
-  on OBS inputs on faders. Why the board becomes a USB MIDI port and what that
-  takes, what DAWs, amp sims and mixer panels speak, OBS through its websocket,
-  the two modes, the `MIDI` line, the order of work, and what the owner has to
-  decide.
+- `docs/midi.md` — read before working on the MIDI modes, the board's MIDI port or
+  OBS inputs on faders, and to set a music program up. Why the board is a USB MIDI
+  port and what that takes, what DAWs, amp sims and mixer panels speak, the two
+  modes and where their code is, OBS through its websocket (a plan, not built),
+  what is left to try and measure, and what the owner has to decide.
 - `docs/firmware.md` — read before building, testing, flashing or tuning the
   firmware, setting up usbipd, or using the console: what it does and the rules
   that keep it working, toolchain, tests and what they leave untested, loading,

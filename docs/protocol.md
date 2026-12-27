@@ -7,7 +7,7 @@ status: draft
 # faderunner serial protocol
 
 What the Windows app and the device say to each other over USB serial.
-Version 3. The app's side is `app/Faderunner.Core/Protocol`, the device's is
+Version 4. The app's side is `app/Faderunner.Core/Protocol`, the device's is
 `firmware/components/fr_core`. Change both together and bump the version.
 
 The rules behind it are in [design.md](design.md#who-owns-what): the PC owns
@@ -16,9 +16,9 @@ touch.
 
 ## The port
 
-The board is one USB device with two serial ports
-([firmware.md](firmware.md#console)). The protocol is on the first, the one
-that starts at USB interface 0. The second is the bench console and carries
+The board is one USB device with two serial ports and a MIDI port
+([firmware.md](firmware.md#console), [midi.md](midi.md)). The protocol is on the first, the one
+that starts at USB interface 0. The second serial port is the bench console and carries
 plain text.
 
 While the board's loader runs it is another USB device with one serial port,
@@ -70,12 +70,14 @@ this example to the code.
 | 1 | The output device | A speaker |
 | 2 | The microphone | A microphone |
 | 3 | A light. Its level is its brightness, and its mute flag set means it is off | A bulb, "Off" where the others say "Muted", and no meter |
+| 4 | A track of a music program. Its level is a place on the program's own scale | No percentage. Its second line, the value the program shows, is in its place |
+| 5 | A MIDI controller. Its mute flag set means its button is on | "On" where the others say "Muted", and no meter |
 
 - **LED mode** is one of:
 
 | Mode | The LED is |
 |---|---|
-| 0 | Lit while the channel is muted, and for a light while it is on. The default |
+| 0 | Lit while the channel is muted, for a light while it is on, and for a controller while its button is on. The default |
 | 1 | Off |
 | 2 | On |
 | 3 | Blinking slowly: 0.5 s on, 0.5 s off |
@@ -91,8 +93,9 @@ this example to the code.
 | `LVL` | channel, level | The level changed in Windows, or a light's brightness changed. The device drives the fader there unless it is being touched |
 | `MUTE` | channel, mute flag | The mute changed in Windows, or a light went off (1) or on (0). The device marks the display, and lights or clears the button LED if the LED is in mode 0 |
 | `LED` | channel, LED mode, brightness | What the button LED does from now on, and how bright it is when lit. Taken for an unassigned channel too. With no `LED` message the LED is in mode 0 at full brightness |
-| `METER` | left bar and right bar for channel 0, then channel 1, and so on: ten values | The level meters. Sent about 30 times a second while anything is sounding, and once with every bar at 0 when everything has gone quiet. A bar for an unassigned channel, or for a light, is ignored |
-| `TEXT` | channel, text | The channel's second line, for what is playing. Same rules as the name, at most 64 bytes; empty clears it. Ignored for an unassigned channel. The app sends it for the track a program is playing ([design.md](design.md#windows-app)) |
+| `METER` | left bar and right bar for channel 0, then channel 1, and so on: ten values | The level meters. Sent about 30 times a second while anything is sounding, and once with every bar at 0 when everything has gone quiet. A bar for an unassigned channel, a light or a controller is ignored |
+| `TEXT` | channel, text | The channel's second line, for what is playing. Same rules as the name, at most 64 bytes; empty clears it. Ignored for an unassigned channel. The app sends it for the track a program is playing ([design.md](design.md#windows-app)), and for a track's value |
+| `MIDI` | bytes, as hex | One or more whole MIDI messages for the program that has the MIDI port open, 1 to 42 bytes, two digits each. The device passes them on in one piece, or drops all of the line if the port has no room, and counts it |
 | `PING` | none | Sent every 2 s. The device answers `PONG` |
 
 ## Device to PC
@@ -103,12 +106,13 @@ this example to the code.
 | `TOUCH` | channel, touched flag | A finger went on or came off the fader |
 | `POS` | channel, level | Where the fader is. Sent only while that fader is touched, on change, at most 100 times a second, and once more on release |
 | `BTN` | channel, pressed flag | The button went down or came up. Each change is sent once. The device debounces; what a press means is the app's decision |
+| `MIDI` | bytes, as hex | What a program sent to the MIDI port, in order, 1 to 42 bytes. A message may run over several lines, and a line may hold several messages |
 | `PONG` | none | Answer to `PING` |
 | `LOG` | text | Free text for the app's log. Never parsed |
 
 ## Behaviour
 
-- **Connect:** the app opens the port and sends `HELLO,3`. If no `HELLO`
+- **Connect:** the app opens the port and sends `HELLO,4`. If no `HELLO`
   comes back within 1 s it sends it again. A device that answers with a
   different protocol version is logged and left alone. The control window's
   App page names both versions and offers the firmware the app carries, if
@@ -120,8 +124,8 @@ this example to the code.
 - **Second line:** the app sends `TEXT` when a channel's line changes, and an
   empty one when there is no longer anything to show. A `SLOT` clears the line
   on the device, so the app sends the line again after every `SLOT` for a
-  channel that has one. Only a channel that holds a program (kind 0) has one:
-  the output, the microphone and a light get none. The text is already in
+  channel that has one. Only a channel that holds a program (kind 0) or a
+  track (kind 4) has one. The text is already in
   characters the display draws ([design.md](design.md#windows-app)), and a
   line the app had to cut to 64 bytes ends in an ellipsis (U+2026), which is
   counted in the 64.
@@ -161,6 +165,12 @@ this example to the code.
   ([home-assistant.md](home-assistant.md#what-the-fader-does)). After a hand
   lets go of a light's fader the app's `LVL` may come up to a second later
   than for a program, because the light's answer is waited for.
+- **MIDI:** the device reads none of the bytes and keeps nothing about them.
+  While no app is connected it throws away what a program sends, so that the
+  program is never held up by it. While one is, and the app is slow to read, the
+  program is made to wait, and the device's other messages go first. Nothing a
+  program sends goes back to it. Upper-case digits are sent, and either case is
+  taken; an odd number of digits, or none, makes the line one to drop.
 - **LEDs:** blink and pulse are timed by the device from its own clock, not
   from when the message arrived, so two LEDs in the same mode move together.
   All LEDs are dark while no app is connected, around a boost enable, and

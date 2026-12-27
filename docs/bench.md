@@ -37,6 +37,7 @@ powered. The owner calls the hardware done (*stated*, 2026-12-24).
 | [One fader](#one-fader-then-the-rest) | Fader 1 calibrated and tuned, touch felt at rest, displays lit, the no-app scene and the empty channel's seen on them, button and LED work | Motor current, the rail, position noise, touch timing, `touchtest` with a finger, `click`, how the screens look other than those two |
 | [One channel with the app](#one-channel-with-the-app) | Seen in passing | The table |
 | [A light on a fader](#a-light-on-a-fader) | Not run: needs firmware 0.4.0 or later | All of it |
+| [The MIDI port](#the-midi-port) | Not run: needs firmware 0.5.0 | All of it |
 | [All five channels](#all-five-channels) | Each fader, button and display works, without the app, 2026-12-24 | The table, which needs the app |
 | [Barrel supply](#barrel-supply) | Not run: the device runs from USB-C | Only if the jack is ever used |
 | [Commissioning](#commissioning) | Not reached | |
@@ -290,6 +291,31 @@ faders to the programs that play, and a hand on those changes real volumes.
 
 Not run. With a real light the table is in
 [home-assistant.md](home-assistant.md#to-measure-with-a-real-light).
+
+## The MIDI port
+
+**Not done.** Needs firmware 0.5.0 on the board and the app that carries it, and
+[MIDI-OX](http://www.midiox.com/) or another program that shows and sends MIDI. The
+board on the workstation's USB-C port.
+
+| Step | Pass |
+|---|---|
+| Load 0.5.0 from the control window's App page | It loads, and the page then says firmware 0.5.0 |
+| Look in Device Manager and in MIDI-OX's lists | A MIDI input and a MIDI output, with nothing installed. Write down what they are called: the descriptor says "faderunner" |
+| Look at the two serial ports | Both are still there, and `--console` and the tray app each find their own |
+| Unplug and replug the board 20 times, with `--device 3` each time | PASS 20 times of 20 |
+| `make -C firmware/stm32 flash`, from the firmware with the MIDI port | It loads as before, in about 6 s |
+| Tray app closed: `--device 60`, and send `90 10 7F` from MIDI-OX | "Board says: MIDI,90107F" |
+| The same with a SysEx of 120 bytes | Its bytes in order, over three lines or more, none missing |
+| Tray app running, mode Controls, MIDI-OX on the board's input: move fader 1 from end to end, press its button twice | `BF 14` with values from `00` to `7F`, none twice in a row; then `BF 19 7F` and `BF 19 00` |
+| Rest a finger on the lever in the middle for 10 s | At most one more message |
+| Mode DAW: send `F0 00 00 66 14 12 00 48 65 6C 6C 6F F7`, then `E0 00 40` | Fader 1's display says "Hello", and the fader drives to the middle |
+| Send `F0 00 00 66 14 12 38 2D 33 2E 30 64 42 F7`, then `90 10 7F` | "-3.0dB" in place of a percentage; then "Muted" and the button's light |
+| Touch fader 1, move it, let go | `90 68 7F`, then `E0` messages, then `90 68 00`. The lever does not twitch |
+| Press the master's button, then hold it | Four times `90 31 7F 90 31 00`, then four times `90 30 7F 90 30 00` |
+| Mode Controls: look at a display, and press its button | The name and a percentage, no meter; "On" while the button is on |
+| Tray app closed, MIDI-OX still sending | MIDI-OX is not held up |
+| Console, with MIDI flowing both ways for a minute | `lines dropped 0`, `refused 0`, and the control tick under 450 µs of each 1000 (*provisional*) |
 
 ## All five channels
 
