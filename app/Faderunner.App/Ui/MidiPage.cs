@@ -38,7 +38,7 @@ internal sealed class MidiPage : Page
     {
         this.hub = hub;
         detail.Margin = new Thickness(0, 12, 0, 0);
-        detail.MaxWidth = 760;
+        detail.MaxWidth = 900;
         detail.HorizontalAlignment = HorizontalAlignment.Left;
 
         Grid chain = Parts.Columns("*", "90", "*", "90", "*");
@@ -145,7 +145,7 @@ internal sealed class MidiPage : Page
             : "Nothing received");
         toProgram.Set(!works || !any ? CableState.Idle : CableState.On);
         detail.Set(!works ? daw.Problem + " Until then DAW and Controls cannot be switched to."
-            : midi.ProgramHeard ? "A program is writing to the board as a Mackie Control. The keys at the lower right switch the mode."
+            : midi.ProgramHeard ? "A program is writing to the board as a Mackie Control. The switch at the lower right sets the mode."
             : any ? "Something sends MIDI to the board, and none of it is for a Mackie Control. DAW mode has no tracks to show."
             : "Nothing has come from a program yet. Controls works without: its program only listens. DAW mode stays empty until a program with the board set up as a Mackie Control writes to it. "
                 + "One that was running before this app may have to be started again.");

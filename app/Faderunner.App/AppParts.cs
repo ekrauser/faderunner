@@ -179,8 +179,8 @@ internal sealed class AppParts
     }
 
     /// <summary>What the made-up board runs to begin with, and what the made-up app carries for it.</summary>
-    public const string DemoBoardFirmware = "0.3.2";
-    public const string DemoCarriedFirmware = "0.4.0";
+    public const string DemoBoardFirmware = "0.5.0";
+    public const string DemoCarriedFirmware = "0.5.1";
 
     /// <summary>
     /// A made-up firmware image of the size of the firmware of that name, so that the

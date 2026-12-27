@@ -213,9 +213,38 @@ internal static class Screenshots
             await Task.Delay(milliseconds);
             board.ButtonUp(channel);
         }
+        ModeSwitch modes = window.Switch;
+        Point Word(int i) => new(modes.Plan.Words[i].X + 6, modes.Plan.Words[i].Y + 6);
+        Point Knob(double angle) => DialPlan.At(modes.Plan.Centre, angle, 18);
+        async Task Expect(int position)
+        {
+            await Task.Delay(500);
+            if (Math.Abs(modes.Angle - modes.Plan.Angles[position]) > 0.01)
+            {
+                throw new InvalidOperationException($"The mode switch stands at {modes.Angle:0} degrees and not at position {position}.");
+            }
+        }
         window.GoTo(0);
-        window.ChooseMode("daw");
-        await Shot("midi-daw-live", 1500);
+        await Expect(0);
+        modes.Press(Word(1)); // a word
+        await Expect(1);
+        SaveSwitch(window, Path.Combine(folder, "switch-2-daw.png"));
+        modes.Press(Knob(0)); // a click on the knob: on, and on again round to the first
+        modes.Release();
+        await Expect(2);
+        SaveSwitch(window, Path.Combine(folder, "switch-3-controls.png"));
+        modes.Press(Knob(0));
+        modes.Release();
+        await Expect(0);
+        SaveSwitch(window, Path.Combine(folder, "switch-1-mixer.png"));
+        modes.Press(Knob(-60)); // taken by its pointer and turned most of the way to the second
+        modes.Drag(Knob(-20));
+        modes.Drag(Knob(25));
+        await Task.Delay(100);
+        SaveSwitch(window, Path.Combine(folder, "switch-in-hand.png"));
+        modes.Release();
+        await Expect(1);
+        await Shot("midi-daw-live", 1000);
         board.TouchDown(2);
         board.Move(2, 860);
         await Press(3);
@@ -229,8 +258,8 @@ internal static class Screenshots
         await Shot("midi-daw-faders-page");
         await Press(ProtocolConstants.MasterChannel, 900);
 
-        window.ChooseMode("controls");
-        await Task.Delay(500);
+        modes.Press(Word(2));
+        await Expect(2);
         foreach ((int channel, int level) in new[] { (1, 590), (0, 250) })
         {
             board.TouchDown(channel);
@@ -243,8 +272,11 @@ internal static class Screenshots
         await Shot("midi-controls-live", 1500);
         window.GoTo(At<MidiPage>(window));
         await Shot("midi-controls-page");
-        window.ChooseMode("mixer");
-        await Task.Delay(500);
+        (window.Width, window.Height) = (window.MinWidth, window.MinHeight);
+        await Shot("midi-smallest-controls", 700);
+        (window.Width, window.Height) = (1200, 800);
+        modes.Press(Word(0));
+        await Expect(0);
     }
 
     /// <summary>
@@ -297,6 +329,7 @@ internal static class Screenshots
         window.GoTo(At<MidiPage>(window));
         await Task.Delay(1500);
         Save(window, Path.Combine(folder, "midi-no-port-page.png"), 1);
+        SaveSwitch(window, Path.Combine(folder, "switch-not-available.png"));
         window.GoTo(page);
         await Task.Delay(2500);
         Save(window, name + "protocol.png", 1);
@@ -323,6 +356,23 @@ internal static class Screenshots
             }
             await Task.Delay(50);
         }
+    }
+
+    /// <summary>The mode switch and the metal round it, large.</summary>
+    private static void SaveSwitch(ControlWindow window, string path)
+    {
+        const double Scale = 4;
+        FrameworkElement all = window.Everything;
+        var picture = new RenderTargetBitmap((int)(all.ActualWidth * Scale), (int)(all.ActualHeight * Scale), 96 * Scale, 96 * Scale, PixelFormats.Pbgra32);
+        picture.Render(all);
+        Rect at = window.Switch.TransformToAncestor(all).TransformBounds(new Rect(window.Switch.RenderSize));
+        at.Inflate(10, 14);
+        at.Intersect(new Rect(1, 1, all.ActualWidth - 2, all.ActualHeight - 2));
+        var cut = new Int32Rect((int)(at.X * Scale), (int)(at.Y * Scale), (int)(at.Width * Scale), (int)(at.Height * Scale));
+        var encoder = new PngBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(new CroppedBitmap(picture, cut)));
+        using FileStream file = File.Create(path);
+        encoder.Save(file);
     }
 
     private static void Save(ControlWindow window, string path, double scale) => Save(window.Everything, path, scale);

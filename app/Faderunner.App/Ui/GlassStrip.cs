@@ -479,7 +479,7 @@ internal sealed class GlassStrip : FrameworkElement
         Brush colour = Out ? Dim : InHand ? Held : Bright;
         if (view.Kind == SlotKind.Track)
         {
-            // In its program's own words, as large as there is room for beside the plate.
+            // In its program's own words, as large as the column has room for.
             double room = column.Width - 16;
             FormattedText value = Letters(view.Text, Theme.Block, 40, colour, 0);
             if (value.Width > room)
@@ -507,7 +507,9 @@ internal sealed class GlassStrip : FrameworkElement
             // Reversed out, as a sign says something loudly. A light is off, not muted, and a controller's button is on.
             FormattedText muted = Letters(
                 view.Kind switch { SlotKind.Light => "OFF", SlotKind.Controller => "ON", _ => "MUTE" }, Theme.Block, 14, Ink, 0);
-            var plate = new Rect(column.Right - muted.Width - 12, Foot + 50, muted.Width + 12, 20);
+            // A track's value may be as wide as the column: its plate is over it.
+            double top = view.Kind == SlotKind.Track ? Foot + 41 : Foot + 50;
+            var plate = new Rect(column.Right - muted.Width - 12, top, muted.Width + 12, 20);
             drawing.DrawRectangle(Out ? Red : Held, null, plate);
             drawing.DrawText(muted, new Point(plate.Left + 6, plate.Top + (plate.Height - muted.Height) / 2));
         }

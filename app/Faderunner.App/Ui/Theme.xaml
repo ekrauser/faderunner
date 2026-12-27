@@ -478,6 +478,36 @@
     </Setter>
   </Style>
 
+  <!-- The words round the mode switch (ModeSwitch.cs), which says where each is and what colour. -->
+  <Style x:Key="Dial" TargetType="ListBox">
+    <Setter Property="ItemContainerStyle">
+      <Setter.Value>
+        <Style TargetType="ListBoxItem">
+          <Setter Property="FontFamily" Value="{DynamicResource ReadFont}"/>
+          <Setter Property="FontSize" Value="12.5"/>
+          <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
+          <Setter Property="FocusVisualStyle" Value="{StaticResource FocusOutline}"/>
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="ListBoxItem">
+                <Border Background="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="ItemsPanel">
+      <Setter.Value><ItemsPanelTemplate><Canvas/></ItemsPanelTemplate></Setter.Value>
+    </Setter>
+    <Setter Property="KeyboardNavigation.TabNavigation" Value="Once"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListBox"><ItemsPresenter/></ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
   <!-- Scroll bars: a thin line and a block on it. -->
   <Style TargetType="ScrollBar">
     <Setter Property="Width" Value="12"/>
