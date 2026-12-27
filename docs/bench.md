@@ -21,7 +21,7 @@ power-up ([pcb.md](pcb.md#connectors-and-cables)).
 
 ## Where the bench stands
 
-2026-12-26. Two boards are assembled. The first runs the loader and firmware 0.4.3, in the closed
+2026-12-26. Two boards are assembled. The first runs the loader and firmware 0.5.0, in the closed
 case with five faders, five displays and five mute buttons. The signal cables of
 faders 1 and M are on each other's headers, which `swap 1 m` makes up for
 ([firmware.md](firmware.md#swapped-signal-cables)). The second has never been
@@ -37,7 +37,7 @@ powered. The owner calls the hardware done (*stated*, 2026-12-24).
 | [One fader](#one-fader-then-the-rest) | Fader 1 calibrated and tuned, touch felt at rest, displays lit, the no-app scene and the empty channel's seen on them, button and LED work | Motor current, the rail, position noise, touch timing, `touchtest` with a finger, `click`, how the screens look other than those two |
 | [One channel with the app](#one-channel-with-the-app) | Seen in passing | The table |
 | [A light on a fader](#a-light-on-a-fader) | Not run: needs firmware 0.4.0 or later | All of it |
-| [The MIDI port](#the-midi-port) | Not run: needs firmware 0.5.0 | All of it |
+| [The MIDI port](#the-midi-port) | Windows lists it, bytes go both ways whole, and the board loads as before, 2026-12-26. The app has switched through the three modes on it | The faders, displays and buttons in both modes, the replugging, any real program |
 | [All five channels](#all-five-channels) | Each fader, button and display works, without the app, 2026-12-24 | The table, which needs the app |
 | [Barrel supply](#barrel-supply) | Not run: the device runs from USB-C | Only if the jack is ever used |
 | [Commissioning](#commissioning) | Not reached | |
@@ -294,28 +294,36 @@ Not run. With a real light the table is in
 
 ## The MIDI port
 
-**Not done.** Needs firmware 0.5.0 on the board and the app that carries it, and
+Needs firmware 0.5.0 on the board and the app that carries it, and
 [MIDI-OX](http://www.midiox.com/) or another program that shows and sends MIDI. The
 board on the workstation's USB-C port.
 
-| Step | Pass |
-|---|---|
-| Load 0.5.0 from the control window's App page | It loads, and the page then says firmware 0.5.0 |
-| Look in Device Manager and in MIDI-OX's lists | A MIDI input and a MIDI output, with nothing installed. Write down what they are called: the descriptor says "faderunner" |
-| Look at the two serial ports | Both are still there, and `--console` and the tray app each find their own |
-| Unplug and replug the board 20 times, with `--device 3` each time | PASS 20 times of 20 |
-| `make -C firmware/stm32 flash`, from the firmware with the MIDI port | It loads as before, in about 6 s |
-| Tray app closed: `--device 60`, and send `90 10 7F` from MIDI-OX | "Board says: MIDI,90107F" |
-| The same with a SysEx of 120 bytes | Its bytes in order, over three lines or more, none missing |
-| Tray app running, mode Controls, MIDI-OX on the board's input: move fader 1 from end to end, press its button twice | `BF 14` with values from `00` to `7F`, none twice in a row; then `BF 19 7F` and `BF 19 00` |
-| Rest a finger on the lever in the middle for 10 s | At most one more message |
-| Mode DAW: send `F0 00 00 66 14 12 00 48 65 6C 6C 6F F7`, then `E0 00 40` | Fader 1's display says "Hello", and the fader drives to the middle |
-| Send `F0 00 00 66 14 12 38 2D 33 2E 30 64 42 F7`, then `90 10 7F` | "-3.0dB" in place of a percentage; then "Muted" and the button's light |
-| Touch fader 1, move it, let go | `90 68 7F`, then `E0` messages, then `90 68 00`. The lever does not twitch |
-| Press the master's button, then hold it | Four times `90 31 7F 90 31 00`, then four times `90 30 7F 90 30 00` |
-| Mode Controls: look at a display, and press its button | The name and a percentage, no meter; "On" while the button is on |
-| Tray app closed, MIDI-OX still sending | MIDI-OX is not held up |
-| Console, with MIDI flowing both ways for a minute | `lines dropped 0`, `refused 0`, and the control tick under 450 µs of each 1000 (*provisional*) |
+"So far" was run on 2026-12-26 on the first board (*observed*), with the tray app closed,
+by a script that opens the MIDI port through Windows' old MIDI API and speaks the
+app's protocol on the serial port. The board leaves the link after 6 s without a
+`PING`, and MIDI lines sent to it after that are lost: a script has to send one.
+
+| Step | Pass | So far |
+|---|---|---|
+| Load 0.5.0 from the control window's App page | It loads, and the page then says firmware 0.5.0 | Not from the App page. `make flash` loaded it over 0.4.3 in 6.3 s |
+| Look in Device Manager and in MIDI-OX's lists | A MIDI input and a MIDI output, with nothing installed. Write down what they are called: the descriptor says "faderunner" | Pass: "faderunner", one input and one output, with Windows' own driver. Not looked at in MIDI-OX |
+| Look at the two serial ports | Both are still there, and `--console` and the tray app each find their own | Pass: the same COM numbers as before, and the app connects |
+| Unplug and replug the board 20 times, with `--device 3` each time | PASS 20 times of 20 | The cable not pulled. The app's port opened and answered 20 times of 20, and `--device 2` passed after each of 4 loads |
+| `make -C firmware/stm32 flash`, from the firmware with the MIDI port | It loads as before, in about 6 s | Pass: 4 of 4, 7.2 s each |
+| Tray app closed: `--device 60`, and send `90 10 7F` from MIDI-OX | "Board says: MIDI,90107F" | Pass, by the script |
+| The same with a SysEx of 120 bytes | Its bytes in order, over three lines or more, none missing | Pass. Also 5,310 bytes without a pause, 30 changes of bank, in 1.4 s: none lost |
+| Tray app running, mode Controls, MIDI-OX on the board's input: move fader 1 from end to end, press its button twice | `BF 14` with values from `00` to `7F`, none twice in a row; then `BF 19 7F` and `BF 19 00` | Not run |
+| Rest a finger on the lever in the middle for 10 s | At most one more message | Not run |
+| Mode DAW: send `F0 00 00 66 14 12 00 48 65 6C 6C 6F F7`, then `E0 00 40` | Fader 1's display says "Hello", and the fader drives to the middle | Not run |
+| Send `F0 00 00 66 14 12 38 2D 33 2E 30 64 42 F7`, then `90 10 7F` | "-3.0dB" in place of a percentage; then "Muted" and the button's light | Not run |
+| Touch fader 1, move it, let go | `90 68 7F`, then `E0` messages, then `90 68 00`. The lever does not twitch | Not run |
+| Press the master's button, then hold it | Four times `90 31 7F 90 31 00`, then four times `90 30 7F 90 30 00` | Not run |
+| Mode Controls: look at a display, and press its button | The name and a percentage, no meter; "On" while the button is on | Not run |
+| Tray app closed, MIDI-OX still sending | MIDI-OX is not held up | 300 messages took 6.1 s, the longest 41 ms. Not held up, but slower than with the app's port open; the reason is not known |
+| Console, with MIDI flowing both ways for a minute | `lines dropped 0`, `refused 0`, and the control tick under 450 µs of each 1000 (*provisional*) | Not run. With no MIDI flowing the control tick takes 377 µs at most |
+
+From the app to a program, 200 messages, 40 of them SysEx of 42 bytes: all arrived whole and
+in order (*observed*, 2026-12-26).
 
 ## All five channels
 

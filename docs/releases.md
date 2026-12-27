@@ -78,5 +78,6 @@ copies in a temporary folder: a good version was swapped in and came up, and a
 version with a broken `Faderunner.Core.dll` was taken out again and the old one
 came back. The helper was started by hand in both, with the download already in
 place. On 2026-12-26 the app's own code found release 1.1.1 and fetched it without a
-token, and the checksum fitted. Not tried: the whole way at once, from a release on GitHub to the
-new version running.
+token, and the checksum fitted. The same day the installed app updated itself from 1.1.3 to
+1.1.4 from GitHub: the new version was running 7 s after "Update now", and was
+kept 3 s later. Not tried: the way back from a broken release on GitHub.

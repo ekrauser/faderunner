@@ -677,12 +677,12 @@ are in [bench.md](bench.md#where-the-bench-stands); the case's own list is in
 - **Now playing on a display.** The app sends the line; it has been seen in
   `--demo` and `--probe` and on no display. A long title has to run through a
   real one ([bench.md](bench.md#one-channel-with-the-app)).
-- **A light on the board.** The first board runs 0.4.3, which has what a light needs. A light's screens and its button's light have been seen
+- **A light on the board.** The first board has the firmware a light needs. A light's screens and its button's light have been seen
   only as the firmware's own drawings
   ([bench.md](bench.md#a-light-on-a-fader)).
-
-- **The MIDI port and the two MIDI modes.** Firmware 0.5.0 has the port and has not been on
-  a board. The modes have worked only a made-up program
+- **The two MIDI modes.** The port works on the board and in Windows. The modes have
+  worked only a made-up program, and their displays, buttons and levers have not been
+  looked at on the board
   ([bench.md](bench.md#the-midi-port), [midi.md](midi.md#what-is-left)).
 
 **To try on the PC**
@@ -691,10 +691,6 @@ are in [bench.md](bench.md#where-the-bench-stands); the case's own list is in
   light's row on the Home Assistant page, and clicking a mute square, have been
   run by the program that takes the pictures and not with a mouse. The window has not
   been looked at maximised.
-- **An update from GitHub.** The swap and the way back have been run between
-  local copies. The whole way from a release on GitHub has not
-  been tried
-  ([releases.md](releases.md#what-has-been-tried)).
 
 **To write**
 
