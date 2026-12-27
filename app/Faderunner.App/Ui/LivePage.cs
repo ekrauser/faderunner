@@ -19,6 +19,7 @@ internal sealed class LivePage : Page
     private readonly Terrain ground = new();
     private readonly TextBlock output = Parts.Read(size: 14, colour: "Bright");
     private readonly TextBlock input = Parts.Read(size: 14, colour: "Bright");
+    private readonly TextBlock trouble = Parts.Read(size: 14, colour: "Alert");
     private readonly TextBlock time = Parts.Read(size: 18, colour: "Bright");
     private readonly GlassStrip[] strips = [new(1), new(2), new(3), new(4), new(ProtocolConstants.MasterChannel)];
     private readonly TubeCurve curve = new();
@@ -48,6 +49,9 @@ internal sealed class LivePage : Page
         to.Margin = new Thickness(44, 0, 0, 0);
         where.Children.Add(from.At(0));
         where.Children.Add(to.At(1));
+        trouble.HorizontalAlignment = HorizontalAlignment.Center;
+        trouble.Margin = new Thickness(20, 0, 20, 0);
+        where.Children.Add(trouble.At(2));
         where.Children.Add(time.At(3));
 
         // The curve goes over the picture as a whole, and moves what is seen: the mouse is taken
@@ -147,6 +151,11 @@ internal sealed class LivePage : Page
             named = now;
             output.Set((now.OutputName ?? "None").ToUpper(CultureInfo.CurrentCulture));
             input.Set((now.MicName ?? "None").ToUpper(CultureInfo.CurrentCulture));
+            // Five empty faders in a mode of its own: why.
+            ModeView mode = now.Modes.First(m => m.Id == now.Mode);
+            trouble.Set(mode.Problem is not null ? $"{mode.Name} MODE: SEE THE MIDI PAGE".ToUpper(CultureInfo.CurrentCulture)
+                : now.Mode != MixerEngine.MixerMode && !now.Faders.Any(f => f.Assigned) ? "NO TRACKS YET: SEE THE MIDI PAGE"
+                : string.Empty);
         }
     }
 }

@@ -105,6 +105,7 @@ internal static class Screenshots
             board.TouchUp(2);
             (window.Width, window.Height) = (1200, 800);
             await Dragged(window, folder);
+            await Midi(window, board, folder);
             await Firmware(window, board, pretend, folder);
         }
         catch (Exception ex)
@@ -163,9 +164,9 @@ internal static class Screenshots
         Save(window, Path.Combine(folder, "dark-1-live-unmuted.png"), 1);
 
         // A line taken by its middle, and the rows of two lights: one dragged, one clicked.
-        window.GoTo(1);
+        window.GoTo(At<FadersPage>(window));
         await Task.Delay(700);
-        var faders = (FadersPage)window.PageAt(1);
+        var faders = (FadersPage)window.PageAt(At<FadersPage>(window));
         if (!faders.HoldMiddle(1, 2))
         {
             throw new InvalidOperationException("The line of fader 1 was not found at its middle.");
@@ -173,9 +174,9 @@ internal static class Screenshots
         faders.LetGo();
         await Task.Delay(700);
         Save(window, Path.Combine(folder, "dark-2-faders-by-the-middle.png"), 1);
-        window.GoTo(4);
+        window.GoTo(At<HomePage>(window));
         await Task.Delay(700);
-        var home = (HomePage)window.PageAt(4);
+        var home = (HomePage)window.PageAt(At<HomePage>(window));
         LightBar couch = home.BarOf("light.loft_couch")!;
         couch.Press(couch.ActualWidth * 0.5);
         for (double share = 0.5; share > 0.3; share -= 0.02)
@@ -191,6 +192,61 @@ internal static class Screenshots
         Save(window, Path.Combine(folder, "dark-5-home-assistant-used.png"), 1);
     }
 
+    private static int At<T>(ControlWindow window)
+        where T : Page => Enumerable.Range(0, window.PageCount).First(i => window.PageAt(i) is T);
+
+    /// <summary>
+    /// The two MIDI modes against the made-up music program, worked by a hand on the made-up
+    /// board: a strip moved, one muted, the next four tracks; and two controls moved, one
+    /// button on.
+    /// </summary>
+    private static async Task Midi(ControlWindow window, MockDevice board, string folder)
+    {
+        async Task Shot(string name, int wait = 900)
+        {
+            await Task.Delay(wait);
+            Save(window, Path.Combine(folder, name + ".png"), 1);
+        }
+        async Task Press(int channel, int milliseconds = 80)
+        {
+            board.ButtonDown(channel);
+            await Task.Delay(milliseconds);
+            board.ButtonUp(channel);
+        }
+        window.GoTo(0);
+        window.ChooseMode("daw");
+        await Shot("midi-daw-live", 1500);
+        board.TouchDown(2);
+        board.Move(2, 860);
+        await Press(3);
+        await Shot("midi-daw-worked");
+        board.TouchUp(2);
+        await Press(ProtocolConstants.MasterChannel);
+        await Shot("midi-daw-next-four", 1500);
+        window.GoTo(At<MidiPage>(window));
+        await Shot("midi-daw-page");
+        window.GoTo(At<FadersPage>(window));
+        await Shot("midi-daw-faders-page");
+        await Press(ProtocolConstants.MasterChannel, 900);
+
+        window.ChooseMode("controls");
+        await Task.Delay(500);
+        foreach ((int channel, int level) in new[] { (1, 590), (0, 250) })
+        {
+            board.TouchDown(channel);
+            board.Move(channel, level);
+            board.TouchUp(channel);
+        }
+        await Press(1);
+        await Press(4);
+        window.GoTo(0);
+        await Shot("midi-controls-live", 1500);
+        window.GoTo(At<MidiPage>(window));
+        await Shot("midi-controls-page");
+        window.ChooseMode("mixer");
+        await Task.Delay(500);
+    }
+
     /// <summary>
     /// The App page through a firmware load, on the made-up board. The offer itself is in
     /// the page's own picture above; here are a load part way, a load done, a load cut by
@@ -199,7 +255,7 @@ internal static class Screenshots
     /// </summary>
     private static async Task Firmware(ControlWindow window, MockDevice board, SimulatedBoard pretend, string folder)
     {
-        int page = Enumerable.Range(0, window.PageCount).First(i => window.PageAt(i) is AppPage);
+        int page = At<AppPage>(window);
         var app = (AppPage)window.PageAt(page);
         string name = Path.Combine(folder, $"dark-{page + 1}-app-");
         window.GoTo(page);
@@ -223,6 +279,11 @@ internal static class Screenshots
         pretend.Unplug();
         await Task.Delay(1000);
         Save(window, name + "cut.png", 1);
+        window.GoTo(At<MidiPage>(window));
+        await Task.Delay(500);
+        Save(window, Path.Combine(folder, "midi-no-board-page.png"), 1);
+        window.GoTo(page);
+        await Task.Delay(300);
         pretend.PlugIn();
         await Until(() => pretend.LoaderThere);
         await Task.Delay(3800);
@@ -233,6 +294,9 @@ internal static class Screenshots
         await Put(pretend, board, AppParts.DemoImage(carried: false), linked: false);
         window.GoTo(0);
         await Task.Delay(300);
+        window.GoTo(At<MidiPage>(window));
+        await Task.Delay(1500);
+        Save(window, Path.Combine(folder, "midi-no-port-page.png"), 1);
         window.GoTo(page);
         await Task.Delay(2500);
         Save(window, name + "protocol.png", 1);

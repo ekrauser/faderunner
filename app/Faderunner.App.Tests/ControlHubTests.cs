@@ -3,6 +3,7 @@ using System.Text.Json.Nodes;
 using Faderunner.Core.Bench;
 using Faderunner.Core.Lights;
 using Faderunner.Core.Loading;
+using Faderunner.Core.Midi;
 using Faderunner.Core.Mixing;
 using Faderunner.Core.Settings;
 
@@ -62,7 +63,7 @@ public sealed class ControlHubTests : IDisposable
         lights.Added += engine.AddSource;
         using var home = way = new MqttHome(worker, lights, log.Write, passwords, [authority]);
         using var hub = new ControlHub(
-            parts, worker, engine, lights, home, new BoardHold(null, null, TimeSpan.Zero), () => "Test board", () => null);
+            parts, worker, engine, new MidiModes(engine), lights, home, new BoardHold(null, null, TimeSpan.Zero), () => "Test board", () => null);
         hub.Watching = true;
         home.Start();
         Assert.Equal(HomeState.NotSetUp, home.Status.State);

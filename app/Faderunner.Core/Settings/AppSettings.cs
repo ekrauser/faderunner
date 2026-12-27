@@ -1,3 +1,4 @@
+using Faderunner.Core.Midi;
 using Faderunner.Core.Mixing;
 using Faderunner.Core.Protocol;
 
@@ -18,6 +19,9 @@ namespace Faderunner.Core.Settings;
 /// "nowPlaying" false keeps what a program is playing off its display.
 /// "homeAssistant" is where the MQTT broker is and the login to it:
 /// { "broker": "broker.example", "port": 8883, "login": "faderunner" }. The password is never here.
+/// "midi" is what the Controls mode sends: a MIDI channel, and for each control a name and the
+/// controller numbers of its lever and its button. Control 5 is on the master fader:
+/// { "channel": 16, "controls": { "1": { "name": "Drive", "lever": 20, "button": 25 } } }
 /// </summary>
 public sealed record AppSettings
 {
@@ -37,6 +41,8 @@ public sealed record AppSettings
     public bool NowPlaying { get; init; } = true;
 
     public HomeSettings Home { get; init; } = new();
+
+    public MidiSettings Midi { get; init; } = new();
 
     public MixerSettings ToMixer() => new()
     {

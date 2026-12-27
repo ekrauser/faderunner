@@ -146,19 +146,19 @@ public class UpdateOfferTests
     }
 
     [Fact]
-    public void A_board_on_firmware_0_3_2_is_offered_the_0_4_0_that_this_app_carries()
+    public void A_board_on_firmware_0_4_3_is_offered_the_0_5_0_that_this_app_carries()
     {
-        // The case there is: firmware 0.3.2 speaks protocol 2, and this app speaks 3 and
-        // carries 0.4.0, which speaks 3 as well. With the app's own number, not the one
+        // The case there is: firmware 0.4.3 speaks protocol 3, and this app speaks 4 and
+        // carries 0.5.0, which speaks 4 as well. With the app's own number, not the one
         // these tests make up.
-        Assert.Equal(3, ProtocolConstants.Version);
+        Assert.Equal(4, ProtocolConstants.Version);
 
-        UpdateOffer offer = UpdateOffer.For(Running("0.3.2", protocol: 2), Carries("0.4.0", protocol: ProtocolConstants.Version));
+        UpdateOffer offer = UpdateOffer.For(Running("0.4.3", protocol: 3), Carries("0.5.0", protocol: ProtocolConstants.Version));
 
-        Assert.Equal("0.3.2, speaking protocol 2", offer.OnBoard);
-        Assert.Equal("0.4.0", offer.InApp);
+        Assert.Equal("0.4.3, speaking protocol 3", offer.OnBoard);
+        Assert.Equal("0.5.0", offer.InApp);
         Assert.Equal(
-            "The board speaks protocol 2 and this app speaks 3, so the app cannot use it. This app carries 0.4.0, which speaks protocol 3.",
+            "The board speaks protocol 3 and this app speaks 4, so the app cannot use it. This app carries 0.5.0, which speaks protocol 4.",
             offer.Note);
         Assert.True(offer.Alert);
         Assert.Equal("Update the board", offer.Button);

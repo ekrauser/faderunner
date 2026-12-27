@@ -676,31 +676,31 @@ public class BoardUpdateTests
     }
 
     [Fact]
-    public void A_board_on_0_3_2_that_the_app_cannot_use_is_updated_to_0_4_0_and_the_link_comes_back_usable()
+    public void A_board_on_0_4_3_that_the_app_cannot_use_is_updated_to_0_5_0_and_the_link_comes_back_usable()
     {
-        // The case there is: the board answers HELLO as firmware 0.3.2 speaking protocol 2,
-        // to an app that speaks 3 and carries 0.4.0. The page offers the update, the load
+        // The case there is: the board answers HELLO as firmware 0.4.3 speaking protocol 3,
+        // to an app that speaks 4 and carries 0.5.0. The page offers the update, the load
         // goes through with the app's real link, and the board then speaks the app's protocol.
-        Assert.Equal(3, ProtocolConstants.Version);
-        byte[] onBoard = LoaderClientTests.MakeImage(0x2C00, 21, "0.3.2");
-        byte[] inApp = LoaderClientTests.MakeImage(0x1E10, 22, "0.4.0");
-        var board = new SimulatedBoard(onBoard) { Speaks = version => version == "0.3.2" ? 2 : ProtocolConstants.Version };
+        Assert.Equal(4, ProtocolConstants.Version);
+        byte[] onBoard = LoaderClientTests.MakeImage(0x2C00, 21, "0.4.3");
+        byte[] inApp = LoaderClientTests.MakeImage(0x1E10, 22, "0.5.0");
+        var board = new SimulatedBoard(onBoard) { Speaks = version => version == "0.4.3" ? 3 : ProtocolConstants.Version };
         using var app = new App(board);
-        app.Linked("0.3.2");
-        Assert.Equal(new BoardAnswer(2, "0.3.2", ProtocolConstants.Channels), app.Hold.Answer);
+        app.Linked("0.4.3");
+        Assert.Equal(new BoardAnswer(3, "0.4.3", ProtocolConstants.Channels), app.Hold.Answer);
 
         var carried = CarriedFirmware.Of(FirmwareImage.Parse(inApp), ProtocolConstants.Version);
         UpdateOffer offer = UpdateOffer.For(new BoardSeen(app.Hold.Answer), carried);
         Assert.Equal("Update the board", offer.Button);
         Assert.True(offer.Recommended);
-        Assert.StartsWith("The board speaks protocol 2 and this app speaks 3, so the app cannot use it.", offer.Note);
+        Assert.StartsWith("The board speaks protocol 3 and this app speaks 4, so the app cannot use it.", offer.Note);
 
-        UpdateResult result = Update(board, app.Hold).Run(carried.Image!, "0.3.2");
+        UpdateResult result = Update(board, app.Hold).Run(carried.Image!, "0.4.3");
 
         Assert.True(result.Ok, result.What + " " + result.Board);
-        Assert.Equal("The board runs firmware 0.4.0.", result.What);
-        Assert.Equal("0.4.0", board.Running);
-        Assert.Equal(new BoardAnswer(ProtocolConstants.Version, "0.4.0", ProtocolConstants.Channels), app.Hold.Answer);
+        Assert.Equal("The board runs firmware 0.5.0.", result.What);
+        Assert.Equal("0.5.0", board.Running);
+        Assert.Equal(new BoardAnswer(ProtocolConstants.Version, "0.5.0", ProtocolConstants.Channels), app.Hold.Answer);
         Assert.False(app.Gate.IsShut);
 
         // And with the same firmware on both there is nothing left to offer.

@@ -2,13 +2,18 @@ using System.Diagnostics;
 using Faderunner.Core.Bench;
 using Faderunner.Core.Lights;
 using Faderunner.Core.Loading;
+using Faderunner.Core.Midi;
 using Faderunner.Core.Mixing;
+using Faderunner.Core.Protocol;
 using Faderunner.Core.Settings;
 
 namespace Faderunner.App;
 
 /// <summary>The settings as they are in force, and how their file is doing.</summary>
 internal sealed record SettingsState(AppSettings Settings, string? Problem, string? CommentsKeptIn);
+
+/// <summary>The mode that is on, and all there are.</summary>
+internal sealed record ModesState(string Mode, IReadOnlyList<ModeView> Modes);
 
 /// <summary>
 /// Between the window and everything else. The window reads the latest snapshot of each part
@@ -20,6 +25,7 @@ internal sealed class ControlHub : IDisposable
     private readonly Worker worker;
     private readonly Worker files;
     private readonly MixerEngine engine;
+    private readonly MidiModes midi;
     private readonly HomeAssistantLights home;
     private readonly SettingsFile file;
     private readonly AppLog log;
@@ -27,6 +33,8 @@ internal sealed class ControlHub : IDisposable
     private readonly Func<string?> port;
     private readonly Func<string?> openError;
     private volatile MixerSnapshot mixer;
+    private volatile ModesState modes;
+    private volatile MidiSnapshot midiNow = MidiSnapshot.None;
     private volatile LightsSnapshot lights = LightsSnapshot.None;
     private volatile SettingsState settings;
     private volatile StartupState start = new(false, false, null);
@@ -39,11 +47,12 @@ internal sealed class ControlHub : IDisposable
     /// <param name="port">What the board is connected through, or null.</param>
     /// <param name="openError">Why the board's port could not be opened, or null.</param>
     public ControlHub(
-        AppParts parts, Worker worker, MixerEngine engine, HomeAssistantLights home, IHomeLink way, BoardHold hold,
+        AppParts parts, Worker worker, MixerEngine engine, MidiModes midi, HomeAssistantLights home, IHomeLink way, BoardHold hold,
         Func<string?> port, Func<string?> openError)
     {
         this.worker = worker;
         this.engine = engine;
+        this.midi = midi;
         this.home = home;
         Home = way;
         this.port = port;
@@ -53,10 +62,16 @@ internal sealed class ControlHub : IDisposable
         file = new SettingsFile(parts.ConfigPath, log.Write);
         // Nothing else runs yet, so this once the file and the engine are used from here.
         engine.Configure(file.Load().ToMixer(), DateTimeOffset.UtcNow);
+        midi.Configure(file.Current.Midi);
         way.Configure(file.Current.Home);
         settings = State();
         mixer = engine.Snapshot();
-        engine.Changed += () => stale = true;
+        modes = new ModesState(engine.Mode, engine.Modes);
+        engine.Changed += () =>
+        {
+            stale = true;
+            modes = new ModesState(engine.Mode, engine.Modes); // the tray menu shows it, window or no window
+        };
         home.Changed += () => lightsStale = true;
 
         files = new Worker(log.Write);
@@ -76,6 +91,12 @@ internal sealed class ControlHub : IDisposable
     // ---- What there is to show. Safe to read on any thread. -------------------------
 
     public MixerSnapshot Mixer => mixer;
+
+    /// <summary>The modes. Kept up whether anyone is looking or not.</summary>
+    public ModesState Modes => modes;
+
+    /// <summary>What a music program has said, and what the controls have sent.</summary>
+    public MidiSnapshot Midi => midiNow;
 
     /// <summary>Home Assistant's lights, as they were when someone last looked.</summary>
     public LightsSnapshot Lights => lights;
@@ -132,6 +153,7 @@ internal sealed class ControlHub : IDisposable
             stale = false;
             mixer = engine.Snapshot();
         }
+        midiNow = midi.Snapshot();
         if (lightsStale)
         {
             lightsStale = false;
@@ -187,10 +209,23 @@ internal sealed class ControlHub : IDisposable
         }
     });
 
-    public void SetMode(string id) => worker.Post(() =>
+    public void SetMode(string id) => worker.Post(() => engine.SetMode(id, DateTimeOffset.UtcNow));
+
+    /// <summary>In the DAW mode: the four tracks after these, or the four before, as the master's button does.</summary>
+    public void StepTracks(bool forward) => worker.Post(() =>
     {
-        engine.SetMode(id, DateTimeOffset.UtcNow);
-        mixer = engine.Snapshot(); // the tray menu shows it, window or no window
+        if (engine.Mode != midi.Daw.Mode.Id)
+        {
+            return;
+        }
+        if (forward)
+        {
+            engine.ToggleMute(ProtocolConstants.MasterChannel, DateTimeOffset.UtcNow);
+        }
+        else
+        {
+            engine.HoldButton(ProtocolConstants.MasterChannel, DateTimeOffset.UtcNow);
+        }
     });
 
     public void SetStartup(bool on) => files.Post(() =>
@@ -223,7 +258,12 @@ internal sealed class ControlHub : IDisposable
     {
         settings = State();
         MixerSettings rules = settings.Settings.ToMixer();
-        worker.Post(() => engine.Configure(rules, DateTimeOffset.UtcNow));
+        MidiSettings controls = settings.Settings.Midi;
+        worker.Post(() =>
+        {
+            engine.Configure(rules, DateTimeOffset.UtcNow);
+            midi.Configure(controls);
+        });
         Home.Configure(settings.Settings.Home);
     }
 
@@ -242,13 +282,17 @@ internal static class TrayModeMenu
         menu.DropDownItems.Add(string.Empty);
         menu.DropDownOpening += (_, _) =>
         {
-            MixerSnapshot now = hub.Mixer;
+            ModesState now = hub.Modes;
             menu.DropDownItems.Clear();
             foreach (ModeView mode in now.Modes)
             {
-                menu.DropDownItems.Add(new ToolStripMenuItem(mode.Name, null, (_, _) => hub.SetMode(mode.Id)) { Checked = mode.Id == now.Mode });
+                menu.DropDownItems.Add(new ToolStripMenuItem(mode.Name, null, (_, _) => hub.SetMode(mode.Id))
+                {
+                    Text = mode.Problem is null ? mode.Name : $"{mode.Name}: {mode.Problem}",
+                    Enabled = mode.Problem is null,
+                    Checked = mode.Id == now.Mode,
+                });
             }
-            menu.DropDownItems.Add(new ToolStripMenuItem("MIDI (not available yet)") { Enabled = false });
         };
         return menu;
     }

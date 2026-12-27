@@ -51,6 +51,9 @@ internal sealed class FadersPage : Page
     private readonly string?[] listed = new string?[ProtocolConstants.Channels];
     private readonly ListBox masterLayer;
 
+    private TextBlock onTheBoard = new();
+    private readonly TextBlock otherMode = Parts.Read("", 13, "Alert");
+
     private readonly TextBlock chosenName = Parts.Block(size: 22, colour: "AccentText");
     private readonly TextBlock chosenId = Parts.Read(size: 13, colour: "Soft");
     private readonly ListBox now;
@@ -158,7 +161,10 @@ internal sealed class FadersPage : Page
 
         TextBlock board = Parts.Read("On the board: hold a button until it pulses, press for the next choice, hold again to take it.", 13, "Soft");
         board.Margin = new Thickness(0, 6, 0, 0);
-        whole.Children.Add(board.At(0, 3));
+        whole.Children.Add(Parts.Stack(board, otherMode).At(0, 3));
+        otherMode.Margin = new Thickness(0, 6, 0, 0);
+        otherMode.ShowIf(false);
+        onTheBoard = board;
         return whole;
     }
 
@@ -225,7 +231,7 @@ internal sealed class FadersPage : Page
         for (int i = 0; i < joined.Count; i++)
         {
             FaderView fader = mixer.Faders[joined[i].Fader];
-            wires.Sound(i, (fader.MeterLeft + fader.MeterRight) / 140.0);
+            wires.Sound(i, mixer.Mode == MixerEngine.MixerMode ? (fader.MeterLeft + fader.MeterRight) / 140.0 : 0);
         }
         SettingsState settings = hub.Settings;
         LightsSnapshot lights = hub.Lights;
@@ -301,8 +307,13 @@ internal sealed class FadersPage : Page
 
     private void ShowFaders(MixerSnapshot mixer, AppSettings settings, LightsSnapshot lights)
     {
-        foreach (FaderView fader in mixer.Faders)
+        bool here = mixer.Mode == MixerEngine.MixerMode;
+        otherMode.Set(here ? string.Empty : $"{mixer.Modes.First(m => m.Id == mixer.Mode).Name} mode is on. This is what the faders have in Mixer mode, and changes here show when you go back to it.");
+        otherMode.ShowIf(!here);
+        onTheBoard.ShowIf(here);
+        foreach (FaderView shown in mixer.Faders)
         {
+            FaderView fader = here ? shown : InMixer(shown);
             holds[fader.Channel].Set(fader.Assigned ? fader.Name.ToUpper(CultureInfo.CurrentCulture) : "EMPTY");
             holds[fader.Channel].Opacity = fader.Assigned ? 1 : 0.6;
             if (fader.Channel == ProtocolConstants.MasterChannel)
@@ -322,6 +333,14 @@ internal sealed class FadersPage : Page
             Fill(fader.Channel, lights, setting);
             kinds[fader.Channel].Set(choices[fader.Channel].FindIndex(id => id is not null && FaderMap.Same(id, setting)));
         }
+    }
+
+    /// <summary>What a fader has in the mixer while another mode is on: what its line comes from.</summary>
+    private FaderView InMixer(FaderView fader)
+    {
+        MapWire? wire = joined.FirstOrDefault(w => w.Fader == fader.Channel && w.Kind != WireKind.Waiting);
+        MapSource? source = wire is null ? null : map.Sources().FirstOrDefault(s => Joins(wire, s));
+        return fader with { Assigned = source is not null, Name = source?.Name ?? string.Empty };
     }
 
     /// <summary>The strip along the foot, for what is chosen on the left.</summary>

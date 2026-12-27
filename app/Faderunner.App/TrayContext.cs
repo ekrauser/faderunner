@@ -1,6 +1,7 @@
 using Faderunner.Core.Lights;
 using Faderunner.Core.Link;
 using Faderunner.Core.Loading;
+using Faderunner.Core.Midi;
 using Faderunner.Core.Mixing;
 using Faderunner.Core.Protocol;
 using Faderunner.App.Ui;
@@ -22,6 +23,8 @@ internal sealed class TrayContext : ApplicationContext
     private readonly MockDevice? mock;
     private readonly DeviceLink? board;
     private readonly MixerEngine engine;
+    private readonly MidiModes midi;
+    private readonly IDisposable? program;
     private readonly HomeAssistantLights lights;
     private readonly IHomeLink home;
     private readonly System.Threading.Timer timer;
@@ -59,13 +62,14 @@ internal sealed class TrayContext : ApplicationContext
             hold = new BoardHold(gate, board.Reset, TimeSpan.FromSeconds(5));
         }
         engine = new MixerEngine(backend, link, new SlotAllocator(), log.Write);
+        midi = new MidiModes(engine);
         // Home Assistant's lights are sources like the Windows ones, and live on the worker with the engine.
         IHomeLink? way = null;
         lights = new HomeAssistantLights((topic, payload) => way?.Publish(topic, payload), log.Write);
         lights.Added += engine.AddSource;
         home = way = parts.Home(worker, lights);
         hub = new ControlHub(
-            parts, worker, engine, lights, home, hold, () => mock is not null ? "Test board" : board?.PortName, () => board?.OpenError);
+            parts, worker, engine, midi, lights, home, hold, () => mock is not null ? "Test board" : board?.PortName, () => board?.OpenError);
 
         // What the board answers HELLO with is kept for the App page as it comes: the
         // engine keeps no firmware name for a board whose protocol it does not speak.
@@ -167,6 +171,7 @@ internal sealed class TrayContext : ApplicationContext
                 engine.OnLinkOpened(DateTimeOffset.UtcNow);
             }
         });
+        program = mock is null ? null : parts.Program?.Invoke(worker, mock);
         // After the line above, so that the worker hears of the audio first and of the board second.
         board?.Start();
         media.Start();
@@ -215,6 +220,7 @@ internal sealed class TrayContext : ApplicationContext
     {
         Interlocked.Exchange(ref tickQueued, 0);
         engine.Tick(DateTimeOffset.UtcNow);
+        midi.Tick(DateTimeOffset.UtcNow);
         lights.Tick(DateTimeOffset.UtcNow);
         if (engine.Connected || hub.Watching)
         {
@@ -248,6 +254,10 @@ internal sealed class TrayContext : ApplicationContext
         string text = connected
             ? $"Faderunner: {device}, {programs} program(s){(lit > 0 ? $", {lit} light(s)" : string.Empty)}{(engine.MasterIsMic ? ", master fader on the microphone" : string.Empty)}"
             : "Faderunner: no device";
+        if (connected && engine.Mode != MixerEngine.MixerMode)
+        {
+            text = $"Faderunner: {device}, {engine.Modes.First(m => m.Id == engine.Mode).Name} mode";
+        }
         try
         {
             uiThread.BeginInvoke(() =>
@@ -299,6 +309,7 @@ internal sealed class TrayContext : ApplicationContext
         if (disposing)
         {
             timer.Dispose();
+            program?.Dispose();
             window.CloseForGood();
             hub.Dispose();
             home.Dispose();

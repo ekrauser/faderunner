@@ -4,7 +4,7 @@ namespace Faderunner.Core.Mixing;
 
 /// <summary>
 /// What a fader's source says about itself. Volume is 0.0 to 1.0: for a light, its
-/// brightness. Muted, for a light, is off.
+/// brightness. Muted, for a light, is off, and for a MIDI controller, that its button is on.
 /// </summary>
 public readonly record struct SourceState(string Name, double Volume, bool Muted);
 
@@ -38,6 +38,9 @@ public interface IFaderSource
     /// <summary>How loud it is now, for the level meter. A source with no sound leaves it at zero.</summary>
     StereoPeak Peak => default;
 
+    /// <summary>A second line for the display, or empty.</summary>
+    string Text => string.Empty;
+
     /// <summary>
     /// How long after a hand's last word an older state may still come in. For that long the
     /// fader stays where the hand left it, whatever the source reports, and then goes to what
@@ -51,6 +54,27 @@ public interface IFaderSource
     void SetVolume(double volume);
 
     void SetMuted(bool muted);
+
+    /// <summary>
+    /// A hand went on the fader that has this source, or came off it, and the same for the
+    /// window's hand. Let go is also said when the fader is given to something else.
+    /// </summary>
+    void SetTouched(bool touched)
+    {
+    }
+}
+
+/// <summary>What a mode did with a button that was pressed.</summary>
+public enum PressResult
+{
+    /// <summary>Nothing: it means what it means on any fader.</summary>
+    NotTaken,
+    Taken,
+    /// <summary>
+    /// The faders stand for something else from here. A hand that is on one was put there for
+    /// what it had before, and has to touch it again.
+    /// </summary>
+    NewHands,
 }
 
 /// <summary>
@@ -76,4 +100,16 @@ public sealed class DedicatedMode
     public string Name { get; }
 
     public IReadOnlyList<IFaderSource?> Faders { get; }
+
+    /// <summary>
+    /// It is no use without the board, since what it works is reached through the board: it
+    /// cannot be switched to while there is none, and its faders are empty if the board goes.
+    /// </summary>
+    public bool NeedsBoard { get; init; }
+
+    /// <summary>
+    /// Asked first about every press of a button, the channel and whether it was a long one,
+    /// on an empty fader too.
+    /// </summary>
+    public Func<int, bool, PressResult>? Pressed { get; init; }
 }

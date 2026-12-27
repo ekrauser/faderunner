@@ -255,8 +255,8 @@ public class DeviceLinkTests
         WaitFor(() => rig.Count("opened") == 1, "the port to open");
 
         // A line in two pieces, two lines in one piece, a line ending in CR LF.
-        port.Says("HELLO,3,bring-");
-        port.Says("up 2,5*" + Crc("HELLO,3,bring-up 2,5") + "\n");
+        port.Says("HELLO,4,bring-");
+        port.Says("up 2,5*" + Crc("HELLO,4,bring-up 2,5") + "\n");
         port.Says("PONG*D687\nTOUCH,3,1*" + Crc("TOUCH,3,1") + "\n");
         port.Says("POS,3,417*" + Crc("POS,3,417") + "\r\n");
         // Lines that must be dropped: a wrong checksum, no checksum, an unknown type.
@@ -267,7 +267,7 @@ public class DeviceLinkTests
 
         WaitFor(() => rig.Events.Contains("BTN,0,1"), "the last message");
         Assert.Equal(
-            ["opened", "HELLO,3,bring-up 2,5", "PONG", "TOUCH,3,1", "POS,3,417", "BTN,0,1"],
+            ["opened", "HELLO,4,bring-up 2,5", "PONG", "TOUCH,3,1", "POS,3,417", "BTN,0,1"],
             rig.Events);
     }
 
@@ -487,7 +487,7 @@ public class DeviceLinkTests
 
         WaitFor(Connected, "the handshake on the first port");
         WaitFor(() => first.Lines.Count(line => line.StartsWith("SLOT,", StringComparison.Ordinal)) == 5, "five SLOT lines");
-        Assert.Equal("HELLO,3*" + Crc("HELLO,3"), first.Lines[0]);
+        Assert.Equal("HELLO,4*" + Crc("HELLO,4"), first.Lines[0]);
         Assert.Contains("SLOT,0,1,500,0,1,Speakers*" + Crc("SLOT,0,1,500,0,1,Speakers"), first.Lines);
 
         first.Break();
@@ -496,7 +496,7 @@ public class DeviceLinkTests
         WaitFor(Connected, "the handshake on the second port");
         // Everything is said again: the device keeps nothing across a disconnect.
         WaitFor(() => second.Lines.Count(line => line.StartsWith("SLOT,", StringComparison.Ordinal)) == 5, "five SLOT lines again");
-        Assert.Equal("HELLO,3*" + Crc("HELLO,3"), second.Lines[0]);
+        Assert.Equal("HELLO,4*" + Crc("HELLO,4"), second.Lines[0]);
     }
 
     [Fact]

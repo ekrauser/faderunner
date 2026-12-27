@@ -67,6 +67,7 @@ internal sealed class ControlWindow : Window
             new LightsPage(hub),
             new CalibratePage(hub),
             new HomePage(hub),
+            new MidiPage(hub),
             new AppPage(hub),
         ];
 
@@ -152,6 +153,16 @@ internal sealed class ControlWindow : Window
     }
 
     public void GoTo(int page) => rail.Selected = page;
+
+    /// <summary>For --demo --shots: presses a mode's key, if it can be pressed.</summary>
+    public void ChooseMode(string id)
+    {
+        int at = hub.Mixer.Modes.ToList().FindIndex(m => m.Id == id);
+        if (modes.Children[0] is ListBox keys && keys.Items[at] is ListBoxItem { IsEnabled: true })
+        {
+            keys.SelectedIndex = at;
+        }
+    }
 
     public Page PageAt(int page) => pages[page];
 
@@ -360,7 +371,7 @@ internal sealed class ControlWindow : Window
     private void ShowModes()
     {
         MixerSnapshot mixer = hub.Mixer;
-        if (modesShown is not null && modesShown.Mode == mixer.Mode && modesShown.Modes.Count == mixer.Modes.Count)
+        if (modesShown is not null && modesShown.Mode == mixer.Mode && modesShown.Modes.SequenceEqual(mixer.Modes))
         {
             return;
         }
@@ -368,13 +379,19 @@ internal sealed class ControlWindow : Window
         modes.Children.Clear();
         ListBox pick = Parts.Segments("Mode", mixer.Modes.Select(m => m.Name), i => hub.SetMode(mixer.Modes[i].Id));
         pick.SetResourceReference(StyleProperty, "Caps");
-        foreach (ListBoxItem mode in pick.Items)
+        for (int i = 0; i < mixer.Modes.Count; i++)
         {
-            mode.Content = ((string)mode.Content).ToUpper(CultureInfo.CurrentCulture); // a screen reader keeps the name as it is
+            var key = (ListBoxItem)pick.Items[i];
+            key.Content = mixer.Modes[i].Name.ToUpper(CultureInfo.CurrentCulture); // a screen reader keeps the name as it is
+            if (mixer.Modes[i].Problem is string problem)
+            {
+                // It cannot be switched to, and says why. The MIDI page says it too, without a pointer over anything.
+                key.IsEnabled = false;
+                key.ToolTip = Parts.Text(problem, wrap: true);
+                key.Named(mixer.Modes[i].Name + ", not available: " + problem);
+                ToolTipService.SetShowOnDisabled(key, true);
+            }
         }
-        var midi = new ListBoxItem { Content = "MIDI", IsEnabled = false, ToolTip = Parts.Text("MIDI is not available yet.") }.Named("MIDI, not available yet");
-        ToolTipService.SetShowOnDisabled(midi, true);
-        pick.Items.Add(midi);
         pick.Set(mixer.Modes.ToList().FindIndex(m => m.Id == mixer.Mode));
         modes.Children.Add(pick);
     }

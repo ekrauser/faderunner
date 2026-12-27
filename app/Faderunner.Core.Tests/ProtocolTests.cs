@@ -61,7 +61,7 @@ public class ProtocolTests
 
     /// <summary>
     /// Lines whole, CRC included. The firmware's tests (firmware/test/host/test_main.c) hold
-    /// the same seven lines, so the two encoders agree byte for byte.
+    /// the same ten lines, so the two encoders agree byte for byte.
     /// </summary>
     [Fact]
     public void The_lines_are_the_ones_the_firmware_writes()
@@ -72,9 +72,12 @@ public class ProtocolTests
         Assert.Equal("LED,2,4,40*5486\n", Line(new Led(2, LedMode.BlinkFast, 40)));
         Assert.Equal("METER,0,11,22,33,44,55,66,77,88,99*A81C\n", Line(new Meter(0, 11, 22, 33, 44, 55, 66, 77, 88, 99)));
         Assert.Equal("TEXT,4,Artist, Title*0181\n", Line(new SecondLine(4, "Artist, Title")));
-        Assert.Equal("HELLO,3*5954\n", Line(new Hello(ProtocolConstants.Version)));
+        Assert.Equal("HELLO,4*29B3\n", Line(new Hello(ProtocolConstants.Version)));
         Assert.Equal("SLOT,0,1,800,0,1,Speakers*FB02\n", Line(new Slot(0, true, 800, false, "Speakers", SlotKind.Output)));
         Assert.Equal("SLOT,4,1,502,1,3,Couch lamp*ED88\n", Line(new Slot(4, true, 502, true, "Couch lamp", SlotKind.Light)));
+        Assert.Equal("SLOT,1,1,580,0,4,Drums*335C\n", Line(new Slot(1, true, 580, false, "Drums", SlotKind.Track)));
+        Assert.Equal("SLOT,0,1,1000,1,5,Drive*66DC\n", Line(new Slot(0, true, 1000, true, "Drive", SlotKind.Controller)));
+        Assert.Equal("MIDI,E04055*26E8\n", Line(new MidiBytes(0xE0, 0x40, 0x55)));
     }
 
     [Fact]
@@ -86,7 +89,45 @@ public class ProtocolTests
         Assert.Equal("SLOT,2,1,300,0,1,It", Body(SlotKind.Output));
         Assert.Equal("SLOT,2,1,300,0,2,It", Body(SlotKind.Microphone));
         Assert.Equal("SLOT,2,1,300,0,3,It", Body(SlotKind.Light));
-        Assert.Throws<ArgumentOutOfRangeException>(() => Codec.Encode(new Slot(2, true, 300, false, "It", (SlotKind)4)));
+        Assert.Equal("SLOT,2,1,300,0,4,It", Body(SlotKind.Track));
+        Assert.Equal("SLOT,2,1,300,0,5,It", Body(SlotKind.Controller));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Codec.Encode(new Slot(2, true, 300, false, "It", (SlotKind)6)));
+    }
+
+    [Fact]
+    public void Midi_of_every_length_and_every_byte_comes_back_as_it_was()
+    {
+        for (int length = 1; length <= ProtocolConstants.MaxMidiBytes; length++)
+        {
+            byte[] bytes = Enumerable.Range(0, length).Select(i => (byte)(i * 37 + length * 11)).ToArray();
+            byte[] line = Codec.Encode(new MidiBytes(bytes));
+            Assert.True(line.Length <= 96);
+            Assert.Equal(new MidiBytes(bytes), Decode(line));
+        }
+        for (int b = 0; b < 256; b++)
+        {
+            Assert.Equal(new MidiBytes((byte)b), Decode(Codec.Encode(new MidiBytes((byte)b))));
+        }
+        Assert.Throws<ArgumentException>(() => new MidiBytes());
+        Assert.Throws<ArgumentException>(() => new MidiBytes(new byte[43]));
+    }
+
+    private static byte[] Sealed(string body) =>
+        Encoding.ASCII.GetBytes(body + "*" + Crc16.Compute(Encoding.ASCII.GetBytes(body)).ToString("X4"));
+
+    [Theory]
+    [InlineData("MIDI")]
+    [InlineData("MIDI,")]
+    [InlineData("MIDI,9")]
+    [InlineData("MIDI,90 0")]
+    [InlineData("MIDI,90,10")]
+    [InlineData("MIDI,G0")]
+    public void A_midi_line_that_is_not_whole_bytes_is_refused(string body)
+    {
+        Assert.False(Codec.TryDecode(Sealed(body), out _));
+        Assert.False(Codec.TryDecode(Sealed("MIDI," + new string('0', 86)), out _));
+        Assert.True(Codec.TryDecode(Sealed("MIDI,e04a55"), out Message? lower));   // either case comes in
+        Assert.Equal(new MidiBytes(0xE0, 0x4A, 0x55), lower);
     }
 
     [Fact]
@@ -194,7 +235,7 @@ public class ProtocolTests
     [InlineData("BTN,1,2")]
     [InlineData("SLOT,1,1,500,0,Firefox")]      // version 2 had no kind
     [InlineData("SLOT,1,1,500,0,Halo, Reach")]
-    [InlineData("SLOT,1,1,500,0,4,Firefox")]    // no such kind
+    [InlineData("SLOT,1,1,500,0,6,Firefox")]    // no such kind
     [InlineData("SLOT,1,1,500,0,,Firefox")]
     [InlineData("SLOT,1,1,500,0,0")]            // SLOT needs its name field, even if empty
     [InlineData("LED,1,6,50")]   // no such mode

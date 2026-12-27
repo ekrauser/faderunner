@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Faderunner.Core.Midi;
 using Faderunner.Core.Mixing;
 using Faderunner.Core.Protocol;
 
@@ -36,6 +37,7 @@ public sealed class SettingsFile(string path, Action<string>? log = null)
     ];
 
     private const string HomeKey = "homeAssistant";
+    private const string MidiKey = "midi";
 
     private readonly Action<string> log = log ?? (_ => { });
 
@@ -205,6 +207,8 @@ public sealed class SettingsFile(string path, Action<string>? log = null)
                     port is >= 1 and <= 65535 ? port : throw new FormatException("port"),
                     its["login"]?.GetValue<string>().Trim() ?? string.Empty);
             }
+            at = MidiKey;
+            MidiSettings midi = root[at] is JsonNode said ? Midi(said.AsObject()) : new MidiSettings();
 
             settings = new AppSettings
             {
@@ -216,6 +220,7 @@ public sealed class SettingsFile(string path, Action<string>? log = null)
                 Meters = meters,
                 NowPlaying = nowPlaying,
                 Home = home,
+                Midi = midi,
             };
             Problem = null;
             return true;
@@ -229,6 +234,28 @@ public sealed class SettingsFile(string path, Action<string>? log = null)
 
     private static IEnumerable<KeyValuePair<string, JsonNode?>> Object(JsonObject root, string key) =>
         root[key] is JsonNode node ? node.AsObject() : [];
+
+    private static MidiSettings Midi(JsonObject its)
+    {
+        static int Number(JsonNode? node, int usual, int least, int most) =>
+            node is null ? usual : node.GetValue<int>() is int number && number >= least && number <= most ? number : throw new FormatException("number");
+
+        var midi = new MidiSettings();
+        midi = midi with { Channel = Number(its["channel"], midi.Channel, 1, 16) };
+        foreach (var (key, value) in Object(its, "controls"))
+        {
+            if (int.TryParse(key, NumberStyles.None, CultureInfo.InvariantCulture, out int which) && which >= 1 && which <= midi.Controls.Count)
+            {
+                MidiControl usual = midi.Controls[which - 1];
+                JsonObject one = value!.AsObject();
+                midi = midi.With(which - 1, new MidiControl(
+                    one["name"]?.GetValue<string>() ?? usual.Name,
+                    Number(one["lever"], usual.Lever, 0, MidiControl.MaxNumber),
+                    Number(one["button"], usual.Button, 0, MidiControl.MaxNumber)));
+            }
+        }
+        return midi;
+    }
 
     private static LedMode Led(JsonNode? node, LedMode usual)
     {
@@ -304,6 +331,35 @@ public sealed class SettingsFile(string path, Action<string>? log = null)
                 root[HomeKey] = its;
             }
         }
+        if (!before.Midi.Equals(after.Midi))
+        {
+            JsonObject its = Inside(root, MidiKey);
+            if (before.Midi.Channel != after.Midi.Channel)
+            {
+                its["channel"] = after.Midi.Channel;
+            }
+            for (int i = 0; i < after.Midi.Controls.Count; i++)
+            {
+                MidiControl control = after.Midi.Controls[i];
+                if (control != before.Midi.Controls[i])
+                {
+                    JsonObject one = Inside(Inside(its, "controls"), (i + 1).ToString(CultureInfo.InvariantCulture));
+                    one["name"] = control.Name;
+                    one["lever"] = control.Lever;
+                    one["button"] = control.Button;
+                }
+            }
+        }
+    }
+
+    /// <summary>The object under a key, put there if there is none.</summary>
+    private static JsonObject Inside(JsonObject root, string key)
+    {
+        if (root[key] is not JsonObject its)
+        {
+            root[key] = its = new JsonObject();
+        }
+        return its;
     }
 
     private static string Word(LedMode mode) => LedWords.First(pair => pair.Mode == mode).Word;

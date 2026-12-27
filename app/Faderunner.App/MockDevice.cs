@@ -63,6 +63,9 @@ internal sealed class MockDevice : IDeviceLink
     /// <summary>The board has left USB, as it does for its loader: nothing is answered until it is back.</summary>
     public event Action? Gone;
 
+    /// <summary>MIDI from the app, for the program that has the port open. Raised on the thread that sent it.</summary>
+    public event Action<byte[]>? ToProgram;
+
     /// <summary>The board is on USB again, and waits for HELLO.</summary>
     public event Action? Back;
 
@@ -129,6 +132,33 @@ internal sealed class MockDevice : IDeviceLink
         }
     }
 
+    /// <summary>Its firmware has a MIDI port, as every firmware since protocol 4.</summary>
+    public bool HasMidi
+    {
+        get
+        {
+            lock (gate)
+            {
+                return protocol >= 4;
+            }
+        }
+    }
+
+    /// <summary>
+    /// A program sends to the MIDI port. The firmware passes it on as it comes, cut wherever a
+    /// line is full, and throws it away while no app is linked.
+    /// </summary>
+    public void FromProgram(byte[] bytes)
+    {
+        foreach (byte[] part in bytes.Chunk(ProtocolConstants.MaxMidiBytes))
+        {
+            if (Linked && HasMidi)
+            {
+                Emit(new MidiBytes(part));
+            }
+        }
+    }
+
     public Strip[] Snapshot()
     {
         lock (gate)
@@ -183,8 +213,8 @@ internal sealed class MockDevice : IDeviceLink
             var bars = new Bar[ProtocolConstants.MeterBars];
             for (int i = 0; i < bars.Length; i++)
             {
-                // A light makes no sound: it has no meter, whatever is sent for it.
-                double target = stale || !strips[i / 2].Assigned || strips[i / 2].Kind == SlotKind.Light ? 0 : meterTarget[i];
+                // A light and a controller make no sound: they have no meter, whatever is sent for them.
+                double target = stale || !strips[i / 2].Assigned || strips[i / 2].Kind is SlotKind.Light or SlotKind.Controller ? 0 : meterTarget[i];
                 meterShown[i] = Math.Max(target, Math.Max(0, meterShown[i] - fall));
                 if (meterShown[i] >= meterPeak[i])
                 {
@@ -220,6 +250,7 @@ internal sealed class MockDevice : IDeviceLink
         }
 
         Message? reply = null;
+        byte[]? midi = null;
         bool changed = true;
         lock (gate)
         {
@@ -266,6 +297,10 @@ internal sealed class MockDevice : IDeviceLink
                     meterAt = clock.ElapsedMilliseconds;
                     changed = false;
                     break;
+                case MidiBytes m when linked:
+                    midi = m.Bytes.ToArray();
+                    changed = false;
+                    break;
                 case Ping:
                     reply = new Pong();
                     changed = false;
@@ -278,6 +313,10 @@ internal sealed class MockDevice : IDeviceLink
         if (reply is not null)
         {
             Emit(reply);
+        }
+        if (midi is not null)
+        {
+            ToProgram?.Invoke(midi);
         }
         if (changed)
         {

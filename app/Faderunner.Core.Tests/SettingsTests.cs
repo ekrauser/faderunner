@@ -1,4 +1,5 @@
 using System.Text.Json.Nodes;
+using Faderunner.Core.Midi;
 using Faderunner.Core.Mixing;
 using Faderunner.Core.Protocol;
 using Faderunner.Core.Settings;
@@ -198,5 +199,34 @@ public sealed class SettingsTests : IDisposable
         int[] seen = Enumerable.Range(0, 400).Select(i => (int)LedLook.BrightnessAt(mode, 80, false, i * 10)).ToArray();
         Assert.True(seen.Min() < 20);
         Assert.InRange(seen.Max(), 75, 80);
+    }
+
+    [Fact]
+    public void The_controls_of_the_midi_mode_are_kept_and_only_what_was_changed_is_written()
+    {
+        SettingsFile file = Holding("""{ "midi": { "later": 1, "controls": { "2": { "name": "Tone" } } } }""");
+        MidiSettings read = file.Load().Midi;
+        Assert.Equal(16, read.Channel);
+        Assert.Equal(new MidiControl("Tone", 21, 26), read.Controls[1]);
+        Assert.Equal(new MidiControl("Control 5", 24, 29), read.Controls[4]);
+
+        Assert.True(file.Update(s => s with { Midi = s.Midi.With(0, new MidiControl("Drive", 70, 80)) }));
+        JsonNode midi = JsonNode.Parse(File.ReadAllText(FilePath))!["midi"]!;
+        Assert.Equal(1, (int)midi["later"]!);
+        Assert.Null(midi["channel"]);
+        Assert.Null(midi["controls"]!["2"]!["lever"]);
+        Assert.Equal(70, (int)midi["controls"]!["1"]!["lever"]!);
+        Assert.Equal(file.Current.Midi, new SettingsFile(FilePath).Load().Midi);
+    }
+
+    [Theory]
+    [InlineData("{ \"midi\": { \"channel\": 17 } }")]
+    [InlineData("{ \"midi\": { \"controls\": { \"1\": { \"lever\": 120 } } } }")]
+    [InlineData("{ \"midi\": { \"controls\": [] } }")]
+    public void Midi_numbers_that_cannot_be_are_said_and_the_file_is_left(string text)
+    {
+        SettingsFile file = Holding(text);
+        file.Load();
+        Assert.Contains("midi", file.Problem);
     }
 }
