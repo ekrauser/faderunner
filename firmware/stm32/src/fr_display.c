@@ -42,6 +42,7 @@
 #define LINE_PAGES 0x1Cu
 #define LINE_LEVEL_PAGES 0x60u
 #define BAND_PAGES 0x78u
+#define READING_PAGES 0x7Cu /* a track's value, wherever its screen has it */
 #define TRACK_PAGES 0xC0u
 #define ALL_PAGES 0xFFu
 
@@ -578,17 +579,25 @@ static const uint8_t *kind_symbol(fr_kind_t kind)
 }
 
 /* The same while it is muted. A light is not muted but off: its bulb is not
- * crossed out, it is not lit. */
+ * crossed out, it is not lit. A controller has none: its button is on, and a
+ * word says so. */
 static const uint8_t *muted_symbol(fr_kind_t kind)
 {
-    return kind == FR_KIND_MICROPHONE ? fr_symbol_microphone_off
-           : kind == FR_KIND_LIGHT    ? fr_symbol_bulb_off
-                                      : fr_symbol_speaker_off;
+    return kind == FR_KIND_MICROPHONE   ? fr_symbol_microphone_off
+           : kind == FR_KIND_LIGHT      ? fr_symbol_bulb_off
+           : kind == FR_KIND_CONTROLLER ? NULL
+                                        : fr_symbol_speaker_off;
 }
 
 static const char *muted_word(fr_kind_t kind)
 {
-    return kind == FR_KIND_LIGHT ? "Off" : "Muted";
+    return kind == FR_KIND_LIGHT ? "Off" : kind == FR_KIND_CONTROLLER ? "On" : "Muted";
+}
+
+/* The columns the symbol takes in front of that word. */
+static unsigned muted_symbol_room(fr_kind_t kind)
+{
+    return muted_symbol(kind) != NULL ? FR_SYMBOL + WORD_GAP : 0;
 }
 
 /* ---- the screens ---- */
@@ -612,13 +621,20 @@ static unsigned label_room(const fr_display_view_t *v)
     return kind_symbol(v->kind) != NULL ? CONTENT - SYMBOL_ROOM : CONTENT;
 }
 
+/* True if a label has a small line under the name. A track's second line is
+ * its value, and takes the place of the level instead. */
+static bool line_under_name(const fr_display_view_t *v, const words_t *w)
+{
+    return !is_empty(w->line) && (w->alert || v->kind != FR_KIND_TRACK);
+}
+
 /* True if a label's name is on one line with nothing under it, which leaves
- * the room for the huge figures. */
+ * the room for the huge figures. A track has no figures. */
 static bool level_is_big(const fr_display_view_t *v)
 {
     words_t w = words_of(v);
 
-    return is_empty(w.line) && width_of(&fr_small, w.name) <= label_room(v);
+    return v->kind != FR_KIND_TRACK && is_empty(w.line) && width_of(&fr_small, w.name) <= label_room(v);
 }
 
 static screen_t screen_of(const fr_display_view_t *v)
@@ -645,7 +661,7 @@ static screen_t screen_of(const fr_display_view_t *v)
         return SCREEN_REST;
     }
     /* Under a hand the level is large. Where it is already, nothing moves. */
-    if (v->focus && (v->muted || !level_is_big(v))) {
+    if (v->focus && (v->muted || (v->kind != FR_KIND_TRACK && !level_is_big(v)))) {
         return SCREEN_FOCUS;
     }
     return v->muted ? SCREEN_MUTED : SCREEN_LABEL;
@@ -750,12 +766,19 @@ static unsigned line_width(const words_t *w)
     return smaller(width_of(&fr_small, w->line) + (w->alert ? 12 : 0), FR_DISPLAY_WIDTH);
 }
 
+/* What a track's fader is at, in the program's own words. The board's level
+ * is not on the program's scale, so no percentage is given for it. */
+static void put_reading(const canvas_t *c, const fr_display_view_t *v, unsigned x, int top, unsigned room)
+{
+    put_text(c, &fr_large, whole(v->text), x, top, room, false);
+}
+
 static void draw_label(const canvas_t *c, const fr_display_view_t *v)
 {
     words_t w = words_of(v);
     const uint8_t *symbol = kind_symbol(v->kind);
     unsigned room = label_room(v);
-    bool line = !is_empty(w.line);
+    bool line = line_under_name(v, &w);
 
     if (line) {
         if (w.alert) {
@@ -763,6 +786,10 @@ static void draw_label(const canvas_t *c, const fr_display_view_t *v)
         } else {
             put_scrolling(c, w.line, w.cut, 0, LINE_TOP, CONTENT, v->step);
         }
+    }
+    if (v->kind == FR_KIND_TRACK) {
+        put_reading(c, v, 0, line ? LINE_LEVEL_TOP : LEVEL_TOP, CONTENT);
+    } else if (line) {
         put_level(c, &fr_large, ascii_glyph('0'), &fr_large, v->level, 0, LINE_LEVEL_TOP);
     } else if (level_is_big(v)) {
         put_level(c, &fr_huge, 0, &fr_large, v->level, 0, BIG_LEVEL_TOP);
@@ -789,8 +816,13 @@ static void draw_muted(const canvas_t *c, const fr_display_view_t *v)
         put_name(c, &name, 0, NAME_TOP, FR_DISPLAY_WIDTH);
     }
     put_box(c, 0, BAND_TOP, FR_DISPLAY_WIDTH, BAND_ROWS);
-    put_symbol(c, muted_symbol(v->kind), 5, BAND_TOP + 1);
-    put_word(c, &fr_large, muted_word(v->kind), 5 + FR_SYMBOL + WORD_GAP, BAND_TOP + 4);
+    if (muted_symbol(v->kind) != NULL) {
+        put_symbol(c, muted_symbol(v->kind), 5, BAND_TOP + 1);
+    }
+    put_word(c, &fr_large, muted_word(v->kind), 5 + muted_symbol_room(v->kind), BAND_TOP + 4);
+    if (v->kind == FR_KIND_TRACK) {
+        return;
+    }
     /* The level ends at the band's right end. */
     unsigned figure = fr_small.glyph[ascii_glyph('0')].advance;
     unsigned width = figure * (percent >= 100 ? 3u : percent >= 10 ? 2u : 1u) + 1 + fr_small.glyph[ascii_glyph('%')].columns;
@@ -803,9 +835,15 @@ static void draw_focus(const canvas_t *c, const fr_display_view_t *v)
     const uint8_t *symbol = v->muted ? muted_symbol(v->kind) : kind_symbol(v->kind);
 
     put_text(c, &fr_small, w.name, 0, NAME_TOP, CONTENT, false);
-    put_level(c, &fr_huge, 0, &fr_large, v->level, 0, FOCUS_TOP);
+    if (v->kind == FR_KIND_TRACK) {
+        put_reading(c, v, 0, FOCUS_TOP + 8, SYMBOL_LEFT - 4);
+    } else {
+        put_level(c, &fr_huge, 0, &fr_large, v->level, 0, FOCUS_TOP);
+    }
     if (symbol != NULL) {
         put_symbol(c, symbol, SYMBOL_LEFT, FOCUS_TOP);
+    } else if (v->muted) {
+        put_word(c, &fr_small, muted_word(v->kind), SYMBOL_LEFT, FOCUS_TOP);
     }
     put_fader(c, v->level);
 }
@@ -815,11 +853,16 @@ static void draw_rest(const canvas_t *c, const fr_display_view_t *v)
     words_t w = words_of(v);
     name_t name = lay_out_name(w.name, FR_DISPLAY_WIDTH, !w.alert);
     unsigned level = 4 * fr_large.glyph[ascii_glyph('0')].advance;
-    unsigned muted = FR_SYMBOL + WORD_GAP + width_of(&fr_large, whole(muted_word(v->kind)));
-    unsigned columns = name.width, second = v->muted ? muted : level, rows;
+    unsigned word = width_of(&fr_large, whole(muted_word(v->kind)));
+    unsigned columns = name.width, second = v->muted ? muted_symbol_room(v->kind) + word : level, rows;
     unsigned x;
     int top;
 
+    if (v->kind == FR_KIND_CONTROLLER && v->muted) {
+        second = word + WORD_GAP + level; /* it is on, and its level still counts */
+    } else if (v->kind == FR_KIND_TRACK && !v->muted) {
+        second = smaller(width_of(&fr_large, whole(v->text)), FR_DISPLAY_WIDTH);
+    }
     rows = name.height + 3 + (v->muted ? FR_SYMBOL : fr_large.cap);
     columns = second > columns ? second : columns;
     if (w.alert) {
@@ -830,9 +873,16 @@ static void draw_rest(const canvas_t *c, const fr_display_view_t *v)
     put_name(c, &name, x, top, name.width);
     top += (int)name.height + 3;
     if (v->muted) {
-        put_symbol(c, muted_symbol(v->kind), x, top);
-        put_word(c, &fr_large, muted_word(v->kind), x + FR_SYMBOL + WORD_GAP, top + 4);
+        if (muted_symbol(v->kind) != NULL) {
+            put_symbol(c, muted_symbol(v->kind), x, top);
+        } else {
+            put_level(c, &fr_large, ascii_glyph('0'), &fr_large, v->level, x + word + WORD_GAP, top + 4);
+        }
+        put_word(c, &fr_large, muted_word(v->kind), x + muted_symbol_room(v->kind), top + 4);
         top += FR_SYMBOL;
+    } else if (v->kind == FR_KIND_TRACK) {
+        put_reading(c, v, x, top, FR_DISPLAY_WIDTH - x);
+        top += fr_large.cap;
     } else {
         put_level(c, &fr_large, ascii_glyph('0'), &fr_large, v->level, x, top);
         top += fr_large.cap;
@@ -850,12 +900,17 @@ typedef struct {
     int top, line_top, symbol_top;
 } beside_t;
 
+static bool crossed_out(const fr_display_view_t *v)
+{
+    return v->muted && muted_symbol(v->kind) != NULL;
+}
+
 static beside_t lay_out_beside(const fr_display_view_t *v)
 {
-    beside_t b = {.w = words_of(v), .left = v->muted ? FR_SYMBOL + 2 : 0};
+    beside_t b = {.w = words_of(v), .left = crossed_out(v) ? FR_SYMBOL + 2 : 0};
     bool line = !is_empty(b.w.line);
     unsigned words = line ? 2 * SMALL_HEIGHT : SMALL_HEIGHT;
-    unsigned rows = v->muted && words < FR_SYMBOL ? FR_SYMBOL : words;
+    unsigned rows = crossed_out(v) && words < FR_SYMBOL ? FR_SYMBOL : words;
     unsigned width = width_of(&fr_small, b.w.name), under = line_width(&b.w);
 
     b.room = FR_DISPLAY_WIDTH - b.left;
@@ -864,7 +919,7 @@ static beside_t lay_out_beside(const fr_display_view_t *v)
     b.room = width;
     b.top += 32 - tall_meter_top(v);
     b.symbol_top = b.top + (int)((rows - FR_SYMBOL) >> 1);
-    if (!line && v->muted) {
+    if (!line && crossed_out(v)) {
         b.top += 6;
     }
     b.line_top = b.top + SMALL_HEIGHT;
@@ -876,7 +931,7 @@ static void draw_beside(const canvas_t *c, const fr_display_view_t *v)
     beside_t b = lay_out_beside(v);
     unsigned x = b.x + b.left;
 
-    if (b.w.alert && v->muted) {
+    if (b.w.alert && crossed_out(v)) {
         /* No room for the exclamation mark as well as the symbol. */
         put_text(c, &fr_small, b.w.line, x, b.line_top, b.room, false);
     } else if (b.w.alert) {
@@ -885,7 +940,7 @@ static void draw_beside(const canvas_t *c, const fr_display_view_t *v)
         put_scrolling(c, b.w.line, b.w.cut, x, b.line_top, b.room, v->step);
     }
     put_text(c, &fr_small, b.w.name, x, b.top, b.room, false);
-    if (v->muted) {
+    if (crossed_out(v)) {
         put_symbol(c, muted_symbol(v->kind), b.x, b.symbol_top);
     }
 }
@@ -1184,7 +1239,7 @@ void fr_display_render_page(const fr_display_view_t *v, uint8_t page, uint8_t ou
     if (screen >= SCREEN_LABEL && screen <= SCREEN_MUTED && page == METER_PAGE) {
         /* Nothing else is on its page. A light makes no sound: an empty meter
          * under it would say that it could. */
-        if (v->kind != FR_KIND_LIGHT) {
+        if (fr_kind_has_meter(v->kind)) {
             draw_meter(v, out);
         }
         wipe(v, out);
@@ -1280,18 +1335,19 @@ uint8_t fr_display_changed_pages(const fr_display_view_t *before, const fr_displ
     bool kind = before->kind != now->kind;
     bool name = kind || !same_string(before->name, now->name);
     bool text = alert || !same_string(before->text, now->text);
+    bool reading = text && (before->kind == FR_KIND_TRACK || now->kind == FR_KIND_TRACK);
     bool level = fr_display_percent(before->level) != fr_display_percent(now->level);
     bool muted = before->muted != now->muted;
     uint8_t changed = 0;
 
     if (screen == SCREEN_REST) {
-        return drift || name || alert || level || muted ? ALL_PAGES : 0;
+        return drift || name || alert || level || muted || reading ? ALL_PAGES : 0;
     }
     if (screen == SCREEN_METER && (drift || name || text || muted)) {
         return ALL_PAGES;
     }
     if (kind && screen != SCREEN_METER) {
-        changed |= (uint8_t)(1u << METER_PAGE); /* a light has no meter there, and the others have */
+        changed |= (uint8_t)(1u << METER_PAGE); /* some have a meter there and some have not */
     }
     for (unsigned side = 0; side < 2; side++) {
         if (fr_display_bar_length(before->meter[side]) != fr_display_bar_length(now->meter[side]) ||
@@ -1307,16 +1363,16 @@ uint8_t fr_display_changed_pages(const fr_display_view_t *before, const fr_displ
         }
     } else if (screen == SCREEN_FOCUS) {
         changed |= name ? FOCUS_NAME_PAGES : 0;
-        changed |= level || muted || kind ? FOCUS_LEVEL_PAGES : 0;
+        changed |= level || muted || kind || reading ? FOCUS_LEVEL_PAGES : 0;
         changed |= fader_pages(before->level, now->level);
     } else if (screen == SCREEN_MUTED) {
         changed |= name ? NAME_PAGES : 0;
         changed |= level || kind ? BAND_PAGES : 0; /* the symbol and the word are the kind's */
     } else if (screen == SCREEN_LABEL) {
         words_t was = words_of(before), is = words_of(now);
-        bool line = !is_empty(is.line), big = level_is_big(now);
+        bool line = line_under_name(now, &is), big = level_is_big(now);
         uint8_t level_pages = line ? LINE_LEVEL_PAGES : big ? BIG_LEVEL_PAGES : LEVEL_PAGES;
-        if (line != !is_empty(was.line) || big != level_is_big(before)) {
+        if (line != line_under_name(before, &was) || big != level_is_big(before)) {
             changed |= NAME_AND_LINE_PAGES | BIG_LEVEL_PAGES;
         } else if (name || text) {
             changed |= line ? NAME_AND_LINE_PAGES : NAME_PAGES;
@@ -1324,6 +1380,7 @@ uint8_t fr_display_changed_pages(const fr_display_view_t *before, const fr_displ
             changed |= LINE_PAGES;
         }
         changed |= level ? level_pages : 0;
+        changed |= reading || kind ? READING_PAGES : 0;
         changed |= fader_pages(before->level, now->level);
     }
     return changed;

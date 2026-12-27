@@ -108,7 +108,7 @@ static void test_protocol(void)
     m = pc(FR_MSG_SLOT, 4, 0);
     CHECK(round_trip(&m, &out) && out.type == FR_MSG_SLOT && !out.flag && out.text[0] == '\0');
 
-    /* What a channel holds: every kind comes back, and there is no fifth. */
+    /* What a channel holds: every kind comes back, and there is no seventh. */
     for (unsigned kind = 0; kind <= FR_KIND_MAX; kind++) {
         m = pc(FR_MSG_SLOT, 2, 300);
         m.flag = true;
@@ -192,7 +192,7 @@ static void test_protocol(void)
     strcpy(m.text, "Artist, Title");
     CHECK(fr_encode(&m, line, sizeof line) > 0 && strcmp(line, "TEXT,4,Artist, Title*0181\n") == 0);
     m = pc(FR_MSG_HELLO, 0, 0);
-    CHECK(fr_encode(&m, line, sizeof line) > 0 && strcmp(line, "HELLO,3*5954\n") == 0);
+    CHECK(fr_encode(&m, line, sizeof line) > 0 && strcmp(line, "HELLO,4*29B3\n") == 0);
     m = pc(FR_MSG_SLOT, 0, 800);
     m.flag = true;
     m.kind = FR_KIND_OUTPUT;
@@ -203,6 +203,37 @@ static void test_protocol(void)
     m.kind = FR_KIND_LIGHT;
     strcpy(m.text, "Couch lamp");
     CHECK(fr_encode(&m, line, sizeof line) > 0 && strcmp(line, "SLOT,4,1,502,1,3,Couch lamp*ED88\n") == 0);
+
+    m = pc(FR_MSG_SLOT, 1, 580);
+    m.flag = true;
+    m.kind = FR_KIND_TRACK;
+    strcpy(m.text, "Drums");
+    CHECK(fr_encode(&m, line, sizeof line) > 0 && strcmp(line, "SLOT,1,1,580,0,4,Drums*335C\n") == 0);
+    m = pc(FR_MSG_SLOT, 0, 1000);
+    m.flag = m.muted = true;
+    m.kind = FR_KIND_CONTROLLER;
+    strcpy(m.text, "Drive");
+    CHECK(fr_encode(&m, line, sizeof line) > 0 && strcmp(line, "SLOT,0,1,1000,1,5,Drive*66DC\n") == 0);
+
+    /* MIDI, both ways: the manual's own example of a fader at a position, and
+     * the most that a line takes, of every value a byte can have. */
+    m = pc(FR_MSG_MIDI, 0, 0);
+    m.midi_len = 3;
+    memcpy(m.midi, "\xE0\x40\x55", 3);
+    CHECK(fr_encode(&m, line, sizeof line) > 0 && strcmp(line, "MIDI,E04055*26E8\n") == 0);
+    for (int first = 0; first < 256; first += FR_MAX_MIDI) {
+        m.midi_len = FR_MAX_MIDI;
+        for (int i = 0; i < FR_MAX_MIDI; i++) {
+            m.midi[i] = (uint8_t)(first + i);
+        }
+        CHECK(fr_encode(&m, line, sizeof line) == FR_MAX_LINE - 1);
+        CHECK(round_trip(&m, &out) && out.type == FR_MSG_MIDI && out.midi_len == FR_MAX_MIDI
+              && memcmp(out.midi, m.midi, FR_MAX_MIDI) == 0);
+    }
+    m.midi_len = 0;
+    CHECK(fr_encode(&m, line, sizeof line) == 0);
+    m.midi_len = FR_MAX_MIDI + 1;
+    CHECK(fr_encode(&m, line, sizeof line) == 0);
 
     /* A name loses '*' and control characters. */
     m = pc(FR_MSG_SLOT, 1, 500);
@@ -249,7 +280,7 @@ static void test_protocol(void)
     CHECK(!decode_body("BTN,1,2", &out));
     CHECK(!decode_body("SLOT,1,1,500,0,Firefox", &out)); /* version 2's form: no kind */
     CHECK(!decode_body("SLOT,1,1,500,0,Halo, Reach", &out));
-    CHECK(!decode_body("SLOT,1,1,500,0,4,Firefox", &out)); /* no such kind */
+    CHECK(!decode_body("SLOT,1,1,500,0,6,Firefox", &out)); /* no such kind */
     CHECK(!decode_body("SLOT,1,1,500,0,,Firefox", &out));
     CHECK(!decode_body("SLOT,1,1,500,0,0", &out)); /* the name's field has to be there, even if empty */
     CHECK(decode_body("SLOT,1,0,0,0,0,", &out) && out.type == FR_MSG_SLOT && !out.flag && out.text[0] == '\0');
@@ -268,6 +299,14 @@ static void test_protocol(void)
     CHECK(!decode_body("TEXT,5,abc", &out));
     CHECK(!decode_body("TEXT,1,AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", &out)); /* 65 bytes */
     CHECK(decode_body("TEXT,1,", &out) && out.type == FR_MSG_TEXT && out.text[0] == '\0');
+    CHECK(!decode_body("MIDI", &out));
+    CHECK(!decode_body("MIDI,", &out));
+    CHECK(!decode_body("MIDI,E", &out)); /* half a byte */
+    CHECK(!decode_body("MIDI,E0405", &out));
+    CHECK(!decode_body("MIDI,E0 0", &out));
+    CHECK(!decode_body("MIDI,E0,40", &out));
+    CHECK(!decode_body("MIDI,GG", &out));
+    CHECK(decode_body("MIDI,e04055", &out) && out.type == FR_MSG_MIDI && out.midi_len == 3 && out.midi[0] == 0xE0);
     CHECK(decode_body("LVL,1,2", &out));
 }
 
@@ -624,6 +663,47 @@ static void test_light(void)
     CHECK(d.ch[4].kind == FR_KIND_PROGRAM && fr_device_led(&d, 4, 0) == 0);
 }
 
+/* The two kinds that MIDI brings. */
+static void test_midi_kinds(void)
+{
+    fr_device_t d;
+    fr_msg_t m;
+
+    linked_device(&d);
+    m = pc(FR_MSG_SLOT, 2, 590);
+    m.flag = true;
+    m.kind = FR_KIND_TRACK;
+    strcpy(m.text, "Drums");
+    fr_device_on_message(&d, &m, 0);
+    m.channel = 3;
+    m.kind = FR_KIND_CONTROLLER;
+    strcpy(m.text, "Drive");
+    fr_device_on_message(&d, &m, 0);
+    CHECK(d.ch[2].kind == FR_KIND_TRACK && d.ch[3].kind == FR_KIND_CONTROLLER);
+
+    /* A track is lit while muted, a controller while its button is on, which
+     * is the same flag. */
+    CHECK(fr_device_led(&d, 2, 0) == 0 && fr_device_led(&d, 3, 0) == 0);
+    set_mute(&d, 2, true, 0);
+    set_mute(&d, 3, true, 0);
+    CHECK(fr_device_led(&d, 2, 0) == 100 && fr_device_led(&d, 3, 0) == 100);
+
+    /* A track has a meter and a controller has none. */
+    memset(&m, 0, sizeof m);
+    m.type = FR_MSG_METER;
+    m.meter[2 * 2] = m.meter[3 * 2] = 80;
+    fr_device_on_message(&d, &m, 10);
+    fr_device_meter_step(&d, 10);
+    CHECK(fr_device_meter(&d, 2, 0) == 80 && fr_device_meter(&d, 3, 0) == 0);
+
+    /* MIDI is the hardware layer's to carry: nothing here answers it. */
+    sent_count = 0;
+    m = pc(FR_MSG_MIDI, 0, 0);
+    m.midi_len = 1;
+    fr_device_on_message(&d, &m, 20);
+    CHECK(sent_count == 0);
+}
+
 static void test_meters(void)
 {
     fr_device_t d;
@@ -926,6 +1006,7 @@ int main(void)
     test_device();
     test_leds();
     test_light();
+    test_midi_kinds();
     test_meters();
     test_text_and_view();
     test_control();

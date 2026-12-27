@@ -732,6 +732,102 @@ static void test_light(void)
     }
 }
 
+/* A track of a music program: the value the program writes where the others
+ * have their percentage, and a percentage nowhere. */
+static void test_track(void)
+{
+    fr_display_view_t v = view(FR_VIEW_LABEL, "Drums", "-6.0 dB", 580);
+    v.kind = FR_KIND_TRACK;
+    model_t m = {0};
+    m_text(&m, &fr_large, "Drums", 0, 1);
+    m_text(&m, &fr_large, "-6.0 dB", 0, 32);
+    m_fader(&m, 58);
+    m_meter(&m, 0, 0, 0, 0, METER_TOP, true);
+    CHECK(wrong_pixels(&v, &m) == 0);
+    v.focus = true; /* under a hand nothing moves */
+    CHECK(wrong_pixels(&v, &m) == 0);
+
+    /* What is wrong with the fader goes between the two. */
+    v.focus = false;
+    v.alert = "Fader stuck";
+    memset(&m, 0, sizeof m);
+    m_text(&m, &fr_large, "Drums", 0, 1);
+    m_box(&m, 0, 23, 7, 35);
+    m_text(&m, &fr_small, "!", 2, 24);
+    m_text(&m, &fr_small, "Fader stuck", 12, 24);
+    m_text(&m, &fr_large, "-6.0 dB", 0, 40);
+    m_fader(&m, 58);
+    m_meter(&m, 0, 0, 0, 0, METER_TOP, true);
+    CHECK(wrong_pixels(&v, &m) == 0);
+    v.alert = "";
+
+    /* Muted: the band says so, with no figure at its end. */
+    v.muted = true;
+    memset(&m, 0, sizeof m);
+    m_text(&m, &fr_large, "Drums", 0, 1);
+    m_box(&m, 0, 30, 127, 53);
+    m_shape(&m, fr_symbol_speaker_off, FR_SYMBOL, 3, 5, 31);
+    m_text(&m, &fr_large, "Muted", 33, 34);
+    m_meter(&m, 0, 0, 0, 0, METER_TOP, true);
+    CHECK(wrong_pixels(&v, &m) == 0);
+
+    /* At rest: the name and the value. */
+    v = view(FR_VIEW_LABEL_DIM, "Drums", "-6.0 dB", 580);
+    v.kind = FR_KIND_TRACK;
+    memset(&m, 0, sizeof m);
+    m_text(&m, &fr_large, "Drums", 0, 1);
+    m_text(&m, &fr_large, "-6.0 dB", 0, 23);
+    check_drifts(v, &m, 12);
+
+    /* No value from the program: none made up. */
+    v = view(FR_VIEW_LABEL, "Drums", "", 580);
+    v.kind = FR_KIND_TRACK;
+    memset(&m, 0, sizeof m);
+    m_text(&m, &fr_large, "Drums", 0, 1);
+    m_fader(&m, 58);
+    m_meter(&m, 0, 0, 0, 0, METER_TOP, true);
+    CHECK(wrong_pixels(&v, &m) == 0);
+}
+
+/* A controller: a percentage, no meter, no symbol, and "On" for its button. */
+static void test_controller(void)
+{
+    fr_display_view_t v = view(FR_VIEW_LABEL, "Drive", "", 590);
+    v.kind = FR_KIND_CONTROLLER;
+    v.meter[0] = v.peak[0] = 80;
+    model_t m = {0};
+    m_text(&m, &fr_large, "Drive", 0, 1);
+    m_level(&m, &fr_huge, 0, &fr_large, 59, 0, 22);
+    m_fader(&m, 59);
+    CHECK(wrong_pixels(&v, &m) == 0);
+
+    v.muted = true;
+    memset(&m, 0, sizeof m);
+    m_text(&m, &fr_large, "Drive", 0, 1);
+    m_box(&m, 0, 30, 127, 53);
+    m_text(&m, &fr_large, "On", 5, 34);
+    int x = 123 - 2 * fr_small.glyph['0' - 0x20].advance - 1 - fr_small.glyph['%' - 0x20].columns;
+    m_level(&m, &fr_small, '0' - 0x20, &fr_small, 59, x, 38);
+    CHECK(wrong_pixels(&v, &m) == 0);
+
+    v.focus = true;
+    memset(&m, 0, sizeof m);
+    m_text(&m, &fr_small, "Drive", 0, 1);
+    m_level(&m, &fr_huge, 0, &fr_large, 59, 0, 16);
+    m_text(&m, &fr_small, "On", 92, 16);
+    m_fader(&m, 59);
+    CHECK(wrong_pixels(&v, &m) == 0);
+
+    v = view(FR_VIEW_LABEL_DIM, "Drive", "", 590);
+    v.kind = FR_KIND_CONTROLLER;
+    v.muted = true;
+    memset(&m, 0, sizeof m);
+    m_text(&m, &fr_large, "Drive", 0, 1);
+    m_text(&m, &fr_large, "On", 0, 27);
+    m_level(&m, &fr_large, '0' - 0x20, &fr_large, 59, text_width(&fr_large, "On") + 6, 27);
+    check_drifts(v, &m, 12);
+}
+
 /* The names as LABEL lays them out. */
 static void check_name(const char *name, const fr_face_t *face, const char *one, const char *two)
 {
@@ -1364,14 +1460,14 @@ static void test_utf8(void)
                                    s, s, 500);
         v.focus = (round & 4) != 0;
         v.muted = (round & 8) != 0;
-        v.kind = (fr_kind_t)((round >> 4) & 3);
+        v.kind = (fr_kind_t)(round % 7 % (FR_KIND_MAX + 1));
         v.alert = (round & 64) ? s : "";
         v.drift = (uint8_t)(round >> 7);
         pic_t p;
         render(&v, &p);
         if (v.view == FR_VIEW_LABEL) {
-            /* The empty meter's two ends; a light has no meter there at all. */
-            CHECK(lit_in_rows(&p, METER_TOP - 1, HEIGHT - 1) == (v.kind == FR_KIND_LIGHT ? 0 : 14));
+            /* The empty meter's two ends; a light and a controller have no meter there at all. */
+            CHECK(lit_in_rows(&p, METER_TOP - 1, HEIGHT - 1) == (v.kind == FR_KIND_LIGHT || v.kind == FR_KIND_CONTROLLER ? 0 : 14));
         }
         fr_display_view_t empty = view(v.view, "", "", 500);
         CHECK(fr_display_changed_pages(&v, &empty) == fr_display_changed_pages(&empty, &v));
@@ -1509,7 +1605,7 @@ static fr_display_view_t random_view(void)
                                         "ABCDEFGHIJKLMNOPQRSTUVWX", "Speakers (Realtek(R) Aud", "Speakers (USB)",
                                         "Speakers", "Microphone (Yeti X)", "\xC3"};
     static const char *const texts[] = {"", "", "a", "b", "Never Gonna Give You Up - Rick Astley",
-                                        "Never Gonna Give You Up - Someone Else", "USB", "\xE2\x82"};
+                                        "Never Gonna Give You Up - Someone Else", "USB", "\xE2\x82", "-6.0 dB", "-6.1 dB"};
     static const char *const alerts[] = {"", "", "", "Fader stuck", "No motor power"};
     static const uint16_t levels[] = {0, 4, 5, 14, 570, 574, 575, 994, 995, 1000};
     static const uint8_t bars[] = {0, 0, 1, 2, 3, 49, 50, 51, 99, 100};
@@ -1519,7 +1615,7 @@ static fr_display_view_t random_view(void)
     v.muted = pick(3) == 0;
     v.focus = pick(3) == 0;
     v.notice = pick(4) == 0 ? (fr_notice_t)pick(5) : FR_NOTICE_NONE;
-    v.kind = (fr_kind_t)pick(4);
+    v.kind = (fr_kind_t)pick(FR_KIND_MAX + 1);
     v.drift = (uint8_t)pick(20);
     v.step = (uint16_t)(pick(4) == 0 ? 65533u + pick(3) : pick(1100));
     v.place = (uint8_t)pick(5);
@@ -1773,6 +1869,8 @@ int main(int argc, char **argv)
     test_muted();
     test_devices();
     test_light();
+    test_track();
+    test_controller();
     test_names();
     test_second_line();
     test_rest();

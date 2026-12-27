@@ -24,8 +24,9 @@
  *              0 to 53   at the right, columns 117 to 127, a drawn fader: its
  *                        cap is where the level is
  *             57 to 63   the meter: left bar, right bar, and a line at each
- *                        end for nothing and full scale. Dark for a light,
- *                        here and on FOCUS and MUTED: it has no meter
+ *                        end for nothing and full scale. Dark for a light
+ *                        and a controller, here and on FOCUS and MUTED: they
+ *                        have no meter
  *              With a second line in use the name keeps to one line, the line
  *              is small at 24 and the level large at 40. A line too long for
  *              its room runs through it, with `step`.
@@ -51,12 +52,18 @@
  *              and cars that cross the five displays, one after the other.
  *              It has no words, so `alert` does not show
  *
+ * A track of a music program has its second line, which is the value the
+ * program writes for it, where the others have their level, large at 32, and
+ * has no percentage anywhere. It does not go over to FOCUS under a hand
+ * unless it is muted. A controller whose button is on is MUTED with the word
+ * "On", no symbol, and at REST "On" beside its level.
+ *
  * LABEL, FOCUS and MUTED are FR_VIEW_LABEL. REST is FR_VIEW_LABEL_DIM, METER
  * is FR_VIEW_METER. A notice replaces all of them. FR_VIEW_BLANK is dark.
  *
  * What the app says the channel holds (`kind`) picks a symbol at the top
  * right, columns 92 to 113: a speaker for the output, a microphone, a lit bulb
- * for a light, none for a program. Windows names a sound device "Speakers
+ * for a light, none for a program, a track or a controller. Windows names a sound device "Speakers
  * (Realtek Audio)": for the output and the microphone, what is in the
  * brackets goes on the second line when nothing else is there.
  *
@@ -112,7 +119,7 @@ typedef struct {
     const char *text;   /* a second line, UTF-8, at most 64 bytes, never NULL; may be empty */
     const char *alert;  /* what is wrong with this fader, never NULL; takes the second line's place */
     uint16_t level;     /* 0 to 1000: tenths of a percent */
-    bool muted;         /* for a light: off */
+    bool muted;         /* for a light: off. For a controller: its button is on */
     bool focus;         /* the level is what matters now: a hand is on the fader, or it has just changed */
     uint8_t drift;      /* 0 to 15: where a dim picture is. Changed now and then so nothing burns in */
     uint16_t step;      /* which picture of one that moves. One more every FR_DISPLAY_STEP_MS: of the clock in

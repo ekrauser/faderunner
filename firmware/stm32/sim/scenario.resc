@@ -1,9 +1,9 @@
 # The loader and the firmware on an emulated board: `make sim`. The Makefile
-# sets $loader_elf, $image, $stub, $whole, $cut, $uart, $app, $loader and
-# $hang. After each step this prints the boost enable pin (PB11), then the
+# sets $loader_elf, $image, $stub, $whole, $cut, $uart, $app, $loader,
+# $midi and $hang. After each step this prints the boost enable pin (PB11), then the
 # FAULT LED; sim/check.py reads those, the console text ($uart), what the
-# firmware sent on the app's port ($app) and what the loader answered
-# ($loader).
+# firmware sent on the app's port ($app), what the loader answered
+# ($loader) and what a music program got ($midi).
 #
 # Flash starts as `make recover` leaves it: the loader, then the firmware.
 # The chip starts in the loader, which checks the firmware and jumps to it,
@@ -24,6 +24,7 @@ machine LoadPlatformDescription $ORIGIN/faderunner.repl
 sysbus.usart1 CreateFileBackend $uart true
 sysbus.usart2 CreateFileBackend $app true
 sysbus.usart3 CreateFileBackend $loader true
+sysbus.usart4 CreateFileBackend $midi true
 
 # What the Windows app would send, on the app's port. `app_says` adds the
 # checksum (CRC-16/CCITT-FALSE, docs/protocol.md) and the newline; `app_raw`
@@ -52,6 +53,12 @@ def framed(body):
 
 def mc_app_says(body):
     mc_app_raw(framed(body))
+
+# What a music program would send, on the MIDI port: bytes, in hex.
+def mc_program_sends(digits):
+    uart = self.Machine["sysbus.usart4"]
+    for i in range(0, len(digits), 2):
+        uart.WriteChar(int(digits[i:i + 2], 16))
 
 # What a PC would send the loader, on the loader's port (docs/loader.md).
 def mc_loader_says(body):
@@ -280,13 +287,20 @@ runMacro $motor
 # The app connects on the other port: the handshake, a keep-alive, a line
 # with a bad checksum, then what it says about a channel and the meters.
 runMacro $link
-app_says "HELLO,3"
+program_sends "904040"
+emulation RunFor "0.05"
+app_says "HELLO,4"
 emulation RunFor "0.05"
 runMacro $link
 app_says "PING"
 app_raw "PING*0000"
 app_says "SLOT,1,1,500,0,0,Firefox"
 app_says "METER,0,0,40,60,0,0,0,0,0,0"
+# MIDI both ways: a fader and its touch to the program; from it "Hello" on
+# the first strip, the Logic Control manual's own example.
+app_says "MIDI,90687F"
+app_says "MIDI,E04055"
+program_sends "F000006610120048656C6C6FF7"
 emulation RunFor "1.2"
 runMacro $pins
 

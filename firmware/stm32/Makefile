@@ -55,6 +55,8 @@ SRC_TP := \
 	$(TUSB)/class/cdc/cdc_device.c \
 	$(TUSB)/portable/st/stm32_fsdev/dcd_stm32_fsdev.c \
 	$(TUSB)/portable/st/stm32_fsdev/fsdev_common.c
+# The firmware's alone: the loader has no MIDI port.
+SRC_TP_MIDI := $(TUSB)/class/midi/midi_device.c
 STARTUP := $(TP)/cmsis-device-f0/Source/Templates/gcc/startup_stm32f072xb.s
 # One linker script for both programs, run through the C preprocessor so
 # that its addresses are src/fr_layout.h's.
@@ -74,7 +76,7 @@ LDFLAGS := $(LDFLAGS_ALL) -T$(LDSCRIPT) -Wl,-Map=$(TARGET).map -lm
 
 OBJ := $(SRC:%.c=$(BUILD)/%.o)
 OBJ_CORE := $(CORE_SRC:$(CORE)/src/%.c=$(BUILD)/core/%.o)
-OBJ_TP := $(SRC_TP:%.c=$(BUILD)/%.o)
+OBJ_TP := $(SRC_TP:%.c=$(BUILD)/%.o) $(SRC_TP_MIDI:%.c=$(BUILD)/%.o)
 OBJ_S := $(BUILD)/startup.o
 
 .PHONY: all test test-flash preview sim flash recover monitor clean deps
@@ -204,7 +206,7 @@ preview: $(BUILD)/host/preview
 
 # The same two programs for the Renode emulator: everything but usb.c and
 # the USB stack, with each serial port on a UART (sim/usb_sim.c for the
-# firmware's two, sim/loader_usb_sim.c for the loader's one). The firmware
+# firmware's two and its MIDI port, sim/loader_usb_sim.c for the loader's one). The firmware
 # is linked where the board's is and finished the same way, so the loader
 # there checks it and starts it as it would on the chip.
 SIM := $(BUILD)/sim
@@ -253,8 +255,8 @@ $(TP)/renode/renode:
 # far as they go without USB: the loader's jump into the firmware, and the
 # loader staying when there is none (sim/board_builds.resc).
 sim: $(SIM)/loader-sim.elf $(SIM)/faderunner-sim.bin $(SIM)/chip-loader-stub.bin $(SIM)/whole.resc $(LOADER).elf $(TARGET).bin | $(RENODE)
-	$(RENODE) --disable-gui --console --plain -e '$$loader_elf=@$(abspath $(SIM)/loader-sim.elf); $$image=@$(abspath $(SIM)/faderunner-sim.bin); $$stub=@$(abspath $(SIM)/chip-loader-stub.bin); $$whole=@$(abspath $(SIM)/whole.resc); $$cut=@$(abspath $(SIM)/cut.resc); $$uart=@$(abspath $(SIM)/uart.log); $$app=@$(abspath $(SIM)/app.log); $$loader=@$(abspath $(SIM)/loader.log); $$hang=0x'$$($(CROSS)nm $(SIM)/faderunner-sim.elf | awk '$$3=="Default_Handler"{print $$1}')'; include @$(abspath sim/scenario.resc)' > $(SIM)/renode.log 2>&1
-	python3 sim/check.py $(SIM)/renode.log $(SIM)/uart.log $(SIM)/app.log $(SIM)/loader.log $(SIM)/faderunner-sim.bin
+	$(RENODE) --disable-gui --console --plain -e '$$loader_elf=@$(abspath $(SIM)/loader-sim.elf); $$image=@$(abspath $(SIM)/faderunner-sim.bin); $$stub=@$(abspath $(SIM)/chip-loader-stub.bin); $$whole=@$(abspath $(SIM)/whole.resc); $$cut=@$(abspath $(SIM)/cut.resc); $$uart=@$(abspath $(SIM)/uart.log); $$app=@$(abspath $(SIM)/app.log); $$loader=@$(abspath $(SIM)/loader.log); $$midi=@$(abspath $(SIM)/midi.log); $$hang=0x'$$($(CROSS)nm $(SIM)/faderunner-sim.elf | awk '$$3=="Default_Handler"{print $$1}')'; include @$(abspath sim/scenario.resc)' > $(SIM)/renode.log 2>&1
+	python3 sim/check.py $(SIM)/renode.log $(SIM)/uart.log $(SIM)/app.log $(SIM)/loader.log $(SIM)/faderunner-sim.bin $(SIM)/midi.log
 	$(RENODE) --disable-gui --console --plain -e '$$loader_elf=@$(abspath $(LOADER).elf); $$image=@$(abspath $(TARGET).bin); $$first=0x'$$($(CROSS)nm $(TARGET).elf | awk '$$3=="Reset_Handler"{print $$1}')'; $$main=0x'$$($(CROSS)nm $(TARGET).elf | awk '$$3=="main"{print $$1}')'; include @$(abspath sim/board_builds.resc)' > $(SIM)/renode-builds.log 2>&1
 	python3 sim/check_builds.py $(SIM)/renode-builds.log
 
