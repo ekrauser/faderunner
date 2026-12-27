@@ -9,7 +9,7 @@ status: draft
 What the firmware does, and how to build, test, load and tune it. It runs on
 the STM32F072 of the controller board ([pcb.md](pcb.md)) and speaks
 [protocol.md](protocol.md) to the Windows app. The version it reports is
-`0.4.3`.
+`0.5.0`.
 
 | To | Run, from anywhere in WSL |
 |---|---|
@@ -65,9 +65,10 @@ displays, the console, and writing the settings to flash.
   64 steps, and its on-time is the brightness squared, so that 50 % looks
   half as bright.
 - **What a channel holds** comes with its `SLOT`: a program, the output, the
-  microphone or a light. It picks the display's symbol (none, a speaker, a
+  microphone, a light, a music program's track or a MIDI controller. It picks the display's symbol (none, a speaker, a
   microphone, a bulb). A light says "Off" where the others say "Muted", has
-  no meter, and its button is lit while it is on.
+  no meter, and its button is lit while it is on. A track has its value where the
+  others have a percentage. A controller says "On" for its button, and has no meter.
 - **Displays.** Each is asked once a second whether it is there. One that
   appears is started, sent its whole picture, and only then lit. After that
   only the pages that changed are sent, 30 pictures a second at most, to all
@@ -80,6 +81,14 @@ displays, the console, and writing the settings to flash.
   the top of `src/fr_display.h`.
 - **Two serial ports on USB.** The first is the Windows app's, the second is
   the console ("[Console](#console)").
+- **A MIDI port on USB,** the same device's third function. What a program sends
+  there goes to the app as `MIDI` lines, and the app's `MIDI` lines go to the
+  program. The firmware reads none of it ([midi.md](midi.md)).
+    - With no app connected, what a program sends is thrown away.
+    - To the app, two lines a pass of the main loop at most, and only while the
+      app's port has room for four lines, so that a touch is never dropped for it.
+    - To the program, a line goes whole. 126 bytes wait for the port; a line that
+      has no room is dropped and counted.
 - **Settings.** Every gain and time is a setting that the console can
   change while the board runs. `save` writes them, and the calibrations, to
   the last page of flash. A calibration saves itself. The motors are stopped
@@ -142,10 +151,14 @@ Each of these looks like a detail and is not.
 - **Drive, then brake, at 24 kHz.** TI's DRV8870 datasheet says switching
   between driving and braking typically works best. 24 kHz is above hearing,
   and a millisecond is exactly 24 periods.
-- **The app's port is the first of the two.** Windows tells the two apart by
-  the USB interface each starts at, so the order in `usb.c` is what the app
+- **The app's port is the first of the two, and the MIDI port the last thing in the
+  device.** Windows tells the serial ports apart by the USB interface each starts at, so the order in `usb.c` is what the app
   relies on. `bcdDevice` goes up when the layout of the ports changes, so that
   a PC that has seen the old one reads the new one.
+- **The MIDI port has an interface association descriptor of its own.** With one
+  anywhere in the device, Windows no longer puts audio and MIDI interfaces
+  together by itself ([midi.md](midi.md#what-windows-needs)). TinyUSB's ready-made
+  MIDI descriptor has none.
 - **A line from the app is read at most 64 bytes a pass of the main loop,** so
   a PC that sends without a pause cannot keep the loop from its other work.
 - **Settings are two records in the last page of flash, each with a version and
@@ -172,7 +185,7 @@ Each of these looks like a detail and is not.
 | The image's header, which the loader, the app and `tools/fr_image.py` each check | `src/fr_header.c`, `src/fr_image.h` ([loader.md](loader.md#the-image)) |
 | The decision in the first instructions after a reset, which are the loader's: start the firmware, stay, go into the chip's loader, or reset once more | `src/fr_boot.h` |
 | Clock, pins, analog inputs, current-limit output, touch, watchdog, motor timers, LED dimming, the displays' bus, the flash page | `src/board.c`, written from ST's datasheet and reference manual (DS9826 Rev 6, RM0091 Rev 10) and TI's DRV8870 datasheet. Registers through ST's header, no vendor HAL |
-| Two USB serial ports in one USB device | `src/usb.c`, on TinyUSB |
+| Two USB serial ports and a MIDI port in one USB device | `src/usb.c`, on TinyUSB |
 
 ## Toolchain
 
@@ -313,7 +326,7 @@ images exactly as they are built for the board, as far as they go without USB.
 
 Not modelled, and so not tested here:
 
-- **USB.** Each serial port goes out of a UART; neither `usb.c` nor TinyUSB is
+- **USB.** Each serial port and the MIDI port goes out of a UART; neither `usb.c` nor TinyUSB is
   in this build.
 - **Faders, motors and displays.** The motor timers are modelled as far as
   their registers. No wiper reading follows a drive, and no display answers.
@@ -324,7 +337,7 @@ Not modelled, and so not tested here:
   (`sim/chip_loader_stub.s`).
 - **The 48 MHz oscillator, the current-limit output, anything analog.**
   Voltages are numbers the scenario sets.
-- **Time.** The control tick counts as 63 µs of each 1000 there, with no
+- **Time.** The control tick counts as 62 µs of each 1000 there, with no
   click set. With firmware 0.4.0 it counted as 58 there. On the chip 0.3.2
   took 320, and 0.4.2 took 374 to 423 with no app
   connected, USB interrupts included.
@@ -339,15 +352,15 @@ answered, and `renode.log` and `renode-builds.log` Renode's own.
 make -C ~/projects/faderunner/firmware/stm32
 ```
 
-It ends with two size lines (text, data, bss). On 2026-12-26, firmware 0.4.3:
+It ends with two size lines (text, data, bss). On 2026-12-26, firmware 0.5.0:
 
 ```
   14740      36    4964   build/loader/loader.elf
-  67360     980   10564   build/faderunner.elf
+  70328     980   11020   build/faderunner.elf
 ```
 
 The loader has 16 KB of flash and uses 14.8; the firmware has the 110 KB
-between it and the settings page and uses 67. The firmware uses 11 KB of the
+between it and the settings page and uses 70. The firmware uses 12 KB of the
 chip's 16 KB of RAM. The linker script, one for both programs, keeps each
 inside its part ([loader.md](loader.md#where-everything-is)).
 
@@ -571,6 +584,7 @@ It prints a heading when the port is opened, then this once a second:
              touch    1  1345   2  1392   3  1061   4  1541   M  1474   (0 = no reading)
              buttons  1 up  2 up  3 up  4 up  M up   displays -----
              app      not connected   lines taken 0, refused 0, answers not sent 0
+             midi     to the app 0 bytes, to a program 0 bytes, lines dropped 0
              control  321 of each 1000 us at most; interrupts held off 1 us at most
 ```
 
@@ -608,6 +622,8 @@ It prints a heading when the port is opened, then this once a second:
       those with a wrong checksum, an unknown type or the wrong fields, and
       `answers not sent` the answers dropped because the PC was not taking
       them. The last two should stay at 0.
+- **`midi`** counts the bytes carried each way since the start. `lines dropped`
+  are the app's lines that a program was too slow to take, or that had no program.
 - **`control`** is the longest the control tick took in the last second, of the
   1000 µs it has, and the longest the loop held every interrupt off, which
   should stay at a few microseconds

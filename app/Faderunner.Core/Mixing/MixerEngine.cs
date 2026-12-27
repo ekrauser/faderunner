@@ -52,6 +52,7 @@ public sealed partial class MixerEngine
     private readonly LedState[] sentLed = new LedState[ProtocolConstants.Channels];
     private readonly string[] sentText = new string[ProtocolConstants.Channels];
     private readonly bool[] touched = new bool[ProtocolConstants.Channels];
+    private readonly IFaderSource?[] told = new IFaderSource?[ProtocolConstants.Channels]; // which source was told of a hand
     private readonly bool[] awaitingTouch = new bool[ProtocolConstants.Channels];
     private readonly DateTimeOffset?[] pressedAt = new DateTimeOffset?[ProtocolConstants.Channels];
     private readonly bool[] longFired = new bool[ProtocolConstants.Channels];
@@ -109,6 +110,12 @@ public sealed partial class MixerEngine
     /// <summary>Raised after anything a tray or test window might show has changed.</summary>
     public event Action? Changed;
 
+    /// <summary>MIDI that a music program sent to the board's port, as it came.</summary>
+    public event Action<byte[], DateTimeOffset>? MidiReceived;
+
+    /// <summary>The board went, or starts afresh. What a program sent before is no longer known to hold.</summary>
+    public event Action? DeviceForgotten;
+
     /// <summary>True once the device has answered the handshake.</summary>
     public bool Connected => connected;
 
@@ -117,6 +124,12 @@ public sealed partial class MixerEngine
 
     /// <summary>Why a device that answered is not being used, or null.</summary>
     public string? DeviceProblem { get; private set; }
+
+    /// <summary>The protocol the board speaks, once it has answered; null while there is none.</summary>
+    private int? speaks;
+
+    /// <summary>The first protocol of a board with a MIDI port.</summary>
+    private const int MidiSince = 4;
 
     /// <summary>A level meter is above nothing.</summary>
     public bool IsSounding => !Array.TrueForAll(bars, bar => bar == 0);
@@ -158,11 +171,13 @@ public sealed partial class MixerEngine
                 allocator.SlotOf(p.Id) + 1,
                 Enumerable.Range(0, ProtocolConstants.Channels - 1).Select(slot => allocator.Allowed(p.Id, slot)).ToArray()))
             .ToArray();
-        var available = new List<ModeView> { new(MixerMode, "Mixer") };
-        available.AddRange(modes.Select(m => new ModeView(m.Id, m.Name)));
         return new MixerSnapshot(
-            connected, Firmware, DeviceProblem, Mode, available, micLayer, output.State?.Name, mic.State?.Name, faders, running);
+            connected, Firmware, DeviceProblem, Mode, Modes, micLayer, output.State?.Name, mic.State?.Name, faders, running);
     }
+
+    /// <summary>The mixer and the other modes there are, with why one does not work now.</summary>
+    public IReadOnlyList<ModeView> Modes =>
+        [new(MixerMode, "Mixer"), .. modes.Select(m => new ModeView(m.Id, m.Name, ProblemWith(m)))];
 
     // ---- What the faders control ----------------------------------------------------
 
@@ -191,12 +206,22 @@ public sealed partial class MixerEngine
         }
     }
 
-    /// <summary>Switches mode. False, and nothing changes, for an id that is not known.</summary>
+    /// <summary>Why a mode is no use now, or null.</summary>
+    private string? ProblemWith(DedicatedMode which) =>
+        !which.NeedsBoard || connected ? null
+        : speaks < MidiSince ? "The board's firmware has no MIDI port. Update the board on the App page."
+        : speaks > ProtocolConstants.Version ? "The board's firmware is newer than this app. Update the app."
+        : "No board is connected. MIDI goes through the board.";
+
+    /// <summary>
+    /// Switches mode. False, and nothing changes, for an id that is not known and for a mode
+    /// that would not work now (<see cref="ModeView.Problem"/>).
+    /// </summary>
     public bool SetMode(string id, DateTimeOffset now)
     {
         clock = now;
         DedicatedMode? wanted = modes.Find(m => m.Id == id);
-        if (wanted is null && id != MixerMode)
+        if (wanted is null ? id != MixerMode : wanted != mode && ProblemWith(wanted) is not null)
         {
             return false;
         }
@@ -276,7 +301,7 @@ public sealed partial class MixerEngine
     {
         if (mode is not null)
         {
-            return mode.Faders[channel];
+            return mode.NeedsBoard && !connected ? null : mode.Faders[channel];
         }
         if (channel == ProtocolConstants.MasterChannel)
         {
@@ -402,14 +427,15 @@ public sealed partial class MixerEngine
     }
 
     /// <summary>
-    /// A fader's second line: what its program is playing, or empty. Programs only: the
-    /// output device, the microphone and a light play nothing of their own.
+    /// A fader's second line: what its program is playing, what the source itself has to say
+    /// there, or empty.
     /// </summary>
     private string TextOf(int channel) =>
         picks[channel] is Pick pick ? HintOf(pick)
-        : settings.NowPlaying && desired[channel].Assigned && bound[channel] is ProgramSource program
-            ? playing.GetValueOrDefault(program.Id, string.Empty)
-            : string.Empty;
+        : !desired[channel].Assigned || bound[channel] is not IFaderSource source ? string.Empty
+        : source is not ProgramSource ? Codec.CleanSecondLine(source.Text)
+        : settings.NowPlaying ? playing.GetValueOrDefault(source.Id, string.Empty)
+        : string.Empty;
 
     /// <summary>
     /// The level meters, read about 30 times a second. Sent on to the device while anything
@@ -451,9 +477,11 @@ public sealed partial class MixerEngine
     {
         linkOpen = true;
         connected = false;
+        speaks = null;
         Firmware = null;
         DeviceProblem = null;
         ForgetDevice();
+        BindAll();
         lastHello = DateTimeOffset.MinValue;
         Tick(now);
         Changed?.Invoke();
@@ -463,9 +491,11 @@ public sealed partial class MixerEngine
     {
         linkOpen = false;
         connected = false;
+        speaks = null;
         Firmware = null;
         DeviceProblem = null;
         ForgetDevice();
+        BindAll();
         Changed?.Invoke();
     }
 
@@ -475,11 +505,13 @@ public sealed partial class MixerEngine
         switch (message)
         {
             case DeviceHello h:
+                speaks = h.ProtocolVersion;
                 if (h.ProtocolVersion != ProtocolConstants.Version)
                 {
                     log($"Device speaks protocol {h.ProtocolVersion}, this app speaks {ProtocolConstants.Version}; ignoring it.");
                     DeviceProblem = $"The board speaks protocol {h.ProtocolVersion} and this app speaks {ProtocolConstants.Version}.";
                     connected = false;
+                    BindAll();
                     break;
                 }
                 if (h.Channels != ProtocolConstants.Channels)
@@ -487,6 +519,7 @@ public sealed partial class MixerEngine
                     log($"Device reports {h.Channels} channels, expected {ProtocolConstants.Channels}; ignoring it.");
                     DeviceProblem = $"The board reports {h.Channels} channels and this app expects {ProtocolConstants.Channels}.";
                     connected = false;
+                    BindAll();
                     break;
                 }
                 log($"Device connected, firmware {h.Firmware}.");
@@ -496,6 +529,7 @@ public sealed partial class MixerEngine
                 lastPong = now;
                 lastPing = now;
                 ForgetDevice();
+                BindAll();
                 for (int ch = 0; ch < ProtocolConstants.Channels; ch++)
                 {
                     Sync(ch);
@@ -513,6 +547,7 @@ public sealed partial class MixerEngine
                     // A fresh touch: from here the fader's position is meant for what it shows now.
                     awaitingTouch[t.Channel] = false;
                     moved[t.Channel] = false;
+                    TellTouch(t.Channel, true);
                 }
                 else if (desired[t.Channel].Assigned)
                 {
@@ -521,6 +556,7 @@ public sealed partial class MixerEngine
                         settling[t.Channel] = now + settle;
                     }
                     moved[t.Channel] = false;
+                    TellTouch(t.Channel, false);
                     // The fader settles on whatever its source ended up with.
                     link.Send(new Level(t.Channel, desired[t.Channel].Level));
                     if (sent[t.Channel] is View s)
@@ -552,7 +588,7 @@ public sealed partial class MixerEngine
                 if (b.Pressed)
                 {
                     // An empty fader's button can still choose what goes on it.
-                    if (desired[b.Channel].Assigned || CanPick(b.Channel))
+                    if (desired[b.Channel].Assigned || CanPick(b.Channel) || mode?.Pressed is not null)
                     {
                         pressedAt[b.Channel] = now;
                         longFired[b.Channel] = false;
@@ -574,6 +610,10 @@ public sealed partial class MixerEngine
                         ShortPressed(b.Channel, now);
                     }
                 }
+                break;
+
+            case MidiBytes m when connected:
+                MidiReceived?.Invoke(m.Bytes.ToArray(), now);
                 break;
 
             case Log l:
@@ -608,8 +648,10 @@ public sealed partial class MixerEngine
         {
             log("Device stopped answering; reconnecting.");
             connected = false;
+            speaks = null;
             Firmware = null;
             ForgetDevice();
+            BindAll();
             link.Reset();
             Changed?.Invoke();
             return;
@@ -657,6 +699,10 @@ public sealed partial class MixerEngine
             if (settling[channel] is DateTimeOffset settled && now >= settled)
             {
                 settling[channel] = null;
+                if (!touched[channel])
+                {
+                    TellTouch(channel, false); // the window's hand; a real one says so itself
+                }
                 Rebuild(channel);
                 Sync(channel);
                 changed = true;
@@ -686,6 +732,7 @@ public sealed partial class MixerEngine
         desired[channel] = desired[channel] with { Level = level };
         // Answers to the places it was dragged through are still on their way, and would pull it back.
         settling[channel] = now + (source.Settle > MoveSettle ? source.Settle : MoveSettle);
+        TellTouch(channel, true); // until it settles
         source.SetVolume(ProtocolConstants.ToVolume(level));
         Sync(channel);
         Changed?.Invoke();
@@ -694,17 +741,35 @@ public sealed partial class MixerEngine
 
     /// <summary>
     /// The window's press of a fader's button: mutes what is on it, or turns a light off, and
-    /// back. False, and nothing changes, for an empty fader and one whose button is choosing.
+    /// back, or does what the mode that is on has the button do. False, and nothing changes,
+    /// for an empty fader and one whose button is choosing.
     /// </summary>
     public bool ToggleMute(int channel, DateTimeOffset now)
     {
         clock = now;
+        if (PressedInMode(channel, false))
+        {
+            Changed?.Invoke();
+            return true;
+        }
         if (!desired[channel].Assigned || picks[channel] is not null || bound[channel] is not IFaderSource source)
         {
             return false;
         }
         // The source is told; the display and LED follow when it reports the change.
         source.SetMuted(!desired[channel].Muted);
+        Changed?.Invoke();
+        return true;
+    }
+
+    /// <summary>The window's long press of a button, in a mode that has a use for one. False in the mixer, whose window has its own ways.</summary>
+    public bool HoldButton(int channel, DateTimeOffset now)
+    {
+        clock = now;
+        if (!PressedInMode(channel, true))
+        {
+            return false;
+        }
         Changed?.Invoke();
         return true;
     }
@@ -827,8 +892,32 @@ public sealed partial class MixerEngine
         ToggleMute(channel, now);
     }
 
+    /// <summary>The mode that is on has the first say about a button. True if it took the press.</summary>
+    private bool PressedInMode(int channel, bool isLong)
+    {
+        if (mode is not { Pressed: { } pressed } || ProblemWith(mode) is not null)
+        {
+            return false;
+        }
+        PressResult result = pressed(channel, isLong);
+        if (result == PressResult.NewHands)
+        {
+            for (int each = 0; each < ProtocolConstants.Channels; each++)
+            {
+                ChangedHands(each);
+                Rebuild(each);
+                Sync(each);
+            }
+        }
+        return result != PressResult.NotTaken;
+    }
+
     private void LongPressed(int channel, DateTimeOffset now)
     {
+        if (PressedInMode(channel, true))
+        {
+            return;
+        }
         if (channel == ProtocolConstants.MasterChannel && mode is null)
         {
             SwitchLayer(now);
@@ -846,6 +935,10 @@ public sealed partial class MixerEngine
     /// <summary>Everything the app believed about the device, for a fresh start.</summary>
     private void ForgetDevice()
     {
+        for (int channel = 0; channel < told.Length; channel++)
+        {
+            TellTouch(channel, false);
+        }
         Array.Clear(sent);
         Array.Clear(touched);
         Array.Clear(awaitingTouch);
@@ -862,6 +955,28 @@ public sealed partial class MixerEngine
             }
         }
         metersQuiet = true;
+        DeviceForgotten?.Invoke();
+    }
+
+    /// <summary>MIDI for the program that has the board's port open: whole messages. Nothing goes without a board.</summary>
+    public void SendMidi(byte[] messages)
+    {
+        if (connected)
+        {
+            link.Send(new MidiBytes(messages));
+        }
+    }
+
+    /// <summary>The source on a fader hears of a hand once, and of its going once, from whichever source had it.</summary>
+    private void TellTouch(int channel, bool on)
+    {
+        IFaderSource? wanted = on && desired[channel].Assigned ? bound[channel] : null;
+        if (!ReferenceEquals(told[channel], wanted))
+        {
+            told[channel]?.SetTouched(false);
+            told[channel] = wanted;
+            wanted?.SetTouched(true);
+        }
     }
 
     /// <summary>
@@ -871,6 +986,7 @@ public sealed partial class MixerEngine
     /// </summary>
     private void ChangedHands(int channel)
     {
+        TellTouch(channel, false);
         touched[channel] = false;
         awaitingTouch[channel] = true;
         pressedAt[channel] = null;

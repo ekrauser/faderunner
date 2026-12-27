@@ -26,7 +26,7 @@ typedef enum {
     FR_VIEW_BLANK,     /* nothing from the PC to show: no link, or nothing on this channel */
     FR_VIEW_LABEL,     /* name, level, mute mark and the meter, at full brightness */
     FR_VIEW_LABEL_DIM, /* name, level and mute mark, dimmed: nothing has happened for a while */
-    FR_VIEW_METER,     /* the meter and little else, dimmed. Never for a light, which has none */
+    FR_VIEW_METER,     /* the meter and little else, dimmed. Never for a light or a controller, which have none */
 } fr_view_t;
 
 typedef void (*fr_tx_cb_t)(const fr_msg_t *msg, void *ctx);
@@ -34,7 +34,7 @@ typedef void (*fr_tx_cb_t)(const fr_msg_t *msg, void *ctx);
 typedef struct {
     bool assigned;
     bool placed;       /* a SLOT has arrived since the handshake: the fader has somewhere to be */
-    bool muted;        /* for a light: off */
+    bool muted;        /* for a light: off. For a controller: its button is on */
     uint8_t kind;      /* fr_kind_t: what is on the channel */
     bool touched;
     bool pressed;      /* the button is down: a fact, like touched */
@@ -99,7 +99,7 @@ void fr_device_link_lost(fr_device_t *d);
 bool fr_device_motor_enabled(const fr_device_t *d, uint8_t channel);
 
 /* How bright a button LED is right now, 0 to 100. Left alone it is lit while
- * the channel is muted, and for a light while it is on. Blink and pulse are worked
+ * the channel is muted, for a light and a controller while it is on. Blink and pulse are worked
  * out from the clock, so every LED in the same mode moves together. Call it
  * often. The hardware layer still has the last word: on the assembled board
  * the LEDs are forced off around a boost enable (docs/pcb.md). */

@@ -6,7 +6,7 @@ nav:
   - Home: index.md
   - Design: design.md
   - Protocol: protocol.md
-  - MIDI mode (draft): midi.md
+  - MIDI modes: midi.md
   - Firmware: firmware.md
   - Loader: loader.md
   - Releases and app updates: releases.md

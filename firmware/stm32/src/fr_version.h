@@ -3,4 +3,4 @@
  * image's header, which is where the loader and `make flash` read it. */
 #pragma once
 
-#define FR_VERSION "0.4.3"
+#define FR_VERSION "0.5.0"

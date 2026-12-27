@@ -49,6 +49,7 @@ public static class Codec
         Touch m => FormattableString.Invariant($"TOUCH,{m.Channel},{Flag(m.Touched)}"),
         Position m => FormattableString.Invariant($"POS,{m.Channel},{ClampLevel(m.Value)}"),
         Button m => FormattableString.Invariant($"BTN,{m.Channel},{Flag(m.Pressed)}"),
+        MidiBytes m => "MIDI," + Convert.ToHexString(m.Bytes),
         Log m => "LOG," + Clean(m.Text, MaxLogBytes, stripComma: false),
         _ => throw new ArgumentOutOfRangeException(nameof(message), message.GetType().Name, "Unknown message type"),
     };
@@ -123,7 +124,7 @@ public static class Codec
                 string[] f = rest.Split(',', 6);
                 if (f.Length == 6 && TryChannel(f[0], out int ch) && TryFlag(f[1], out bool assigned)
                     && TryLevel(f[2], out int level) && TryFlag(f[3], out bool muted)
-                    && TryInt(f[4], 0, (int)SlotKind.Light, out int kind))
+                    && TryInt(f[4], 0, (int)SlotKind.Controller, out int kind))
                 {
                     message = new Slot(ch, assigned, level, muted, f[5], (SlotKind)kind);
                     return true;
@@ -235,6 +236,14 @@ public static class Codec
                     return true;
                 }
                 return false;
+            case "MIDI":
+                if (rest.Length is > 0 and <= 2 * ProtocolConstants.MaxMidiBytes && rest.Length % 2 == 0
+                    && rest.All(char.IsAsciiHexDigit))
+                {
+                    message = new MidiBytes(Convert.FromHexString(rest));
+                    return true;
+                }
+                return false;
             case "LOG":
                 message = new Log(rest);
                 return true;
@@ -251,7 +260,7 @@ public static class Codec
             : throw new ArgumentOutOfRangeException(nameof(mode), mode, "Unknown LED mode");
 
     private static SlotKind ValidKind(SlotKind kind) =>
-        kind is >= SlotKind.Program and <= SlotKind.Light
+        kind is >= SlotKind.Program and <= SlotKind.Controller
             ? kind
             : throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unknown kind of channel");
 

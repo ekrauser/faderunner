@@ -50,6 +50,9 @@ internal sealed class AppParts
     /// <summary>The way to Home Assistant's lights.</summary>
     public required Func<Worker, HomeAssistantLights, IHomeLink> Home { get; init; }
 
+    /// <summary>A made-up music program on the mock board's MIDI port; null for none.</summary>
+    public Func<Worker, MockDevice, IDisposable>? Program { get; init; }
+
     /// <summary>The app's own updates; null where there are none, as in a run beside the real app.</summary>
     public Func<AppUpdater>? Updates { get; init; }
 
@@ -176,8 +179,8 @@ internal sealed class AppParts
     }
 
     /// <summary>What the made-up board runs to begin with, and what the made-up app carries for it.</summary>
-    public const string DemoBoardFirmware = "0.3.2";
-    public const string DemoCarriedFirmware = "0.4.0";
+    public const string DemoBoardFirmware = "0.5.0";
+    public const string DemoCarriedFirmware = "0.5.1";
 
     /// <summary>
     /// A made-up firmware image of the size of the firmware of that name, so that the
@@ -189,7 +192,7 @@ internal sealed class AppParts
         : SimulatedLoader.MakeImage(63680, 31, DemoBoardFirmware);
 
     /// <summary>
-    /// Nothing real: made-up programs, tracks and lights, a mock board, a pretend console,
+    /// Nothing real: made-up programs, tracks and lights, a made-up music program for the MIDI modes, a mock board, a pretend console,
     /// settings and log in a folder of its own under %TEMP%, and a start-up switch wired to
     /// nothing. The board runs made-up firmware one version behind the made-up firmware the
     /// app carries, and takes a load into pretend flash through a pretend loader. Options:
@@ -231,6 +234,7 @@ internal sealed class AppParts
             Pretend = board,
             Carried = CarriedFirmware.Of(FirmwareImage.Parse(DemoImage(carried: true)), ProtocolConstants.Version),
             Home = (worker, lights) => new DemoHome(worker, lights),
+            Program = (worker, mock) => new DemoProgram(worker, mock, args.Contains("--silent")),
             Started = (window, mock, exit) =>
             {
                 if (shots >= 0 && shots + 1 < args.Length)

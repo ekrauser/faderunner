@@ -7,8 +7,10 @@
  * (fr_core), touch, buttons and their LEDs, the displays, the console, and
  * keeping the settings.
  *
- * The board is two USB serial ports (usb.h): the first speaks the app's
- * protocol (docs/protocol.md), the second is the console (docs/firmware.md).
+ * The board is two USB serial ports and a MIDI port (usb.h): the first serial
+ * port speaks the app's protocol (docs/protocol.md), the second is the
+ * console (docs/firmware.md). What goes through the MIDI port is carried
+ * between a music program and the app, unread (docs/midi.md).
  *
  * A fader is not driven, and nothing about it is told to the app, until it
  * has been calibrated ("cal 1" on the console): until then nobody knows
@@ -260,12 +262,53 @@ static void link_send(const fr_msg_t *msg, void *ctx)
     }
 }
 
+/* ---- MIDI: carried between a music program and the app, and never read ------------- */
+
+/* What the app has said for the program and the port has not yet taken: three
+ * full lines. A line goes in whole or not at all, so that the program never
+ * gets half a message. */
+static struct {
+    uint8_t bytes[3 * FR_MAX_MIDI];
+    uint8_t at, used;
+} midi_out;
+
+static struct {
+    uint32_t in;      /* bytes from a program, passed on to the app */
+    uint32_t out;     /* bytes from the app, for a program */
+    uint32_t dropped; /* lines from the app that found no room: no program is reading the port */
+} midi_count;
+
+/* Kept free on the app's serial port for what the board itself has to say:
+ * three lines beside the one of MIDI. A program that sends without a pause
+ * is made to wait, and a touch, a position or a PONG is not lost to it. */
+#define MIDI_SPARE (4 * FR_MAX_LINE)
+
+static void midi_from_app(const uint8_t *bytes, uint8_t len)
+{
+    if (!usb_midi_ready() || midi_out.used + len > sizeof midi_out.bytes) {
+        midi_count.dropped++;
+        return;
+    }
+    for (uint8_t i = 0; i < len; i++) {
+        uint8_t to = (uint8_t)(midi_out.at + midi_out.used); /* 251 at most */
+        midi_out.bytes[to < sizeof midi_out.bytes ? to : to - sizeof midi_out.bytes] = bytes[i];
+        midi_out.used++;
+    }
+    midi_count.out += len;
+}
+
 static void link_line(const char *text, size_t len, void *ctx)
 {
     (void)ctx;
     fr_msg_t msg = {0};
     if (fr_decode(text, len, &msg)) {
         link_count.taken++;
+        if (msg.type == FR_MSG_MIDI) {
+            if (device.linked) {
+                midi_from_app(msg.midi, msg.midi_len);
+            }
+            return;
+        }
         fr_device_on_message(&device, &msg, link_now_ms);
     } else {
         link_count.refused++;
@@ -306,6 +349,41 @@ static void link_task(uint32_t now_ms)
         fr_framer_feed(&framer, &byte, 1, link_line, NULL);
     }
     fr_device_tick(&device, now_ms);
+}
+
+/* After link_task, every pass. */
+static void midi_task(void)
+{
+    if (!usb_midi_ready()) {
+        midi_out.used = 0; /* half a message from before the PC went is not the start of the next */
+        return;
+    }
+    while (midi_out.used != 0) {
+        uint8_t end = sizeof midi_out.bytes - midi_out.at;
+        uint8_t piece = midi_out.used < end ? midi_out.used : end;
+        uint8_t taken = (uint8_t)usb_midi_write(midi_out.bytes + midi_out.at, piece);
+        midi_out.at = (uint8_t)((midi_out.at + taken) % sizeof midi_out.bytes);
+        midi_out.used -= taken;
+        if (taken < piece) {
+            break;
+        }
+    }
+
+    /* Two lines a pass at most, so that a program cannot keep the loop from
+     * its other work. With no app there is nobody to pass them to: they are
+     * read and thrown away, and the program is never held up. */
+    fr_msg_t msg = {.type = FR_MSG_MIDI};
+    bool linked = app_linked();
+    for (int lines = 0; lines < 2 && (!linked || usb_serial_room(USB_PORT_APP) >= MIDI_SPARE); lines++) {
+        msg.midi_len = (uint8_t)usb_midi_read(msg.midi, sizeof msg.midi);
+        if (msg.midi_len == 0) {
+            break;
+        }
+        if (linked) {
+            midi_count.in += msg.midi_len;
+            link_send(&msg, NULL);
+        }
+    }
 }
 
 /* ---- Faders: what the app or the console wants of each ----------------------------- */
@@ -994,6 +1072,8 @@ static void say_inputs(void)
                                                      : "port open, no HELLO yet";
     SAY("             app      %s   lines taken %u, refused %u, answers not sent %u\r\n", app,
         (unsigned)link_count.taken, (unsigned)link_count.refused, (unsigned)link_count.unsent);
+    SAY("             midi     to the app %u bytes, to a program %u bytes, lines dropped %u\r\n",
+        (unsigned)midi_count.in, (unsigned)midi_count.out, (unsigned)midi_count.dropped);
     SAY("             control  %u of each 1000 us at most; interrupts held off %u us at most\r\n",
         (unsigned)board_control_longest_us(), (unsigned)board_lock_longest_us());
 }
@@ -1729,6 +1809,7 @@ int main(void)
         }
         if (usb_on) {
             link_task(now_ms);
+            midi_task();
             console_task(now_ms);
         }
         displays_step(now_ms);

@@ -8,7 +8,7 @@ erased, and that it drove nothing."""
 import re
 import sys
 
-renode_log, uart_log, app_log, loader_log, image_path = sys.argv[1:6]
+renode_log, uart_log, app_log, loader_log, image_path, midi_log = sys.argv[1:7]
 image = open(image_path, "rb").read()
 
 # One row per `runMacro $pins` in the scenario, in order: boost enable, FAULT LED.
@@ -104,7 +104,7 @@ LEDS = [
 ]
 
 TEXT = [
-    "faderunner board, firmware 0.4.3. Last reset by power-up.",
+    "faderunner board, firmware 0.5.0. Last reset by power-up.",
     "Last reset by the WATCHDOG: the firmware stopped running.",
     "Last reset by the loader (normal after loading firmware).",
     "Last reset by the chip's own loader (normal after a load through it).",
@@ -136,11 +136,12 @@ TEXT = [
     "touch    1  2101   2  1400   3  2103   4  2104   M     0",
     "app      port open, no HELLO yet   lines taken 0, refused 0, answers not sent 0",
     "s  app connected",
-    # HELLO, PING, SLOT and METER taken; the PING with a wrong checksum refused.
-    "app      connected   lines taken 4, refused 1, answers not sent 0",
+    # HELLO, PING, SLOT, METER and two of MIDI taken; the PING with a wrong checksum refused.
+    "app      connected   lines taken 6, refused 1, answers not sent 0",
+    "midi     to the app 13 bytes, to a program 6 bytes, lines dropped 0",
     "s  app gone",
     # Four LED lines after those, and the PING that came after the link had dropped.
-    "app      port open, no HELLO yet   lines taken 9, refused 1, answers not sent 0",
+    "app      port open, no HELLO yet   lines taken 11, refused 1, answers not sent 0",
 ]
 
 NOT_TEXT = [
@@ -231,7 +232,7 @@ for bad in NOT_TEXT:
 # Started ten times: at power-up; after four watchdog resets, the fifth
 # being the one the loader did not start it after; by RUN three times; and
 # after each of the two trips into the chip's loader.
-starts = text.count("faderunner board, firmware 0.4.3.")
+starts = text.count("faderunner board, firmware 0.5.0.")
 check(starts == 10, "the firmware started %d times, expected 10" % starts)
 for cause, times in (("power-up", 1), ("the WATCHDOG", 4), ("the loader (normal", 3), ("the chip's own loader", 2)):
     seen = text.count("Last reset by " + cause)
@@ -268,17 +269,30 @@ def framed(body):
 
 # What the firmware said to the app: one answer to HELLO, one PONG for each of
 # the two good PINGs (the second after the link had dropped: a PING is always
-# answered), nothing for the bad one, the master's button down and up, and
-# nothing else: no touch and no position from a fader that is not calibrated.
+# answered), nothing for the bad one, the master's button down and up, the
+# bytes a music program sent, and nothing else: no touch and no position from a fader that is not calibrated.
 said = open(app_log, errors="replace").read().split("\n")
-check(said == [framed("HELLO,3,0.4.3,5"), framed("PONG"), framed("BTN,0,1"), framed("BTN,0,0"), framed("PONG"), ""],
+carried = [line for line in said if line.startswith("MIDI,")]
+check([line for line in said if line not in carried]
+      == [framed("HELLO,4,0.5.0,5"), framed("PONG"), framed("BTN,0,1"), framed("BTN,0,0"), framed("PONG"), ""],
       "the app's port carried %r" % said)
+# A message may run over several lines (docs/protocol.md): the emulated port
+# hands the bytes over a few at a time.
+sent = "".join(line[5:-5] for line in carried)
+check(all(line == framed(line[:-5]) for line in carried) and sent == "F000006610120048656C6C6FF7",
+      "the app got the MIDI bytes %s" % sent)
+
+# What the music program got: the app's two messages. What it sent before the
+# app said HELLO was thrown away, and what it sent after went to the app
+# above: neither came back to it.
+got = open(midi_log, "rb").read()
+check(got == bytes.fromhex("90687FE04055"), "the MIDI port carried %s" % got.hex())
 
 # What the loader answered, line for line (docs/loader.md, "Protocol").
 blocks = ["OK,DATA,%X" % min(at + 256, len(image)) for at in range(0, len(image), 256)]
-ASKED = "INFO,1,1.0,8004000,1B800,100,ASKED,%s,0.4.3"
-NOFW = "INFO,1,1.0,8004000,1B800,100,NOFW,%s,0.4.3"
-HUNG = "INFO,1,1.0,8004000,1B800,100,HUNG,%s,0.4.3"
+ASKED = "INFO,1,1.0,8004000,1B800,100,ASKED,%s,0.5.0"
+NOFW = "INFO,1,1.0,8004000,1B800,100,NOFW,%s,0.5.0"
+HUNG = "INFO,1,1.0,8004000,1B800,100,HUNG,%s,0.5.0"
 LOADER = (
     # Kept by the loader after three hangs; RUN.
     [HUNG % "OK", "OK,RUN"]

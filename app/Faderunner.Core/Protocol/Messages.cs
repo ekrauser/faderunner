@@ -7,7 +7,7 @@ public abstract record Message;
 public enum LedMode
 {
     /// <summary>
-    /// Lit while the channel is muted, and for a light while it is on. The state after the
+    /// Lit while the channel is muted, and for a light or a controller while it is on. The state after the
     /// handshake and after every <see cref="Slot"/>.
     /// </summary>
     FollowMute = 0,
@@ -23,7 +23,10 @@ public enum LedMode
 
 /// <summary>
 /// What a channel holds. The numbers are the ones on the wire. A light is off where the
-/// others are muted, lights its button while it is on, and has no level meter.
+/// others are muted, lights its button while it is on, and has no level meter. A track is a
+/// music program's channel strip: it is shown without a percentage, since the scale is the
+/// program's. A controller is a plain MIDI controller: no level meter, and what the others
+/// call muted is its button switched on.
 /// </summary>
 public enum SlotKind
 {
@@ -31,6 +34,8 @@ public enum SlotKind
     Output = 1,
     Microphone = 2,
     Light = 3,
+    Track = 4,
+    Controller = 5,
 }
 
 // PC to device
@@ -116,9 +121,43 @@ public sealed record Pong : Message;
 /// <summary>Free text for the app's log. Never parsed.</summary>
 public sealed record Log(string Text) : Message;
 
+// Both ways
+
+/// <summary>
+/// MIDI, between the app and the program that has the board's MIDI port open. The app sends
+/// whole messages, which the board passes on whole or not at all. The other way a message may
+/// run over several of these.
+/// </summary>
+public sealed record MidiBytes : Message
+{
+    private readonly byte[] bytes;
+
+    public MidiBytes(params byte[] bytes)
+    {
+        if (bytes.Length is 0 or > ProtocolConstants.MaxMidiBytes)
+        {
+            throw new ArgumentException($"A MIDI line carries 1 to {ProtocolConstants.MaxMidiBytes} bytes", nameof(bytes));
+        }
+        this.bytes = (byte[])bytes.Clone();
+    }
+
+    public ReadOnlySpan<byte> Bytes => bytes;
+
+    public bool Equals(MidiBytes? other) => other is not null && bytes.AsSpan().SequenceEqual(other.bytes);
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.AddBytes(bytes);
+        return hash.ToHashCode();
+    }
+
+    public override string ToString() => "MidiBytes { " + Convert.ToHexString(bytes) + " }";
+}
+
 public static class ProtocolConstants
 {
-    public const int Version = 3;
+    public const int Version = 4;
     public const int Channels = 5;
     public const int MasterChannel = 0;
     public const int MaxLevel = 1000;
@@ -126,6 +165,8 @@ public static class ProtocolConstants
     public const int MaxSecondLineBytes = 64;
     public const int MaxLineBytes = 96;
     public const int MaxMeter = 100;
+    /// <summary>In one line: two hex digits each.</summary>
+    public const int MaxMidiBytes = 42;
     public const int MeterBars = Channels * 2;
     public const int MaxBrightness = 100;
 
@@ -152,4 +193,8 @@ public static class ProtocolConstants
         double fraction = Math.Clamp(1.0 - db / MeterFloorDb, 0.0, 1.0);
         return (int)Math.Round(fraction * MaxMeter, MidpointRounding.AwayFromZero);
     }
+
+    /// <summary>The peak that <see cref="ToMeter"/> draws as this much of a bar, 0.0 to 1.0: for a source that is told bars and not peaks.</summary>
+    public static double PeakOfBar(double fraction) =>
+        fraction > 0.0 ? Math.Pow(10.0, (1.0 - Math.Min(fraction, 1.0)) * MeterFloorDb / 20.0) : 0.0;
 }

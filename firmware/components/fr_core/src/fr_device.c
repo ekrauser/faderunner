@@ -144,7 +144,7 @@ void fr_device_on_message(fr_device_t *d, const fr_msg_t *msg, uint32_t now_ms)
         break;
 
     default:
-        break; /* messages only a device sends: ignored if they come back */
+        break; /* messages only a device sends: ignored if they come back. MIDI is the hardware layer's to carry */
     }
 }
 
@@ -249,7 +249,8 @@ uint8_t fr_device_led(const fr_device_t *d, uint8_t channel, uint32_t now_ms)
     uint32_t full = c->led_brightness;
     switch ((fr_led_mode_t)c->led_mode) {
     case FR_LED_FOLLOW:
-        /* A light's button says that it is on; any other says that it is muted. */
+        /* A light's button says that it is on; any other says that it is
+         * muted, which for a controller is that it is on. */
         return c->assigned && (c->kind == FR_KIND_LIGHT ? !c->muted : c->muted) ? (uint8_t)full : 0;
     case FR_LED_OFF:
         return 0;
@@ -282,7 +283,8 @@ void fr_device_meter_step(fr_device_t *d, uint32_t now_ms)
         fr_channel_t *c = &d->ch[i];
         for (int side = 0; side < 2; side++) {
             /* A light makes no sound: whatever is sent for it, it has no meter. */
-            uint32_t target = stale || !c->assigned || c->kind == FR_KIND_LIGHT ? 0 : (uint32_t)c->meter_target[side] * 256u;
+            bool silent = stale || !c->assigned || !fr_kind_has_meter((fr_kind_t)c->kind);
+            uint32_t target = silent ? 0 : (uint32_t)c->meter_target[side] * 256u;
             uint32_t shown = c->meter_shown[side];
             shown = shown > fall ? shown - fall : 0;
             if (target > shown) {

@@ -59,7 +59,7 @@ public class ThemeTests
     }
 
     /// <summary>The two dictionaries in the order the control window merges them.</summary>
-    private static ResourceDictionary Both(ResourceDictionary colours)
+    internal static ResourceDictionary Both(ResourceDictionary colours)
     {
         var both = new ResourceDictionary();
         both.MergedDictionaries.Add(colours);
@@ -70,7 +70,7 @@ public class ThemeTests
     private static ResourceDictionary Controls() =>
         (ResourceDictionary)Application.LoadComponent(new Uri("/Faderunner;component/Ui/Theme.xaml", UriKind.Relative));
 
-    private static void Lay(UIElement element)
+    internal static void Lay(UIElement element)
     {
         element.Measure(new Size(400, 200));
         element.Arrange(new Rect(0, 0, 400, 200));
@@ -78,7 +78,7 @@ public class ThemeTests
     }
 
     /// <summary>WPF's controls are made on a single-threaded apartment, which a test's own thread is not.</summary>
-    private static void OnTheWindowsThread(Action test)
+    internal static void OnTheWindowsThread(Action test)
     {
         ExceptionDispatchInfo? failed = null;
         var thread = new Thread(() =>

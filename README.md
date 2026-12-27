@@ -68,8 +68,8 @@ the app's onto the board at one click.
 ## Where it stands
 
 2026-12-26. The first of two boards runs the loader and firmware 0.4.3, in the
-closed case with five faders, five displays and five mute buttons. The app and that
-firmware speak protocol 3. A board on firmware older than 0.4.0 is left alone
+closed case with five faders, five displays and five mute buttons. That firmware
+speaks protocol 3 and the app speaks 4: a board on firmware older than 0.5.0 is left alone
 until newer firmware is loaded: `make -C firmware/stm32 flash`, or "Update
 the board" on the control window's App page.
 
@@ -101,7 +101,12 @@ Left to do:
   not been seen yet. The connection is written and tried against a throwaway
   broker. The house's side, a label, a broker login and two automations, is not
   set up ([docs/home-assistant.md](docs/home-assistant.md)).
-- **Planned, not written:** MIDI.
+- **MIDI.** In DAW mode the faders are a Mackie Control for a music program, in
+  Controls mode five MIDI controllers for an amp simulator
+  ([docs/midi.md](docs/midi.md)). Both work with a made-up program in `--demo`. The
+  firmware they need, 0.5.0, has not been on a board, and no real program has been
+  tried.
+- **Planned, not written:** OBS inputs on faders.
 
 The full list is under [Open items](docs/design.md#open-items), and the bench
 tests row by row in [docs/bench.md](docs/bench.md#where-the-bench-stands). On

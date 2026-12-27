@@ -1,4 +1,5 @@
-/* Settings for the TinyUSB stack: a full-speed device with two serial ports. */
+/* Settings for the TinyUSB stack: a full-speed device with two serial ports
+ * and a MIDI port. */
 #pragma once
 
 #include "usb.h"
@@ -19,7 +20,7 @@
 #define CFG_TUD_CDC 2
 #define CFG_TUD_MSC 0
 #define CFG_TUD_HID 0
-#define CFG_TUD_MIDI 0
+#define CFG_TUD_MIDI 1
 #define CFG_TUD_VENDOR 0
 
 /* Room for what the app sends in one go after the handshake: five SLOT lines
@@ -28,3 +29,9 @@
 #define CFG_TUD_CDC_RX_BUFSIZE 256
 #define CFG_TUD_CDC_TX_BUFSIZE USB_SERIAL_BUFFER
 #define CFG_TUD_CDC_EP_BUFSIZE 64
+
+/* Two USB packets each way: 32 pieces of a message, 96 bytes at most. A full
+ * buffer is not an error here either. */
+#define CFG_TUD_MIDI_RX_BUFSIZE 128
+#define CFG_TUD_MIDI_TX_BUFSIZE 128
+#define CFG_TUD_MIDI_EP_BUFSIZE 64

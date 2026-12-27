@@ -279,10 +279,11 @@ Closing it only hides it, and while it is hidden nothing in it runs.
 | Lights and displays | What the button LEDs do while muted and while not, the meters, what is playing, the names on the displays |
 | Calibrate and tune | Calibration and every setting of the firmware, over the board's console ([firmware.md](firmware.md#console)). It holds the console port while it is showing |
 | Home Assistant | The MQTT broker's address, login and password, whether it is connected or what is wrong, and the lights Home Assistant offers ([home-assistant.md](home-assistant.md#the-apps-connection)) |
+| MIDI | Whether the MIDI port is there and a program has been heard, how to set a program up, the tracks on the faders, and what the five controls send ([midi.md](midi.md)) |
 | App | The board's connection, its firmware beside the firmware the app carries, "Update the board", the app's own version and "Update now", starting with Windows, the settings file, the log |
 
-The pages and the mode are keys down the right side; the mode is in the tray
-menu too.
+The pages are keys down the right side. Under them is a rotary switch for the
+mode, which is in the tray menu too.
 
 It is a machine: worn metal round one curved glass, and everything on the glass.
 Pale is what is written, teal is what runs by itself, amber is what is chosen or
@@ -304,6 +305,18 @@ held, red is what is wrong.
       and switches a light. It is red as the button's own light is.
     - The curve moves what is seen and not where a click lands, so the page looks
       up what is behind the glass at the mouse (`TubeCurve.Behind`).
+- **The mode switch** has a position for every mode there is, evenly round the
+  knob, with the mode's name at its mark. The pointer and the amber name say which
+  is on.
+    - A click on a name or its mark goes there. A click on the knob, or a notch of
+      the wheel, goes to the next. The knob can be turned with the mouse too, and
+      goes to the nearest position when it is let go.
+    - It stands at the mode the app is in, whatever changed it.
+    - A mode that does not work now has a dim name, which says why under the
+      mouse, and the knob goes past it.
+    - For the keyboard and a screen reader it is a list. The arrow keys go to the
+      next mode that works, and Enter goes on round.
+    - With Windows' animations off it does not turn: it is there at once.
 - **Faders** has everything that can be on a fader down the left, the five
   faders down the right, and a line between what is joined.
     - A line can be taken hold of anywhere and dragged to another fader, and a
@@ -317,6 +330,8 @@ held, red is what is wrong.
       glows with the sound on it.
     - The strip along the foot does all of this with buttons, and sets a
       program's rule.
+    - While another mode is on, the page still shows what the faders have in the
+      mixer, and says so.
 - **Lights and displays** draws each light's pattern as a trace beside its lamp,
   the last 4 s. A click on the lamp is the next pattern. Turning up the
   brightness of a light whose pattern is Off sets it to On.
@@ -341,7 +356,7 @@ held, red is what is wrong.
   window that takes 7.8 %.
 - The colours of everything written or pressed are in `Ui/Theme.cs` and the
   controls in `Ui/Theme.xaml`. The metal is `Ui/Housing.cs`, the glass
-  `Ui/Tube.cs`, the live page's columns `Ui/GlassStrip.cs` and its ground
+  `Ui/Tube.cs`, the mode switch `Ui/ModeSwitch.cs`, the live page's columns `Ui/GlassStrip.cs` and its ground
   `Ui/Terrain.cs`. What the lines on the Faders page join, and where one may be
   dropped, is `Ui/FaderMap.cs`, apart from the drawing in `Ui/Wires.cs`.
 - `Ui/Shaders/Tube.ps`, the curve, is compiled from `Tube.hlsl` by hand with the
@@ -372,16 +387,17 @@ switch it on in that copy (`README.md`).
 A **source** is what a fader controls (`IFaderSource` in
 `Faderunner.Core/Mixing/Sources.cs`): a program, the output device, the
 microphone, a Home Assistant light. It has a name, a level, a mute and
-optionally a meter, and takes a new level or mute. It says which of the four
-kinds it is. For a light the level is its brightness, muted means off, and its
+optionally a meter, and takes a new level or mute. It says which of these
+kinds it is. The MIDI modes add two: a music program's track and a MIDI
+controller. For a light the level is its brightness, muted means off, and its
 button is lit while it is on.
 
 - **In the mixer mode** every fader has a source of its own, so sources of
   different kinds can sit side by side.
 - **A dedicated mode** takes all five faders. The mixer goes on out of sight and
-  is shown as it then is when the mode ends. The draft plan for MIDI,
-  [midi.md](midi.md), has two of them, and puts OBS inputs in the mixer mode as
-  sources.
+  is shown as it then is when the mode ends. There are two, DAW and Controls
+  ([midi.md](midi.md)). A dedicated mode has the first say about every button, and
+  can need the board: then it cannot be chosen without one.
 - A source may answer late (`Settle`): for that long after a hand the fader stays
   where the hand left it, whatever the source reports.
 - The mode is switched from the PC only.
@@ -394,9 +410,8 @@ button is lit while it is on.
   has been tried against a throwaway broker only. The house's side is not set
   up.
 
-Planned on top of this, and not started:
-
-- **MIDI,** as a dedicated mode.
+Planned on top of this, and not started: **OBS inputs** as sources in the mixer
+mode ([midi.md](midi.md#obs)).
 
 ### Now playing
 
@@ -484,7 +499,8 @@ edited by hand: "Read it again" on the App page takes it up without a restart.
   "ledLiveBrightness": 20,
   "meters": true,
   "nowPlaying": true,
-  "homeAssistant": { "broker": "broker.example", "port": 8883, "login": "faderunner" }
+  "homeAssistant": { "broker": "broker.example", "port": 8883, "login": "faderunner" },
+  "midi": { "channel": 16, "controls": { "1": { "name": "Drive", "lever": 20, "button": 25 } } }
 }
 ```
 
@@ -499,6 +515,7 @@ edited by hand: "Read it again" on the App page takes it up without a restart.
 | `meters` | `false` keeps the level meters off the displays |
 | `nowPlaying` | `false` keeps what a program is playing off the displays |
 | `homeAssistant` | The MQTT broker for lights: its `broker` address (left out or empty: no lights), `port` (8883 if left out) and `login`. Never a password |
+| `midi` | What the Controls mode sends: its `channel`, 1 to 16, and for each of `controls` 1 to 5 its `name` and the controller numbers of its `lever` and `button` ([midi.md](midi.md#the-settings)). 5 is the master fader |
 
 - Keys the app does not know are kept. A file it cannot read is never written to,
   and the App page says what is wrong with it.
@@ -664,6 +681,10 @@ are in [bench.md](bench.md#where-the-bench-stands); the case's own list is in
   only as the firmware's own drawings
   ([bench.md](bench.md#a-light-on-a-fader)).
 
+- **The MIDI port and the two MIDI modes.** Firmware 0.5.0 has the port and has not been on
+  a board. The modes have worked only a made-up program
+  ([bench.md](bench.md#the-midi-port), [midi.md](midi.md#what-is-left)).
+
 **To try on the PC**
 
 - **The control window by hand.** Dragging a line on the Faders page, a column on Live or a
@@ -677,7 +698,7 @@ are in [bench.md](bench.md#where-the-bench-stands); the case's own list is in
 
 **To write**
 
-- **MIDI mode** ([Sources and modes](#sources-and-modes)).
+- **OBS inputs on faders** ([midi.md](midi.md#obs)).
 - **Home Assistant lights, the house's side:** the label, the broker's login
   and the two automations, then one light on one fader with its measurements
   ([home-assistant.md](home-assistant.md#order-of-work)). The app's side is

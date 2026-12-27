@@ -134,6 +134,18 @@ size_t fr_encode(const fr_msg_t *msg, char *out, size_t out_size)
         clean_text(msg->text, text, FR_MAX_TEXT, false);
         n = snprintf(body, sizeof body, "LOG,%s", text);
         break;
+    case FR_MSG_MIDI:
+        if (msg->midi_len >= 1 && msg->midi_len <= FR_MAX_MIDI) {
+            static const char hex[] = "0123456789ABCDEF";
+            memcpy(body, "MIDI,", 5);
+            n = 5;
+            for (size_t i = 0; i < msg->midi_len; i++) {
+                body[n++] = hex[msg->midi[i] >> 4];
+                body[n++] = hex[msg->midi[i] & 0xFu];
+            }
+            body[n] = '\0';
+        }
+        break;
     }
     if (n < 0 || (size_t)n + 6 > FR_MAX_LINE || (size_t)n + 7 > out_size) {
         return 0;
@@ -369,6 +381,23 @@ bool fr_decode(const char *line, size_t len, fr_msg_t *msg)
         }
         msg->type = FR_MSG_LOG;
         memcpy(msg->text, rest, rest_len);
+        return true;
+    }
+    if (IS("MIDI")) {
+        /* Two hex digits a byte, and at least one byte. What the bytes mean
+         * is the business of the two programs they travel between. */
+        if (rest_len == 0 || rest_len % 2 != 0 || rest_len > 2 * FR_MAX_MIDI) {
+            return false;
+        }
+        for (size_t i = 0; i < rest_len / 2; i++) {
+            int high = hex_digit(rest[2 * i]), low = hex_digit(rest[2 * i + 1]);
+            if (high < 0 || low < 0) {
+                return false;
+            }
+            msg->midi[i] = (uint8_t)((high << 4) | low);
+        }
+        msg->type = FR_MSG_MIDI;
+        msg->midi_len = (uint8_t)(rest_len / 2);
         return true;
     }
 #undef IS

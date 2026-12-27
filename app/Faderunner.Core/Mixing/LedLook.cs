@@ -5,13 +5,14 @@ namespace Faderunner.Core.Mixing;
 /// <summary>
 /// What a button LED does while its channel is muted, and while it is not. A light has it the
 /// other way about: its button is lit while the light is on, so the look for a muted channel
-/// is the look of a light that is on.
+/// is the look of a light that is on. A MIDI controller's button is lit while it is on, which
+/// is what its muted says.
 /// </summary>
 /// <param name="Brightness">0 to 100, for a muted channel.</param>
 /// <param name="LiveBrightness">0 to 100, for one that is not.</param>
 public sealed record LedLook(LedMode Muted, LedMode Live, int Brightness, int LiveBrightness)
 {
-    /// <summary>True in the state a channel's button marks: muted, or for a light, on.</summary>
+    /// <summary>True in the state a channel's button marks: muted, or for a light or a controller, on.</summary>
     public static bool Marks(SlotKind kind, bool muted) => kind == SlotKind.Light ? !muted : muted;
 
     /// <summary>Lit while muted, dark otherwise: what the device does by itself.</summary>

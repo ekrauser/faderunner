@@ -21,7 +21,8 @@ using System.Windows.Threading;
 /// The control window: the live view and the settings, opened from the tray. Closing it only
 /// hides it. While it is hidden or minimised nothing in it runs and it asks for nothing.
 ///
-/// It is one machine: a tube set in worn metal, with its keys in a column beside it. Whatever
+/// It is one machine: a tube set in worn metal, with its keys in a column beside it and a
+/// switch for the mode under them. Whatever
 /// page is in front is on the glass.
 ///
 /// The live page is a new picture in every frame, so nothing in the window may be costly to
@@ -41,7 +42,7 @@ internal sealed class ControlWindow : Window
     private readonly DispatcherTimer frames = new(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(33) };
     private readonly Stopwatch clock = Stopwatch.StartNew();
     private readonly Grid root = new();
-    private readonly StackPanel modes = new();
+    private readonly ModeSwitch modes;
     private readonly TextBlock link = Parts.Read(size: 13);
     private readonly TextBlock linkDetail = Parts.Read(size: 13, colour: "Soft");
     private readonly Border linkLamp = new() { Width = 20, Height = 9, CornerRadius = new CornerRadius(1.5), VerticalAlignment = VerticalAlignment.Center };
@@ -53,7 +54,6 @@ internal sealed class ControlWindow : Window
     private bool forGood;
     private bool active;
     private int current;
-    private MixerSnapshot? modesShown;
 
     public ControlWindow(ControlHub hub)
     {
@@ -67,6 +67,7 @@ internal sealed class ControlWindow : Window
             new LightsPage(hub),
             new CalibratePage(hub),
             new HomePage(hub),
+            new MidiPage(hub),
             new AppPage(hub),
         ];
 
@@ -101,6 +102,8 @@ internal sealed class ControlWindow : Window
 
         rail = new NavRail(pages.Select(page => page.Title), Bring);
         WindowChrome.SetIsHitTestVisibleInChrome(rail, true);
+        modes = new ModeSwitch(hub.SetMode);
+        WindowChrome.SetIsHitTestVisibleInChrome(modes, true);
         sheet = Sheet();
         glass.Margin = Housing.Around;
         glass.Children.Add(new TubeGround());
@@ -152,6 +155,9 @@ internal sealed class ControlWindow : Window
     }
 
     public void GoTo(int page) => rail.Selected = page;
+
+    /// <summary>For --demo --shots: the mode switch, to be worked as a mouse would.</summary>
+    public ModeSwitch Switch => modes;
 
     public Page PageAt(int page) => pages[page];
 
@@ -237,7 +243,7 @@ internal sealed class ControlWindow : Window
         return header;
     }
 
-    /// <summary>In the metal beside the glass: the pages, and at the foot the mode.</summary>
+    /// <summary>In the metal beside the glass: a key for each page, and at the foot the switch for the mode.</summary>
     private Grid Keys()
     {
         var keys = new Grid { Width = 92, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 62, 10, 26) };
@@ -324,7 +330,9 @@ internal sealed class ControlWindow : Window
         double seconds = Math.Min(now - last, 0.1);
         last = now;
         ShowLink();
-        ShowModes();
+        MixerSnapshot mixer = hub.Mixer;
+        modes.Show(mixer.Modes, mixer.Mode);
+        modes.Step(seconds);
         pages[current].Frame(seconds, clock.ElapsedMilliseconds);
     }
 
@@ -355,28 +363,6 @@ internal sealed class ControlWindow : Window
             linkLamp.Tag = lamp;
             linkLamp.Coloured(Border.BackgroundProperty, lamp);
         }
-    }
-
-    private void ShowModes()
-    {
-        MixerSnapshot mixer = hub.Mixer;
-        if (modesShown is not null && modesShown.Mode == mixer.Mode && modesShown.Modes.Count == mixer.Modes.Count)
-        {
-            return;
-        }
-        modesShown = mixer;
-        modes.Children.Clear();
-        ListBox pick = Parts.Segments("Mode", mixer.Modes.Select(m => m.Name), i => hub.SetMode(mixer.Modes[i].Id));
-        pick.SetResourceReference(StyleProperty, "Caps");
-        foreach (ListBoxItem mode in pick.Items)
-        {
-            mode.Content = ((string)mode.Content).ToUpper(CultureInfo.CurrentCulture); // a screen reader keeps the name as it is
-        }
-        var midi = new ListBoxItem { Content = "MIDI", IsEnabled = false, ToolTip = Parts.Text("MIDI is not available yet.") }.Named("MIDI, not available yet");
-        ToolTipService.SetShowOnDisabled(midi, true);
-        pick.Items.Add(midi);
-        pick.Set(mixer.Modes.ToList().FindIndex(m => m.Id == mixer.Mode));
-        modes.Children.Add(pick);
     }
 
     private void OnPreference(object sender, UserPreferenceChangedEventArgs e)

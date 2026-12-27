@@ -108,7 +108,7 @@ internal sealed class GlassStrip : FrameworkElement
     private (bool, bool, bool, SlotKind) edgeDrawn;
     private double markDrawn = -1;
     private double lampDrawn = -1;
-    private (string, int, bool, bool, bool, SlotKind) wordsDrawn;
+    private (string, string, bool, bool, bool, SlotKind) wordsDrawn;
     private string line = string.Empty;
     private long lineSince;
     private double lineWidth;
@@ -169,15 +169,23 @@ internal sealed class GlassStrip : FrameworkElement
         if (now.Assigned != view.Assigned || now.Name != view.Name || now.Level != view.Level || now.Muted != view.Muted
             || now.Text != view.Text || now.Kind != view.Kind)
         {
-            string muted = now.Kind == SlotKind.Light ? ", off" : ", muted";
+            string muted = now.Kind switch { SlotKind.Light => ", off", SlotKind.Controller => ", on", _ => ", muted" };
+            // A track's level is what its program calls it: a percentage of the fader's travel says nothing about it.
+            string says = now.Kind == SlotKind.Track ? now.Text : Percent(now.Level) + (now.Text.Length > 0 ? ", playing " + now.Text : string.Empty);
             AutomationProperties.SetName(this, now.Assigned
-                ? $"{Title}: {now.Name}, {Percent(now.Level)}{(now.Muted ? muted : string.Empty)}{(now.Text.Length > 0 ? ", playing " + now.Text : string.Empty)}"
+                ? $"{Title}: {now.Name}{(says.Length > 0 ? ", " + says : string.Empty)}{(now.Muted ? muted : string.Empty)}"
                 : Title + ": empty");
         }
         view = now;
     }
 
     public int Channel => channel;
+
+    /// <summary>It is out: muted, or a light that is off. A controller's button that is on is not that.</summary>
+    private bool Out => view.Muted && view.Kind != SlotKind.Controller;
+
+    /// <summary>What runs under the name. A track's second line is its value, and is the large thing instead.</summary>
+    private string Ticker => view.Kind == SlotKind.Track ? string.Empty : view.Text;
 
     /// <summary>A hand is on it, the real one or the mouse.</summary>
     private bool InHand { get; set; }
@@ -350,7 +358,7 @@ internal sealed class GlassStrip : FrameworkElement
             {
                 if (view.Assigned)
                 {
-                    drawing.DrawRectangle(view.Muted ? Grey : InHand ? Amber : view.Kind == SlotKind.Light ? Ember : Pale, null,
+                    drawing.DrawRectangle(Out ? Grey : InHand ? Amber : view.Kind == SlotKind.Light ? Ember : Pale, null,
                         new Rect(column.Left + 3, 0, column.Width - 6, column.Height));
                 }
             }
@@ -367,16 +375,16 @@ internal sealed class GlassStrip : FrameworkElement
             reach[0].ScaleY = barsNow.Item1 / (double)rungs;
             reach[1].ScaleY = barsNow.Item2 / (double)rungs;
         }
-        var wordsNow = (view.Name, (int)Math.Round(level / 10), view.Muted, view.Assigned, InHand, view.Kind);
+        var wordsNow = (view.Name, view.Kind == SlotKind.Track ? view.Text : Whole(level), view.Muted, view.Assigned, InHand, view.Kind);
         bool said = all || wordsNow != wordsDrawn;
         if (said)
         {
             wordsDrawn = wordsNow;
             Twice(words, wordsGlow, DrawWords);
         }
-        if (all || view.Text != line || said && !view.Assigned)
+        if (all || Ticker != line || said && !view.Assigned)
         {
-            line = view.Text;
+            line = Ticker;
             lineSince = clock;
             DrawTicker();
         }
@@ -445,7 +453,7 @@ internal sealed class GlassStrip : FrameworkElement
         {
             return;
         }
-        Brush colour = view.Muted ? EdgeGrey : InHand ? EdgeAmber : view.Kind == SlotKind.Light ? EdgeEmber : EdgePale;
+        Brush colour = Out ? EdgeGrey : InHand ? EdgeAmber : view.Kind == SlotKind.Light ? EdgeEmber : EdgePale;
         drawing.DrawRectangle(colour, null, new Rect(column.Left - 3, -2, column.Width + 6, 4));
         double middle = column.Left + column.Width / 2;
         var shape = new StreamGeometry();
@@ -468,10 +476,24 @@ internal sealed class GlassStrip : FrameworkElement
             return;
         }
         // The level is the large thing. Muted, it is still there, and dimmer.
-        FormattedText percent = Letters(
-            ((int)Math.Round(level / 10)).ToString(CultureInfo.InvariantCulture), Theme.Block, 52, view.Muted ? Dim : InHand ? Held : Bright, 0);
-        drawing.DrawText(percent, new Point(left - 2, Foot + 34));
-        drawing.DrawText(Letters("%", Theme.Read, 17, Faint, 0), new Point(left + percent.Width + 3, Foot + 75));
+        Brush colour = Out ? Dim : InHand ? Held : Bright;
+        if (view.Kind == SlotKind.Track)
+        {
+            // In its program's own words, as large as the column has room for.
+            double room = column.Width - 16;
+            FormattedText value = Letters(view.Text, Theme.Block, 40, colour, 0);
+            if (value.Width > room)
+            {
+                value = Letters(view.Text, Theme.Block, 40 * room / value.Width, colour, 0);
+            }
+            drawing.DrawText(value, new Point(left - 1, Foot + 102 - value.Height));
+        }
+        else
+        {
+            FormattedText percent = Letters(Whole(level), Theme.Block, 52, colour, 0);
+            drawing.DrawText(percent, new Point(left - 2, Foot + 34));
+            drawing.DrawText(Letters("%", Theme.Read, 17, Faint, 0), new Point(left + percent.Width + 3, Foot + 75));
+        }
         // A long name is written smaller before it is cut.
         string called = view.Name.ToUpper(CultureInfo.CurrentCulture);
         FormattedText name = Letters(called, Theme.Read, 18, Bright, 0);
@@ -482,10 +504,13 @@ internal sealed class GlassStrip : FrameworkElement
         drawing.DrawText(name, new Point(left + 1, Foot + 111));
         if (view.Muted)
         {
-            // Reversed out, as a sign says something loudly. A light is off, not muted.
-            FormattedText muted = Letters(view.Kind == SlotKind.Light ? "OFF" : "MUTE", Theme.Block, 14, Ink, 0);
-            var plate = new Rect(column.Right - muted.Width - 12, Foot + 50, muted.Width + 12, 20);
-            drawing.DrawRectangle(Red, null, plate);
+            // Reversed out, as a sign says something loudly. A light is off, not muted, and a controller's button is on.
+            FormattedText muted = Letters(
+                view.Kind switch { SlotKind.Light => "OFF", SlotKind.Controller => "ON", _ => "MUTE" }, Theme.Block, 14, Ink, 0);
+            // A track's value may be as wide as the column: its plate is over it.
+            double top = view.Kind == SlotKind.Track ? Foot + 41 : Foot + 50;
+            var plate = new Rect(column.Right - muted.Width - 12, top, muted.Width + 12, 20);
+            drawing.DrawRectangle(Out ? Red : Held, null, plate);
             drawing.DrawText(muted, new Point(plate.Left + 6, plate.Top + (plate.Height - muted.Height) / 2));
         }
     }
@@ -534,6 +559,8 @@ internal sealed class GlassStrip : FrameworkElement
         MaxLineCount = 1,
         Trimming = TextTrimming.CharacterEllipsis,
     };
+
+    private static string Whole(double level) => ((int)Math.Round(level / 10)).ToString(CultureInfo.InvariantCulture);
 
     private static string Percent(int value) => Math.Round(value / 10.0).ToString(CultureInfo.InvariantCulture) + " %";
 

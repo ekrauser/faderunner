@@ -105,6 +105,7 @@ internal static class Screenshots
             board.TouchUp(2);
             (window.Width, window.Height) = (1200, 800);
             await Dragged(window, folder);
+            await Midi(window, board, folder);
             await Firmware(window, board, pretend, folder);
         }
         catch (Exception ex)
@@ -163,9 +164,9 @@ internal static class Screenshots
         Save(window, Path.Combine(folder, "dark-1-live-unmuted.png"), 1);
 
         // A line taken by its middle, and the rows of two lights: one dragged, one clicked.
-        window.GoTo(1);
+        window.GoTo(At<FadersPage>(window));
         await Task.Delay(700);
-        var faders = (FadersPage)window.PageAt(1);
+        var faders = (FadersPage)window.PageAt(At<FadersPage>(window));
         if (!faders.HoldMiddle(1, 2))
         {
             throw new InvalidOperationException("The line of fader 1 was not found at its middle.");
@@ -173,9 +174,9 @@ internal static class Screenshots
         faders.LetGo();
         await Task.Delay(700);
         Save(window, Path.Combine(folder, "dark-2-faders-by-the-middle.png"), 1);
-        window.GoTo(4);
+        window.GoTo(At<HomePage>(window));
         await Task.Delay(700);
-        var home = (HomePage)window.PageAt(4);
+        var home = (HomePage)window.PageAt(At<HomePage>(window));
         LightBar couch = home.BarOf("light.loft_couch")!;
         couch.Press(couch.ActualWidth * 0.5);
         for (double share = 0.5; share > 0.3; share -= 0.02)
@@ -191,6 +192,93 @@ internal static class Screenshots
         Save(window, Path.Combine(folder, "dark-5-home-assistant-used.png"), 1);
     }
 
+    private static int At<T>(ControlWindow window)
+        where T : Page => Enumerable.Range(0, window.PageCount).First(i => window.PageAt(i) is T);
+
+    /// <summary>
+    /// The two MIDI modes against the made-up music program, worked by a hand on the made-up
+    /// board: a strip moved, one muted, the next four tracks; and two controls moved, one
+    /// button on.
+    /// </summary>
+    private static async Task Midi(ControlWindow window, MockDevice board, string folder)
+    {
+        async Task Shot(string name, int wait = 900)
+        {
+            await Task.Delay(wait);
+            Save(window, Path.Combine(folder, name + ".png"), 1);
+        }
+        async Task Press(int channel, int milliseconds = 80)
+        {
+            board.ButtonDown(channel);
+            await Task.Delay(milliseconds);
+            board.ButtonUp(channel);
+        }
+        ModeSwitch modes = window.Switch;
+        Point Word(int i) => new(modes.Plan.Words[i].X + 6, modes.Plan.Words[i].Y + 6);
+        Point Knob(double angle) => DialPlan.At(modes.Plan.Centre, angle, 18);
+        async Task Expect(int position)
+        {
+            await Task.Delay(500);
+            if (Math.Abs(modes.Angle - modes.Plan.Angles[position]) > 0.01)
+            {
+                throw new InvalidOperationException($"The mode switch stands at {modes.Angle:0} degrees and not at position {position}.");
+            }
+        }
+        window.GoTo(0);
+        await Expect(0);
+        modes.Press(Word(1)); // a word
+        await Expect(1);
+        SaveSwitch(window, Path.Combine(folder, "switch-2-daw.png"));
+        modes.Press(Knob(0)); // a click on the knob: on, and on again round to the first
+        modes.Release();
+        await Expect(2);
+        SaveSwitch(window, Path.Combine(folder, "switch-3-controls.png"));
+        modes.Press(Knob(0));
+        modes.Release();
+        await Expect(0);
+        SaveSwitch(window, Path.Combine(folder, "switch-1-mixer.png"));
+        modes.Press(Knob(-60)); // taken by its pointer and turned most of the way to the second
+        modes.Drag(Knob(-20));
+        modes.Drag(Knob(25));
+        await Task.Delay(100);
+        SaveSwitch(window, Path.Combine(folder, "switch-in-hand.png"));
+        modes.Release();
+        await Expect(1);
+        await Shot("midi-daw-live", 1000);
+        board.TouchDown(2);
+        board.Move(2, 860);
+        await Press(3);
+        await Shot("midi-daw-worked");
+        board.TouchUp(2);
+        await Press(ProtocolConstants.MasterChannel);
+        await Shot("midi-daw-next-four", 1500);
+        window.GoTo(At<MidiPage>(window));
+        await Shot("midi-daw-page");
+        window.GoTo(At<FadersPage>(window));
+        await Shot("midi-daw-faders-page");
+        await Press(ProtocolConstants.MasterChannel, 900);
+
+        modes.Press(Word(2));
+        await Expect(2);
+        foreach ((int channel, int level) in new[] { (1, 590), (0, 250) })
+        {
+            board.TouchDown(channel);
+            board.Move(channel, level);
+            board.TouchUp(channel);
+        }
+        await Press(1);
+        await Press(4);
+        window.GoTo(0);
+        await Shot("midi-controls-live", 1500);
+        window.GoTo(At<MidiPage>(window));
+        await Shot("midi-controls-page");
+        (window.Width, window.Height) = (window.MinWidth, window.MinHeight);
+        await Shot("midi-smallest-controls", 700);
+        (window.Width, window.Height) = (1200, 800);
+        modes.Press(Word(0));
+        await Expect(0);
+    }
+
     /// <summary>
     /// The App page through a firmware load, on the made-up board. The offer itself is in
     /// the page's own picture above; here are a load part way, a load done, a load cut by
@@ -199,7 +287,7 @@ internal static class Screenshots
     /// </summary>
     private static async Task Firmware(ControlWindow window, MockDevice board, SimulatedBoard pretend, string folder)
     {
-        int page = Enumerable.Range(0, window.PageCount).First(i => window.PageAt(i) is AppPage);
+        int page = At<AppPage>(window);
         var app = (AppPage)window.PageAt(page);
         string name = Path.Combine(folder, $"dark-{page + 1}-app-");
         window.GoTo(page);
@@ -223,6 +311,11 @@ internal static class Screenshots
         pretend.Unplug();
         await Task.Delay(1000);
         Save(window, name + "cut.png", 1);
+        window.GoTo(At<MidiPage>(window));
+        await Task.Delay(500);
+        Save(window, Path.Combine(folder, "midi-no-board-page.png"), 1);
+        window.GoTo(page);
+        await Task.Delay(300);
         pretend.PlugIn();
         await Until(() => pretend.LoaderThere);
         await Task.Delay(3800);
@@ -233,6 +326,10 @@ internal static class Screenshots
         await Put(pretend, board, AppParts.DemoImage(carried: false), linked: false);
         window.GoTo(0);
         await Task.Delay(300);
+        window.GoTo(At<MidiPage>(window));
+        await Task.Delay(1500);
+        Save(window, Path.Combine(folder, "midi-no-port-page.png"), 1);
+        SaveSwitch(window, Path.Combine(folder, "switch-not-available.png"));
         window.GoTo(page);
         await Task.Delay(2500);
         Save(window, name + "protocol.png", 1);
@@ -259,6 +356,23 @@ internal static class Screenshots
             }
             await Task.Delay(50);
         }
+    }
+
+    /// <summary>The mode switch and the metal round it, large.</summary>
+    private static void SaveSwitch(ControlWindow window, string path)
+    {
+        const double Scale = 4;
+        FrameworkElement all = window.Everything;
+        var picture = new RenderTargetBitmap((int)(all.ActualWidth * Scale), (int)(all.ActualHeight * Scale), 96 * Scale, 96 * Scale, PixelFormats.Pbgra32);
+        picture.Render(all);
+        Rect at = window.Switch.TransformToAncestor(all).TransformBounds(new Rect(window.Switch.RenderSize));
+        at.Inflate(10, 14);
+        at.Intersect(new Rect(1, 1, all.ActualWidth - 2, all.ActualHeight - 2));
+        var cut = new Int32Rect((int)(at.X * Scale), (int)(at.Y * Scale), (int)(at.Width * Scale), (int)(at.Height * Scale));
+        var encoder = new PngBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(new CroppedBitmap(picture, cut)));
+        using FileStream file = File.Create(path);
+        encoder.Save(file);
     }
 
     private static void Save(ControlWindow window, string path, double scale) => Save(window.Everything, path, scale);

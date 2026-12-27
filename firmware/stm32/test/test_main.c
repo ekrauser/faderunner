@@ -207,6 +207,15 @@ static struct {
     char app_out[65536]; /* everything the program sent to the app */
     size_t app_out_len;
     size_t app_mark;
+
+    /* The MIDI port. */
+    bool midi_unmounted;
+    uint8_t midi_in[4096];  /* what a music program sent and the board has not read yet */
+    size_t midi_in_len;
+    uint8_t midi_out[8192]; /* what the program got */
+    size_t midi_out_len;
+    size_t midi_room;       /* what the port's buffer still takes; a program that reads makes it large */
+    size_t app_room;        /* what is said of the room on the app's port; 0: plenty */
 } sim;
 
 static jmp_buf finished;
@@ -411,7 +420,7 @@ static void app_connects(const char *const slots[5])
 {
     app_opens();
     sim.app_pings = true;
-    app_says("HELLO,3");
+    app_says("HELLO,4");
     for (int i = 0; i < 5; i++) {
         app_says(slots[i]);
     }
@@ -1217,9 +1226,66 @@ void usb_serial_discard(usb_port_t port)
     }
 }
 
+size_t usb_serial_room(usb_port_t port)
+{
+    if (!usb_serial_open(port) || (port == USB_PORT_APP && sim.app_stalled)) {
+        return 0;
+    }
+    return port == USB_PORT_APP && sim.app_room != 0 ? sim.app_room : USB_SERIAL_BUFFER;
+}
+
+bool usb_midi_ready(void)
+{
+    return !sim.midi_unmounted;
+}
+
+size_t usb_midi_write(const uint8_t *bytes, size_t len)
+{
+    size_t n = len < sim.midi_room ? len : sim.midi_room;
+    CHECK(!sim.midi_unmounted && sim.midi_out_len + n <= sizeof sim.midi_out);
+    memcpy(sim.midi_out + sim.midi_out_len, bytes, n);
+    sim.midi_out_len += n;
+    sim.midi_room -= n;
+    return n;
+}
+
+size_t usb_midi_read(uint8_t *bytes, size_t max)
+{
+    size_t n = max < sim.midi_in_len ? max : sim.midi_in_len;
+    memcpy(bytes, sim.midi_in, n);
+    sim.midi_in_len -= n;
+    memmove(sim.midi_in, sim.midi_in + n, sim.midi_in_len);
+    return n;
+}
+
+/* A music program sends `count` bytes: `first`, then one more each time, all
+ * of them data bytes. */
+static void program_sends(uint8_t first, size_t count)
+{
+    for (size_t i = 0; i < count && sim.midi_in_len < sizeof sim.midi_in; i++) {
+        sim.midi_in[sim.midi_in_len++] = (uint8_t)((first + i) & 0x7Fu);
+    }
+}
+
+/* The bytes of every MIDI line the app got since app_forget, in order: true
+ * if they are `count` bytes that program_sends(first, count) sent. */
+static bool app_got_midi(uint8_t first, size_t count)
+{
+    size_t n = 0;
+    for (const char *q = strstr(sim.app_out + sim.app_mark, "MIDI,"); q; q = strstr(q + 1, "MIDI,")) {
+        unsigned byte;
+        for (const char *h = q + 5; sscanf(h, "%2X", &byte) == 1 && *h != '*'; h += 2, n++) {
+            if (byte != ((first + n) & 0x7Fu)) {
+                return false;
+            }
+        }
+    }
+    return n == count;
+}
+
 /* ---- Start 1: power and the link, with no fader calibrated ------------------------- */
 
-#define HELLO_ANSWER framed("HELLO,3,0.4.3,5")
+#define HELLO_ANSWER framed("HELLO,4,0.5.0,5")
 
 static void faders_at(float a, float b, float c, float d, float e)
 {
@@ -1254,7 +1320,7 @@ static void script_power(uint32_t t)
         console_opens();
         break;
     case 320:
-        CHECK(said("faderunner board, firmware 0.4.3. Last reset by power-up."));
+        CHECK(said("faderunner board, firmware 0.5.0. Last reset by power-up."));
         CHECK(said("Chip 0123456789ABCDEF00C0FFEE. Type a command and press Enter; ? lists them."));
         CHECK(said("This is the console. The Windows app uses the board's other serial port."));
         CHECK(said("boost off, for the first second"));
@@ -1463,7 +1529,7 @@ static void script_power(uint32_t t)
         type("i\r");
         break;
     case 19900:
-        CHECK(said("faderunner board, firmware 0.4.3."));
+        CHECK(said("faderunner board, firmware 0.5.0."));
         CHECK(said("buttons  1 DOWN  2 up  3 DOWN  4 up  M up")); /* the report again, not the last terminal's log */
         CHECK(!said(" 0 0 0 ----\r\n"));
         CHECK(sim.boost);
@@ -1488,7 +1554,7 @@ static void script_power(uint32_t t)
         break;
 
     case 22000: /* the handshake */
-        app_says("HELLO,3");
+        app_says("HELLO,4");
         forget();
         break;
     case 22010:
@@ -1539,6 +1605,68 @@ static void script_power(uint32_t t)
         CHECK(sim.led_level[4] == 10 && sim.led_level[1] == 64 && sim.led_level[0] == 0);
         break;
 
+    case 23600: /* MIDI from the app reaches the program as it is, and is not sent back */
+        app_forget();
+        sim.midi_out_len = 0;
+        sim.midi_room = 1000;
+        app_says("MIDI,E04055");
+        app_says("MIDI,90687F");
+        break;
+    case 23610:
+        CHECK(sim.midi_out_len == 6 && memcmp(sim.midi_out, "\xE0\x40\x55\x90\x68\x7F", 6) == 0);
+        CHECK(sim.app_out_len == sim.app_mark);
+        /* No program reads the port, which takes ten more bytes: three lines
+         * wait in the board, and the two after them are dropped whole. */
+        sim.midi_out_len = 0;
+        sim.midi_room = 10;
+        for (int i = 0; i < 5; i++) {
+            char body[100] = "MIDI,";
+            for (int k = 0; k < 40; k++) {
+                sprintf(body + strlen(body), "%02X", i * 16 + k % 16);
+            }
+            app_says(body);
+        }
+        break;
+    case 23700:
+        CHECK(sim.midi_out_len == 10);
+        sim.midi_room = 25; /* a little at a time, across the end of what the board keeps */
+        break;
+    case 23710:
+        CHECK(sim.midi_out_len == 35);
+        sim.midi_room = 1000;
+        break;
+    case 23720:
+        CHECK(sim.midi_out_len == 120);
+        for (int i = 0; i < 120; i++) {
+            CHECK(sim.midi_out[i] == i / 40 * 16 + i % 40 % 16);
+        }
+        app_says("MIDI,B02E07"); /* and the next is taken again */
+        break;
+    case 23730:
+        CHECK(sim.midi_out_len == 123 && sim.midi_out[120] == 0xB0);
+        /* A program sends: 130 bytes in lines of 42, every one of them. */
+        program_sends(5, 130);
+        break;
+    case 23800:
+        CHECK(app_got_midi(5, 130) && app_got_count("MIDI,") == 4);
+        CHECK(app_got(framed("MIDI,03040506")));
+        CHECK(sim.midi_out_len == 123); /* nothing a program sends goes back to it */
+        /* The app's port is nearly full: the program waits, a PONG does not. */
+        app_forget();
+        sim.app_room = 3 * FR_MAX_LINE;
+        program_sends(9, 50);
+        break;
+    case 23850:
+        app_says("PING");
+        break;
+    case 23860:
+        CHECK(app_got("PONG") && !app_got("MIDI") && sim.midi_in_len == 50);
+        sim.app_room = 0;
+        break;
+    case 23870:
+        CHECK(app_got_midi(9, 50) && sim.midi_in_len == 0);
+        break;
+
     case 24000:
         app_says("PING");
         break;
@@ -1547,6 +1675,9 @@ static void script_power(uint32_t t)
         break;
     case 25000:
         finger(0, false);
+        break;
+    case 25900:
+        CHECK(said("midi     to the app 180 bytes, to a program 129 bytes, lines dropped 2"));
         break;
     case 26000: /* the PC stops taking what the board sends: the answer is dropped, not waited for */
         sim.app_stalled = true;
@@ -1581,13 +1712,23 @@ static void script_power(uint32_t t)
         CHECK(sim.led_level[4] == 0 && sim.led_level[1] == 0);
         break;
 
+    case 29510: /* no app: what a program sends is read and thrown away, however much */
+        program_sends(0, 4000);
+        break;
+    case 29590:
+        CHECK(sim.midi_in_len == 0);
+        break;
+
     case 29600: /* it opens the port again and starts over; the half line is not joined to this one */
         app_opens();
         app_forget();
-        app_says("HELLO,3");
+        app_says("MIDI,E04055"); /* before HELLO there is no link, and nothing is passed on */
+        app_says("HELLO,4");
+        sim.midi_out_len = 0;
         forget();
         break;
     case 29610:
+        CHECK(sim.midi_out_len == 0 && !app_got("MIDI"));
         CHECK(app_got_count(HELLO_ANSWER) == 1);
         CHECK(sim.led_link);
         CHECK(said(" s  app connected"));

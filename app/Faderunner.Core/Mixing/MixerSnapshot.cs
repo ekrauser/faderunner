@@ -27,12 +27,12 @@ public sealed record MixerSettings
 
 /// <summary>One fader as a window shows it.</summary>
 /// <param name="SourceId">What it holds, by id; null for nothing.</param>
-/// <param name="Kind">What it holds, by kind. For a light, <paramref name="Muted"/> is off.</param>
+/// <param name="Kind">What it holds, by kind. For a light, <paramref name="Muted"/> is off; for a controller, its button is on.</param>
 public sealed record FaderView(
     int Channel, bool Assigned, string Name, int Level, bool Muted, bool Touched, string? SourceId,
     LedMode Led, int LedBrightness, int MeterLeft, int MeterRight, SlotKind Kind = SlotKind.Program)
 {
-    /// <summary>The display's second line: what the program is playing, or empty.</summary>
+    /// <summary>The display's second line: what the program is playing, a track's value, or empty.</summary>
     public string Text { get; init; } = string.Empty;
 }
 
@@ -41,8 +41,9 @@ public sealed record FaderView(
 /// <param name="MayUse">Which of faders 1 to 4 it may be put on by hand; the first is fader 1.</param>
 public sealed record ProgramView(string Key, string Name, bool Playing, int Fader, IReadOnlyList<bool> MayUse);
 
-/// <summary>A mode that can be switched to.</summary>
-public sealed record ModeView(string Id, string Name);
+/// <summary>A mode there is.</summary>
+/// <param name="Problem">Why it does not work now, in a sentence; null if it can be switched to.</param>
+public sealed record ModeView(string Id, string Name, string? Problem = null);
 
 /// <summary>Everything a window needs, taken at one moment on the engine's thread and safe to read on any.</summary>
 public sealed record MixerSnapshot(
