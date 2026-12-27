@@ -7,8 +7,8 @@ status: draft
 # MIDI mode
 
 **Status, 2026-12-26: both modes, the `MIDI` line and the board's MIDI port are
-written and pass their tests on the PC.** Not tried yet: the port on a real board
-and in Windows, and any real program. OBS is a plan only. A claim that did not
+written, and Windows carries bytes both ways through the port on the first board.**
+Not tried yet: the modes with a real program. OBS is a plan only. A claim that did not
 come from the maker's own document or code is marked *unverified*. What is still to
 decide is at the [end](#to-decide).
 
@@ -399,7 +399,7 @@ Control 5 is on the master fader. The numbers are controller numbers, 0 to 119.
 
 | Step | Needs | Done when |
 |---|---|---|
-| 1. The MIDI port on the board | The board, with firmware 0.5.0 | The rows of [bench.md](bench.md#the-midi-port) pass |
+| 1. The modes on the board | The board, and a program that sends and shows MIDI. The port itself works | The rows of [bench.md](bench.md#the-midi-port) pass |
 | 2. One DAW in the DAW mode | Step 1 and the owner's choice of DAW | The list below is filled in for it, here |
 | 3. One amp sim in the Controls mode | Step 1. AmpliTube 5 is the draft's choice | A knob is learned from a lever and follows it. What the program sends back, if anything, is written here |
 | OBS 1. OBS inputs as sources, on a pretend OBS | Nothing | The tests pass. `--demo` shows an OBS input on a fader |
@@ -455,23 +455,18 @@ change.
    because its surface code is published and it asks for no handshake, and
    AmpliTube 5 for the Controls mode. A mixer panel
    only if the interface is an RME or an older MOTU.
-2. **The board becomes a USB MIDI device.** The draft takes it because it needs
-   nothing from Windows but its own driver. It changes the USB layout that took
-   work to make reliable on the USB-C port. The other course is to wait: move
-   the workstation to Windows 11 25H2 or later and use Microsoft's API once it
-   is out of preview, which Microsoft puts in 2027.
-3. **OBS's websocket server switched on.** It listens on the
+2. **OBS's websocket server switched on.** It listens on the
    network, behind its password.
-4. **A fader given an OBS input, while OBS is closed:** empty, or back to
+3. **A fader given an OBS input, while OBS is closed:** empty, or back to
    programs? The draft leaves it empty, as the [Home Assistant plan](home-assistant.md)
    does for a light that is away.
-5. **The buttons in the DAW mode** (`OnPressed` in `MackieSurface.cs`). The draft: mute on a strip, and the
+4. **The buttons in the DAW mode** (`OnPressed` in `MackieSurface.cs`). The draft: mute on a strip, and the
    master's button steps four tracks on, or back on a long press. A strip's
    long press is free: solo and record-ready are the candidates.
-6. **Whether a mode may come on by itself,** when a chosen program comes to the
+5. **Whether a mode may come on by itself,** when a chosen program comes to the
    front. The draft says no: a fader that changes meaning under a hand is the
    failure this design avoids.
-7. **Pro Tools.** It needs HUI, for which no maker's document was found. Only
+6. **Pro Tools.** It needs HUI, for which no maker's document was found. Only
    if it is wanted.
 
 ## Sources
